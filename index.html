@@ -1064,6 +1064,52 @@ function renderUserSupportReplies() {
   `).join("");
 }
 
+// تعبئة قائمة المحافظات في مصر
+if ($("city")) {
+  cities.forEach((c, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = c[0];
+    $("city").append(opt);
+  });
+  const cfgInit = getCfg();
+  $("city").value = (cfgInit.defaultCity >= 0 && cfgInit.defaultCity < cities.length) ? cfgInit.defaultCity : 0;
+  $("city").onchange = () => {
+    loadTimes();
+    updateClockAndOccasion();
+  };
+}
+
+// دوال مساعدة لتحويل الوقت (لو مش متعرفة فوق)
+if (typeof timeMinutes !== "function") {
+  window.timeMinutes = function (tStr) {
+    if (!tStr) return 0;
+    const clean = String(tStr).trim().split(" ")[0];
+    const parts = clean.split(":");
+    return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+  };
+}
+
+if (typeof format12Hour !== "function") {
+  window.format12Hour = function (tStr) {
+    if (!tStr) return "--:--";
+    const clean = String(tStr).trim().split(" ")[0];
+    const parts = clean.split(":");
+    let h = Number(parts[0]) || 0;
+    const m = String(Number(parts[1]) || 0).padStart(2, "0");
+    const period = h >= 12 ? "م" : "ص";
+    h = h % 12;
+    if (h === 0) h = 12;
+    return `${h}:${m} ${period}`;
+  };
+}
+
+// إخفاء العناصر الثلاثة للمستخدم (صلاة على النبي كل ساعة ونصف، حان موعد الإفطار، تجربة صوت العيد)
+["testSalawatBtn", "testIftarBtn", "testEidBtn", "hourlyStatusPill"].forEach(id => {
+  const el = $(id);
+  if (el) el.style.display = "none";
+});
+
 $("notifyBtn").onclick = async () => {
   if ("Notification" in window) {
     const p = await Notification.requestPermission();
@@ -1078,12 +1124,14 @@ if ("serviceWorker" in navigator) {
 syncUrlConfigIfPresent();
 updateNetworkStatus();
 applyConfig();
-updateClockAndOccasion();
+if (typeof updateClockAndOccasion === "function") updateClockAndOccasion();
 loadTimes();
 setInterval(() => {
-  updateClockAndOccasion();
+  if (typeof updateClockAndOccasion === "function") updateClockAndOccasion();
   updateCountdown();
 }, 1000);
+</script>
+
 <div id="appSplashScreen" style="position:fixed;inset:0;z-index:99999;background:#071827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease">
   <img src="logo.jpg" alt="الشافع لك" onerror="this.style.display='none'" style="width:96px;height:96px;border-radius:24px;border:2px solid #d9b76b;object-fit:cover">
   <div style="color:#f4d99a;font-size:22px;font-weight:800">الشافع لك</div>
