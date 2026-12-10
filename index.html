@@ -1084,18 +1084,42 @@ setInterval(() => {
   updateClockAndOccasion();
   updateCountdown();
 }, 1000);
-</script>
-  window.addEventListener("DOMContentLoaded", () => {
-  const bar = document.getElementById("splashBar");
-  const splash = document.getElementById("appSplashScreen");
-  if (bar) setTimeout(() => { bar.style.width = "100%"; }, 80);
-  if (splash) {
-    setTimeout(() => {
+<div id="appSplashScreen" style="position:fixed;inset:0;z-index:99999;background:#071827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease">
+  <img src="logo.jpg" alt="الشافع لك" onerror="this.style.display='none'" style="width:96px;height:96px;border-radius:24px;border:2px solid #d9b76b;object-fit:cover">
+  <div style="color:#f4d99a;font-size:22px;font-weight:800">الشافع لك</div>
+  <div style="color:#a9bac6;font-size:13px">جارٍ تحميل المحتويات...</div>
+  <div style="width:180px;height:5px;background:#15334a;border-radius:10px;overflow:hidden">
+    <div id="splashBar" style="width:20%;height:100%;background:linear-gradient(90deg,#b58b3c,#f4d99a);transition:width 1.4s ease"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function hideSplash() {
+    const bar = document.getElementById("splashBar");
+    const splash = document.getElementById("appSplashScreen");
+    if (bar) bar.style.width = "100%";
+    if (splash && splash.style.display !== "none") {
       splash.style.opacity = "0";
-      setTimeout(() => { splash.style.display = "none"; }, 400);
-    }, 1500);
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 400);
+    }
   }
-});
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const bar = document.getElementById("splashBar");
+    if (bar) setTimeout(() => { bar.style.width = "100%"; }, 80);
+    setTimeout(hideSplash, 1500);
+  });
+
+  window.addEventListener("load", () => {
+    setTimeout(hideSplash, 1500);
+  });
+
+  // مؤقت أمان عشان الشاشة متفضلش معلقة أبدًا
+  setTimeout(hideSplash, 2500);
+})();
 
 function notifyUser(title, body) {
   if (window.AndroidApp && typeof window.AndroidApp.showNotification === "function") {
@@ -1104,12 +1128,6 @@ function notifyUser(title, body) {
     new Notification(title, { body, icon: "logo.jpg" });
   }
 }
+</script>
 </body>
-  <div id="appSplashScreen" style="position:fixed;inset:0;z-index:99999;background:#071827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease">
-  <img src="logo.jpg" alt="الشافع لك" style="width:96px;height:96px;border-radius:24px;border:2px solid #d9b76b;object-fit:cover">
-  <div style="color:#f4d99a;font-size:22px;font-weight:800">الشافع لك</div>
-  <div style="color:#a9bac6;font-size:13px">جارٍ تحميل المحتويات...</div>
-  <div style="width:180px;height:5px;background:#15334a;border-radius:10px;overflow:hidden">
-    <div id="splashBar" style="width:20%;height:100%;background:linear-gradient(90deg,#b58b3c,#f4d99a);transition:width 1.4s ease"></div>
-</div>
 </html>
