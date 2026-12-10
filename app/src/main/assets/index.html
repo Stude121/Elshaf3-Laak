@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#071827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الشافع لك">
+<meta name="description" content="الشافع لك - مواقيت الصلاة في مصر والقرآن الكريم والأذكار والسبحة وقصص الأنبياء">
+<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<title id="docTitle">الشافع لك | رفيق يومك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#071827;
+  --panel:#10283b;
+  --panel2:#15334a;
+  --text:#f4f0e7;
+  --muted:#a9bac6;
+  --gold:#d9b76b;
+  --gold2:#f4d99a;
+  --line:#29465a;
+  --shadow:0 18px 50px rgba(0,0,0,0.35);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cairo',sans-serif;
+  min-height:100vh;
+  transition:background-color .3s,color .3s;
+  background-image:radial-gradient(circle at 50% -20%,#25435b 0,transparent 42%),url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d9b76b' stroke-opacity='.065' stroke-width='1'%3E%3Cpath d='M50 3 61 37 97 50 61 63 50 97 39 63 3 50 39 37Z M50 18 58 42 82 50 58 58 50 82 42 58 18 50 42 42Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+body.light{
+  --bg:#f5f1e7;
+  --panel:#fffdf7;
+  --panel2:#f1e9d8;
+  --text:#1b2b35;
+  --muted:#687985;
+  --line:#ded3bd;
+  --shadow:0 15px 40px rgba(110,89,48,0.12);
+}
+body.ramadan{
+  --bg:#130b24;
+  --panel:#1f1338;
+  --panel2:#2b1a4d;
+  background-image:radial-gradient(circle at 50% -20%,#5b2d7a 0,transparent 48%),url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10a36 36 0 1 0 35 48A30 30 0 0 1 60 10Z' fill='%23d9b76b' fill-opacity='.14'/%3E%3Cpath d='M15 95 20 82 25 95 38 100 25 105 20 118 15 105 2 100Z' fill='%23d9b76b' fill-opacity='.15'/%3E%3C/svg%3E");
+}
+.announcement-bar{display:none;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:#071827;text-align:center;padding:8px 16px;font-weight:700;font-size:13px}
+.announcement-bar.show{display:block}
+.offline-bar{display:none;background:#263949;color:var(--gold2);text-align:center;padding:7px 14px;font-weight:700;font-size:12px;border-bottom:1px solid var(--line)}
+.offline-bar.show{display:block}
+
+/* شاشة قفل الموقع بالكامل عند تفعيل الصيانة من اللوحة */
+.site-lock-screen{
+  display:none;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  text-align:center;
+}
+.site-lock-screen.active{display:flex}
+.site-lock-card{
+  max-width:480px;
+  width:100%;
+  background:var(--panel);
+  border:1.5px solid var(--gold);
+  border-radius:26px;
+  padding:32px 24px;
+  box-shadow:var(--shadow);
+}
+.site-lock-card img{width:84px;height:84px;border-radius:22px;border:1.5px solid var(--gold);object-fit:cover;margin-bottom:14px}
+.site-lock-card h2{margin:0 0 10px;color:var(--gold2);font-size:24px}
+.site-lock-card p{margin:0 0 20px;color:var(--muted);line-height:1.9}
+
+header{max-width:1240px;margin:auto;padding:20px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:70px;height:70px;object-fit:cover;border-radius:20px;border:1.5px solid var(--gold);box-shadow:0 5px 25px rgba(0,0,0,0.35)}
+.brand h1{margin:0;color:var(--gold2);font-size:clamp(22px,4vw,32px);font-weight:800}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn,button,select,input,textarea{font:inherit}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 13px;cursor:pointer;transition:.2s;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,#b58b3c,var(--gold2));color:#071827;border:0;font-weight:800}
+.btn.danger{background:#5c1d24;border-color:#a8323e;color:#ffd6da}
+
+nav{max-width:1240px;margin:10px auto 20px;padding:0 20px 6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 15px;border-radius:30px;cursor:pointer;font-weight:600;font-size:13px;transition:.2s}
+nav button.active,nav button:hover{background:var(--gold);color:#071827;border-color:var(--gold);font-weight:800}
+
+main{max-width:1240px;margin:auto;padding:0 20px 30px}
+.hero{border:1px solid rgba(217,183,107,0.35);background:linear-gradient(125deg,rgba(16,43,64,0.94),rgba(23,51,75,0.92));border-radius:26px;padding:26px;display:grid;grid-template-columns:1.35fr 1fr;gap:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+body.ramadan .hero{background:linear-gradient(125deg,rgba(42,20,76,0.95),rgba(24,13,46,0.95))}
+body.light .hero{background:linear-gradient(125deg,#fffdf8,#f3ead7)}
+.eyebrow{color:var(--gold);font-size:13px;font-weight:700}
+.hero h2{font-size:clamp(24px,4vw,38px);margin:7px 0;color:var(--text)}
+.hero p{color:var(--muted);line-height:1.9;margin:5px 0 16px}
+.clockbox{display:flex;flex-wrap:wrap;gap:12px}
+.clock{background:rgba(7,24,39,0.65);border:1px solid rgba(217,183,107,0.4);border-radius:16px;padding:14px 18px;min-width:185px;flex:1}
+body.light .clock{background:rgba(255,255,255,0.85)}
+.clock small{display:block;color:var(--gold);font-weight:700;font-size:12px;margin-bottom:4px}
+.clock strong{font-size:20px;color:var(--gold2);font-variant-numeric:tabular-nums;display:block}
+body.light .clock strong{color:#8c6318}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
+.card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.card.full{grid-column:1/-1}
+.card h3{margin:0 0 13px;color:var(--gold);font-size:19px}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.select,.input{width:100%;padding:11px 12px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);margin:5px 0 10px;outline:none}
+.select:focus,.input:focus{border-color:var(--gold)}
+
+.prayers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.prayer{background:var(--panel2);border:1px solid var(--line);border-radius:14px;text-align:center;padding:13px 6px}
+.prayer.next-active{border-color:var(--gold);background:rgba(217,183,107,0.14)}
+.prayer span{display:block;color:var(--muted);font-size:12px}
+.prayer b{display:block;font-size:17px;color:var(--gold2);margin-top:5px;font-variant-numeric:tabular-nums}
+.nextprayer{margin-top:14px;background:rgba(217,183,107,0.12);border:1px solid rgba(217,183,107,0.4);padding:13px 15px;border-radius:13px;color:var(--gold2);font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+.section{display:none}
+.section.active{display:block}
+.ayah{font:24px/2.1 'Amiri',serif;text-align:center;background:var(--panel2);padding:18px;border-radius:15px;border:1px solid var(--line)}
+.quran-text{font:25px/2.25 'Amiri',serif;text-align:justify;max-height:460px;overflow-y:auto;padding:18px;background:var(--panel2);border-radius:14px;margin-top:12px;border:1px solid var(--line)}
+.adhkar-item{padding:14px;border-bottom:1px solid var(--line);line-height:2.05}
+.adhkar-item:last-child{border-bottom:0}
+.adhkar-item strong{color:var(--gold2);display:block;margin-bottom:4px;font-size:15px}
+.counter{font-size:52px;color:var(--gold2);font-weight:800;text-align:center;margin:10px;font-variant-numeric:tabular-nums}
+.tasbeeh-button{width:150px;height:150px;border-radius:50%;border:7px solid rgba(217,183,107,0.6);background:linear-gradient(145deg,#173b53,#071827);color:#f4d99a;font-size:28px;font-weight:800;display:block;margin:15px auto;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
+.pill{background:rgba(217,183,107,0.16);color:var(--gold2);padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700}
+audio{width:100%;margin-top:10px;border-radius:12px}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:10px;text-align:center}
+th{background:var(--panel2);color:var(--gold2)}
+
+.story-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.story-card h4{margin:0 0 6px;color:var(--gold2);font-size:17px}
+.toast-banner{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel);border:1.5px solid var(--gold);color:var(--text);padding:13px 18px;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,0.6);z-index:999;display:none;align-items:center;gap:12px;max-width:92vw}
+.toast-banner.show{display:flex}
+
+footer{text-align:center;padding:26px 15px;color:var(--gold);font-size:14px;border-top:1px solid rgba(217,183,107,0.18);margin-top:20px}
+footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:700;color:var(--gold2)}
+
+@media(max-width:860px){.prayers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:20px}.card{grid-column:1/-1}.brand img{width:58px;height:58px}}
+</style>
+</head>
+<body>
+
+<div class="site-lock-screen" id="siteLockScreen">
+  <div class="site-lock-card">
+    <img src="logo.jpg" alt="الشافع لك" onerror="this.src='https://placehold.co/140x140/071827/d9b76b?text=الشافع+لك'">
+    <h2>الموقع تحت الصيانة حاليًا</h2>
+    <p id="lockScreenMsg">الموقع مغلق حاليًا للصيانة والتطوير، سنعود قريبًا بإذن الله.</p>
+    <a href="admin.html" class="btn">دخول الإدارة</a>
+  </div>
+</div>
+
+<div id="userAppShell">
+  <div class="offline-bar" id="offlineBar">⚡ أنت الآن في وضع بدون إنترنت — الأذكار والسبحة وقصص الأنبياء والمواقيت والإعدادات المحفوظة تعمل محليًا.</div>
+  <div class="announcement-bar" id="announcementBar"></div>
+
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="شعار الشافع لك" onerror="this.src='https://placehold.co/140x140/071827/d9b76b?text=الشافع+لك'">
+      <div>
+        <h1 id="siteTitle">الشافع لك</h1>
+        <p id="siteSubtitle">رفيق يومك إلى الطاعة والسكينة</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="pill" id="netStatusPill">متصل بالإنترنت</span>
+      <a class="btn" id="headerYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ يوتيوب</a>
+      <button class="btn" id="darkBtn">☾ الوضع الليلي</button>
+      <button class="btn gold" id="notifyBtn">🔔 تفعيل الإشعارات</button>
+    </div>
+  </header>
+
+  <nav id="nav">
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="radio" data-sec="radio">إذاعة القرآن</button>
+    <button data-tab="quran" data-sec="quran">المصحف الشريف</button>
+    <button data-tab="adhkar" data-sec="adhkar">الأذكار والأدعية</button>
+    <button data-tab="tasbeeh" data-sec="tasbeeh">السبحة</button>
+    <button data-tab="ramadan-zakat" data-sec="ramadan-or-zakat">رمضان والزكاة</button>
+    <button data-tab="kids" data-sec="kids">الأطفال وقصص الأنبياء</button>
+    <button data-tab="months" data-sec="months">التقويم الهجري</button>
+    <button data-tab="fasting" data-sec="fasting">فضل الصيام والمناسبات</button>
+    <button data-tab="support" data-sec="support">تواصل مع الدعم</button>
+  </nav>
+
+  <main>
+    <section class="section active" id="home">
+      <div class="hero">
+        <div>
+          <span class="eyebrow" id="heroEyebrow">﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾</span>
+          <h2 id="heroTitle">اجعل يومك عامرًا بذكر الله</h2>
+          <p id="heroDesc">مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، وأذكارك اليومية… كلّها في مكان واحد.</p>
+          <div class="clockbox">
+            <div class="clock">
+              <small id="govClockLabel">توقيت القاهرة الآن (مصر)</small>
+              <strong id="egyptLocalClock">--:--:--</strong>
+            </div>
+            <div class="clock">
+              <small>التاريخ الهجري</small>
+              <strong id="hijriDate">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="background:rgba(7,24,39,0.65);border-color:rgba(217,183,107,0.4);height:100%">
+            <h3>📍 مدينتك في جمهورية مصر</h3>
+            <select class="select" id="city"></select>
+            <div class="row" style="margin-top:8px">
+              <span class="muted">التاريخ الميلادي:</span>
+              <b id="gregDate" style="font-size:13px">--</b>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <span class="muted">المناسبة اليوم:</span>
+              <b id="occasionBadge" style="font-size:13px;color:var(--gold2)">--</b>
+            </div>
+            <p class="note">صلاة على النبي ﷺ بصوت كل ساعة ونصف، وفي رمضان قبل الإفطار بـ 5 ثوانٍ يشتغل صوت «حان موعد الإفطار».</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="homeCardsGrid">
+        <div class="card full" id="block-prayers">
+          <div class="row" style="margin-bottom:12px">
+            <h3 style="margin:0">🕌 مواقيت الصلاة المحلية</h3>
+            <span class="pill" id="prayerStatus">جارٍ تحميل المواقيت…</span>
+          </div>
+          <div class="prayers" id="prayers"></div>
+          <div class="nextprayer">
+            <span id="nextPrayerText">يتم تحديد الصلاة القادمة…</span>
+            <span id="countdownTimer" style="font-variant-numeric:tabular-nums">--:--:--</span>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <div class="row" style="gap:8px">
+              <label class="muted" for="adhanSelect">صوت الأذان / الأصوات:</label>
+              <select class="select" id="adhanSelect" style="max-width:260px;margin:0">
+                <option value="makkah">أذان الحرم المكي</option>
+                <option value="madinah">أذان المسجد النبوي</option>
+                <option value="egypt">أذان مصري خاشع</option>
+                <option value="alafasy">أذان مشاري العفاسي</option>
+                <option value="off">بدون صوت</option>
+              </select>
+            </div>
+            <div class="row" style="gap:8px">
+              <button class="btn" id="testAdhan">▶ تجربة الأذان</button>
+              <button class="btn" id="testSalawatBtn">🕌 صلاة على النبي (كل ساعة ونصف)</button>
+              <button class="btn" id="testIftarBtn" data-sec="ramadan">🌙 حان موعد الإفطار (قبل 5ث)</button>
+              <button class="btn" id="testEidBtn" data-sec="eid">🎉 تجربة صوت العيد</button>
+              <button class="btn danger" id="stopAdhan" style="display:none">⏹ إيقاف الصوت</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="block-ayah">
+          <h3>📖 وردك اليومي</h3>
+          <div class="ayah" id="dailyAyah">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</div>
+          <p class="muted" style="text-align:center;margin:10px 0">سورة البقرة — آية ١٥٢</p>
+          <button class="btn gold" style="width:100%" onclick="showTab('quran')">افتح المصحف الشريف</button>
+        </div>
+
+        <div class="card" id="block-reminder">
+          <h3>🌙 تذكير اليوم</h3>
+          <p id="dailyReminder" style="line-height:2">الصلاة على وقتها من أحب الأعمال إلى الله، فاجعلها أولوية يومك.</p>
+          <div class="row" style="margin-top:14px">
+            <span class="pill" id="hourlyStatusPill">صلاة على النبي كل ساعة ونصف: مفعل</span>
+            <button class="btn" id="openRamadanZakatBtn" data-sec="ramadan-or-zakat" onclick="showTab('ramadan-zakat')">رمضان والزكاة</button>
+          </div>
+        </div>
+
+        <div class="card full" id="block-custom-widgets">
+          <h3>✨ إضافات وعناصر مخصصة</h3>
+          <div id="customWidgetsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="radio">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <h3>📻 إذاعة القرآن الكريم</h3>
+            <span class="pill">بث مباشر</span>
+          </div>
+          <p class="muted">استمع إلى إذاعة القرآن الكريم مباشرة (يتطلب اتصالًا بالإنترنت):</p>
+          <select class="select" id="radioStationSelect" style="max-width:340px">
+            <option value="https://stream.radioquran.com.eg:8002/stream">إذاعة القرآن الكريم من القاهرة</option>
+            <option value="https://n01.radiojar.com/8s5u5tpdtwzuv">إذاعة القرآن الكريم — بث عام</option>
+          </select>
+          <audio id="radioAudio" controls preload="none"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quran">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <h3>📚 المصحف الشريف كاملًا</h3>
+            <span class="pill">114 سورة</span>
+          </div>
+          <select class="select" id="surahSelect"></select>
+          <div class="row" style="justify-content:flex-start">
+            <select class="select" id="reciter" style="max-width:250px;margin:0">
+              <option value="ar.alafasy">مشاري راشد العفاسي</option>
+              <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            </select>
+            <button class="btn gold" id="loadSurah">عرض وتلاوة السورة</button>
+          </div>
+          <audio id="quranAudio" controls></audio>
+          <div class="quran-text" id="quranText">اختر السورة ثم اضغط «عرض وتلاوة السورة».</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="adhkar">
+      <div class="grid">
+        <div class="card full">
+          <h3>🤲 أذكار اليوم والليلة والأدعية</h3>
+          <div class="row" style="justify-content:flex-start;margin-bottom:12px">
+            <button class="btn gold" data-kind="morning">أذكار الصباح</button>
+            <button class="btn" data-kind="evening">أذكار المساء</button>
+            <button class="btn" data-kind="sleep">أذكار النوم</button>
+            <button class="btn" data-kind="duas">أدعية جامعة</button>
+          </div>
+          <div id="adhkarList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tasbeeh">
+      <div class="grid">
+        <div class="card full" style="text-align:center">
+          <h3>📿 سبحتك الإلكترونية</h3>
+          <select class="select" id="tasbeehPhraseSelect" style="max-width:340px;margin:0 auto 10px">
+            <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+            <option value="الحمد لله">الحمد لله</option>
+            <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+            <option value="الله أكبر">الله أكبر</option>
+            <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+            <option value="اللهم صل وسلم وبارك على نبينا محمد ﷺ">اللهم صل وسلم وبارك على نبينا محمد ﷺ</option>
+          </select>
+          <div class="pill" id="activeTasbeehPhrase">سبحان الله وبحمده</div>
+          <div class="counter" id="count">0</div>
+          <button class="tasbeeh-button" id="countBtn">سَبِّح</button>
+          <div class="row" style="justify-content:center;margin-top:12px">
+            <button class="btn" id="resetCount">إعادة العداد</button>
+            <span class="pill" id="totalTasbeehPill">الإجمالي الكلي: 0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ramadan-zakat">
+      <div class="grid">
+        <div class="card" id="ramadanWhyCard" data-sec="ramadan">
+          <h3>🌙 لماذا نصوم رمضان وفضله علينا؟</h3>
+          <p id="ramadanWhyText" style="line-height:2"></p>
+        </div>
+
+        <div class="card" id="zakatCalcCard" data-sec="zakat">
+          <h3>💰 حاسبة زكاة الفطر</h3>
+          <label class="muted">عدد الأفراد</label>
+          <input type="number" id="zakatPeopleInput" class="input" min="1" value="1">
+          <div class="row">
+            <span class="muted">قيمة الفرد (حسب الإفتاء):</span>
+            <b id="zakatUnitVal" style="color:var(--gold2)">35 جنيه</b>
+          </div>
+          <div class="nextprayer" style="margin-top:12px">
+            <span>إجمالي زكاة الفطر المستحقة:</span>
+            <b id="zakatTotalVal" style="font-size:20px">35 جنيه</b>
+          </div>
+        </div>
+
+        <div class="card full" id="imsakiyahCard" data-sec="ramadan">
+          <h3>🗓️ إمساكية شهر رمضان (حسب المحافظة المختارة)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>الإمساك / الفجر</th>
+                  <th>الشروق</th>
+                  <th>الظهر</th>
+                  <th>العصر</th>
+                  <th>المغرب / الإفطار</th>
+                  <th>العشاء</th>
+                </tr>
+              </thead>
+              <tbody id="imsakiyahBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kids">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <h3>🧒 صفحة الأطفال — قصص الأنبياء</h3>
+            <a class="btn gold" id="kidsYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ قصص وفيديوهات على يوتيوب</a>
+          </div>
+          <p class="muted">قصص مبسطة وممتعة للأطفال عن الأنبياء والمرسلين:</p>
+          <div id="prophetsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="months">
+      <div class="grid">
+        <div class="card full">
+          <h3>🌙 الشهور الهجرية</h3>
+          <div class="prayers" id="monthsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fasting">
+      <div class="grid">
+        <div class="card">
+          <h3>✨ ليلة القدر</h3>
+          <p id="laylatAlQadrText" style="line-height:2"></p>
+        </div>
+        <div class="card">
+          <h3>🌕 الأيام البيض</h3>
+          <p id="whiteDaysText" style="line-height:2"></p>
+        </div>
+        <div class="card">
+          <h3>⛰️ يوم عرفة</h3>
+          <p id="arafahText" style="line-height:2"></p>
+        </div>
+        <div class="card">
+          <h3>📅 لماذا نصوم الاثنين والخميس؟</h3>
+          <p id="monThuText" style="line-height:2"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="grid">
+        <div class="card full">
+          <h3>💬 تواصل مع الدعم</h3>
+          <p class="muted">أرسل رسالتك أو استفسارك لتصل إلى لوحة الإدارة ونرد عليك هنا.</p>
+          <label class="muted">اسمك (اختياري)</label>
+          <input type="text" id="supportName" class="input" placeholder="اكتب اسمك">
+          <label class="muted">رسالتك للدعم</label>
+          <textarea id="supportText" class="input" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+          <button class="btn gold" id="sendSupportBtn">إرسال الرسالة للدعم</button>
+          <div id="userSupportReplies" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="names">
+      <span>Develop by Omar Elhedaby</span>
+      <span>|</span>
+      <span>Develop by Mohamed Abdallah</span>
+    </div>
+    <div style="margin-top:8px">الشافع لك © <span id="year"></span> — اللهم اجعله عملًا خالصًا نافعًا</div>
+  </footer>
+</div>
+
+<div class="toast-banner" id="toastBanner">
+  <span id="toastText"></span>
+  <button class="btn" onclick="document.getElementById('toastBanner').classList.remove('show')" style="padding:5px 9px;font-size:12px">✕</button>
+</div>
+
+<script>
+const cities = [
+  ["القاهرة", 30.0444, 31.2357], ["الجيزة", 30.0131, 31.2089], ["الإسكندرية", 31.2001, 29.9187],
+  ["بورسعيد", 31.2653, 32.3019], ["السويس", 29.9668, 32.5498], ["الإسماعيلية", 30.5965, 32.2715],
+  ["دمياط", 31.4175, 31.8144], ["الدقهلية", 31.0364, 31.3807], ["الشرقية", 30.5877, 31.5020],
+  ["القليوبية", 30.3292, 31.2168], ["كفر الشيخ", 31.1107, 30.9388], ["الغربية", 30.8754, 31.0335],
+  ["المنوفية", 30.5972, 30.9876], ["البحيرة", 31.0409, 30.4700], ["الفيوم", 29.3084, 30.8428],
+  ["بني سويف", 29.0661, 31.0994], ["المنيا", 28.1099, 30.7503], ["أسيوط", 27.1783, 31.1859],
+  ["سوهاج", 26.5591, 31.6957], ["قنا", 26.1551, 32.7160], ["الأقصر", 25.6872, 32.6396],
+  ["أسوان", 24.0889, 32.8998], ["البحر الأحمر", 27.2579, 33.8116], ["الوادي الجديد", 25.4390, 30.5586],
+  ["مطروح", 31.3543, 27.2373], ["شمال سيناء", 31.1321, 33.8033], ["جنوب سيناء", 28.5560, 33.9503]
+];
+
+const prayerNames = ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"];
+const prayerKeys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+const $ = id => document.getElementById(id);
+
+let timings = null;
+let lastIftarKey = "";
+let lastSalawatSlotKey = "";
+let currentAudio = null;
+let count = Number(localStorage.getItem("shafe_tasbeeh_count") || 0);
+let totalCount = Number(localStorage.getItem("shafe_tasbeeh_total") || 0);
+
+const defaultCfg = {
+  siteTitle: "الشافع لك",
+  siteSubtitle: "رفيق يومك إلى الطاعة والسكينة",
+  heroEyebrow: "﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾",
+  heroTitle: "اجعل يومك عامرًا بذكر الله",
+  heroDesc: "مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، وأذكارك اليومية… كلّها في مكان واحد.",
+  dailyAyah: "﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾",
+  announcement: "",
+  defaultCity: 0,
+  themeMode: "dark",
+  maintenanceMode: false,
+  maintenanceMsg: "الموقع مغلق حاليًا للصيانة والتطوير، سنعود قريبًا بإذن الله.",
+  hourlyReminder: true,
+  hourlyText: "اللهم صل وسلم وبارك على نبينا محمد ﷺ (تذكير كل ساعة ونصف)",
+  goldColor: "#d9b76b",
+  salawatUrl: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3",
+  iftarUrl: "https://www.islamcan.com/audio/adhan/azan15.mp3",
+  eidSongUrl: "",
+  radioUrl: "https://stream.radioquran.com.eg:8002/stream",
+  youtubeUrl: "https://www.youtube.com/@amgad_samir",
+  zakatPerPerson: 35,
+  ramadanWhy: "نفرض صوم رمضان لتحقيق التقوى، وتهذيب النفس، ومضاعفة الأجر، وتجديد الصلة بالقرآن الكريم.",
+  laylatAlQadr: "تحرّوا ليلة القدر في العشر الأواخر من رمضان؛ فهي خير من ألف شهر.",
+  whiteDays: "تذكير بصيام الأيام البيض (13، 14، 15)؛ صيامها كصيام الدهر كله.",
+  arafah: "صيام يوم عرفة (9 ذي الحجة) يكفّر السنة التي قبله والسنة التي بعده.",
+  monThu: "نصوم الاثنين والخميس اتباعًا لسنة النبي ﷺ لأن فيهما تُعرض الأعمال على الله.",
+  enabledSections: {
+    radio: true,
+    quran: true,
+    adhkar: true,
+    tasbeeh: true,
+    ramadan: false,
+    zakat: false,
+    kids: true,
+    months: true,
+    fasting: true,
+    support: true,
+    eid: false
+  },
+  customAdhkar: { morning: [], evening: [], sleep: [], duas: [] },
+  customSounds: [],
+  customWidgets: [],
+  prophetStories: [
+    { title: "سيدنا آدم عليه السلام", lesson: "التوبة والاستغفار والرجوع إلى الله", story: "خلق الله آدم بيده ونفخ فيه من روحه وأسجد له الملائكة، وعندما أخطأ استغفر فتاب الله عليه." },
+    { title: "سيدنا نوح عليه السلام", lesson: "الصبر والثبات على الحق", story: "دعا نوح قومه سنين طويلة وصبر على أذاهم، وبنى السفينة بأمر الله فنجا هو ومن آمن معه." },
+    { title: "سيدنا إبراهيم عليه السلام", lesson: "التوكل على الله واليقين", story: "أُلقِي إبراهيم في النار فجعلها الله بردًا وسلامًا عليه، وبنى الكعبة المشرفة مع ابنه إسماعيل." },
+    { title: "سيدنا محمد ﷺ", lesson: "الرحمة والصدق وحسن الخلق", story: "خاتم الأنبياء والمرسلين، بعثه الله رحمة للعالمين ليعلم الناس الخير والمحبة والعبادة." }
+  ]
+};
+
+function syncUrlConfigIfPresent() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const encoded = params.get("cfg");
+    if (encoded) {
+      const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+      localStorage.setItem("shafe_ui_config", JSON.stringify(decoded));
+    }
+  } catch (e) {}
+}
+
+function getCfg() {
+  try {
+    const raw = localStorage.getItem("shafe_ui_config");
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      ...defaultCfg,
+      ...parsed,
+      enabledSections: { ...defaultCfg.enabledSections, ...(parsed.enabledSections || {}) }
+    };
+  } catch (e) {
+    return { ...defaultCfg };
+  }
+}
+
+function showToast(msg) {
+  $("toastText").textContent = msg;
+  $("toastBanner").classList.add("show");
+}
+
+function playAudioUrl(url, label = "تشغيل الصوت") {
+  if (!navigator.onLine && !url.startsWith("data:")) {
+    showToast("أنت في وضع بدون إنترنت؛ الصوت الخارجي يتطلب اتصالًا بالشبكة.");
+    return;
+  }
+  if (!url) {
+    showToast("لم يتم تحديد رابط صوتي لهذا العنصر في لوحة التحكم بعد.");
+    return;
+  }
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+  currentAudio = new Audio(url);
+  $("stopAdhan").style.display = "inline-flex";
+  currentAudio.onended = () => { $("stopAdhan").style.display = "none"; };
+  currentAudio.play().then(() => {
+    showToast(`🔊 ${label}`);
+  }).catch(() => {
+    $("stopAdhan").style.display = "none";
+    showToast("اضغط مرة أخرى لتشغيل الصوت في المتصفح.");
+  });
+}
+
+$("stopAdhan").onclick = () => {
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+  $("stopAdhan").style.display = "none";
+};
+
+function updateNetworkStatus() {
+  const online = navigator.onLine;
+  $("offlineBar").classList.toggle("show", !online);
+  $("netStatusPill").textContent = online ? "متصل بالإنترنت" : "بدون إنترنت";
+}
+window.addEventListener("online", () => { updateNetworkStatus(); loadTimes(); });
+window.addEventListener("offline", updateNetworkStatus);
+
+function applySectionsVisibility(sec) {
+  document.querySelectorAll("nav button[data-sec]").forEach(btn => {
+    const tag = btn.dataset.sec;
+    if (tag === "ramadan-or-zakat") {
+      btn.style.display = (sec.ramadan || sec.zakat) ? "" : "none";
+    } else {
+      btn.style.display = sec[tag] === false ? "none" : "";
+    }
+  });
+
+  document.querySelectorAll("[data-sec='ramadan']").forEach(el => {
+    el.style.display = sec.ramadan ? "" : "none";
+  });
+  document.querySelectorAll("[data-sec='zakat']").forEach(el => {
+    el.style.display = sec.zakat ? "" : "none";
+  });
+  document.querySelectorAll("[data-sec='eid']").forEach(el => {
+    el.style.display = sec.eid ? "" : "none";
+  });
+
+  const rzBtn = $("openRamadanZakatBtn");
+  if (rzBtn) rzBtn.style.display = (sec.ramadan || sec.zakat) ? "" : "none";
+
+  const activeSec = document.querySelector(".section.active");
+  if (activeSec && activeSec.id !== "home") {
+    const navBtn = document.querySelector(`nav button[data-tab="${activeSec.id}"]`);
+    if (navBtn && navBtn.style.display === "none") showTab("home");
+  }
+}
+
+function applyConfig() {
+  const cfg = getCfg();
+
+  // إغلاق الموقع بالكامل وقت الصيانة
+  if (cfg.maintenanceMode) {
+    $("lockScreenMsg").textContent = cfg.maintenanceMsg || defaultCfg.maintenanceMsg;
+    $("siteLockScreen").classList.add("active");
+    $("userAppShell").style.display = "none";
+    return;
+  } else {
+    $("siteLockScreen").classList.remove("active");
+    $("userAppShell").style.display = "";
+  }
+
+  $("siteTitle").textContent = cfg.siteTitle;
+  $("docTitle").textContent = cfg.siteTitle + " | رفيق يومك";
+  $("siteSubtitle").textContent = cfg.siteSubtitle;
+  $("heroEyebrow").textContent = cfg.heroEyebrow;
+  $("heroTitle").textContent = cfg.heroTitle;
+  $("heroDesc").textContent = cfg.heroDesc;
+  $("dailyAyah").textContent = cfg.dailyAyah;
+  document.documentElement.style.setProperty("--gold", cfg.goldColor);
+
+  $("headerYoutubeBtn").href = cfg.youtubeUrl;
+  $("kidsYoutubeBtn").href = cfg.youtubeUrl;
+  $("radioAudio").src = cfg.radioUrl;
+
+  if (cfg.announcement) {
+    $("announcementBar").textContent = cfg.announcement;
+    $("announcementBar").classList.add("show");
+  } else {
+    $("announcementBar").classList.remove("show");
+  }
+
+  $("hourlyStatusPill").textContent = cfg.hourlyReminder ? "صلاة على النبي كل ساعة ونصف: مفعل" : "صلاة على النبي كل ساعة ونصف: متوقف";
+
+  if (cfg.themeMode === "light") document.body.classList.add("light");
+  else document.body.classList.remove("light");
+
+  document.body.classList.toggle("ramadan", Boolean(cfg.enabledSections.ramadan));
+
+  if (localStorage.getItem("shafe_user_city") === null) {
+    $("city").value = String(cfg.defaultCity);
+  }
+
+  const sel = $("adhanSelect");
+  sel.innerHTML = `
+    <option value="makkah">أذان الحرم المكي</option>
+    <option value="madinah">أذان المسجد النبوي</option>
+    <option value="egypt">أذان مصري خاشع</option>
+    <option value="alafasy">أذان مشاري العفاسي</option>
+    <option value="off">بدون صوت</option>
+  `;
+  (cfg.customSounds || []).forEach((s, i) => {
+    const opt = document.createElement("option");
+    opt.value = `custom:${i}`;
+    opt.textContent = `🎵 ${s.name}`;
+    sel.appendChild(opt);
+  });
+
+  const widgets = cfg.customWidgets || [];
+  $("customWidgetsContainer").innerHTML = widgets.length ? widgets.map(w => `
+    <div class="story-card">
+      <h4>${w.title}</h4>
+      <p style="margin:6px 0;line-height:1.9">${w.desc}</p>
+      ${w.link ? `<a class="btn gold" href="${w.link}" target="_blank" rel="noopener">فتح الرابط</a>` : ""}
+    </div>
+  `).join("") : "<p class='muted'>يمكنك إضافة أي عناصر أو إعلانات أو روابط من لوحة التحكم.</p>";
+
+  $("ramadanWhyText").textContent = cfg.ramadanWhy;
+  $("laylatAlQadrText").textContent = cfg.laylatAlQadr;
+  $("whiteDaysText").textContent = cfg.whiteDays;
+  $("arafahText").textContent = cfg.arafah;
+  $("monThuText").textContent = cfg.monThu;
+  $("zakatUnitVal").textContent = `${cfg.zakatPerPerson} جنيه`;
+  updateZakatCalc();
+
+  $("prophetsContainer").innerHTML = (cfg.prophetStories || []).map(p => `
+    <div class="story-card">
+      <h4>🌟 ${p.title}</h4>
+      <p style="line-height:2;margin:6px 0">${p.story}</p>
+      <span class="pill">الدرس المستفاد: ${p.lesson}</span>
+    </div>
+  `).join("");
+
+  if (Array.isArray(cfg.blocksOrder)) {
+    const grid = $("homeCardsGrid");
+    cfg.blocksOrder.forEach(item => {
+      const el = $(item.id);
+      if (el) {
+        el.style.display = item.visible ? "" : "none";
+        grid.appendChild(el);
+      }
+    });
+  }
+
+  applySectionsVisibility(cfg.enabledSections);
+
+  const activeKind = document.querySelector("[data-kind].gold")?.dataset.kind || "morning";
+  renderAdhkar(activeKind);
+  renderUserSupportReplies();
+}
+
+function updateZakatCalc() {
+  const cfg = getCfg();
+  const people = Math.max(1, Number($("zakatPeopleInput").value || 1));
+  const unit = Number(cfg.zakatPerPerson || 35);
+  $("zakatTotalVal").textContent = `${people * unit} جنيه`;
+}
+$("zakatPeopleInput").oninput = updateZakatCalc;
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "shafe_ui_config" || e.key === "shafe_support_msgs" || e.key === "shafe_cached_timings") {
+    applyConfig();
+    loadTimes();
+  }
+});
+
+function showTab(id) {
+  document.querySelectorAll(".section").forEach(x => x.classList.toggle("active", x.id === id));
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("active", x.dataset.tab === id));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+window.showTab = showTab;
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+$("year").textContent = new Date().getFullYear();
+
+cities.forEach((c, i) => {
+  const o = document.createElement("option");
+  o.value = i;
+  o.textContent = c[0];
+  $("city").append(o);
+});
+$("city").value = localStorage.getItem("shafe_user_city") || "0";
+$("city").onchange = () => {
+  localStorage.setItem("shafe_user_city", $("city").value);
+  loadTimes();
+};
+
+$("darkBtn").onclick = () => document.body.classList.toggle("light");
+
+function format12Hour(time24) {
+  const [hStr, mStr] = time24.split(" ")[0].split(":");
+  let h = Number(hStr);
+  const suffix = h >= 12 ? "م" : "ص";
+  h = h % 12 || 12;
+  return `${String(h).padStart(2, "0")}:${mStr} ${suffix}`;
+}
+
+function timeMinutes(t) {
+  const [h, m] = t.split(" ")[0].split(":").map(Number);
+  return h * 60 + m;
+}
+
+function updateClockAndOccasion() {
+  const cfg = getCfg();
+  if (cfg.maintenanceMode) return;
+
+  const now = new Date();
+  const egyptNow = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
+  const cityName = cities[Number($("city").value || 0)][0];
+
+  $("govClockLabel").textContent = `توقيت ${cityName} الآن (مصر)`;
+  $("egyptLocalClock").textContent = new Intl.DateTimeFormat("ar-EG", {
+    timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
+  }).format(now);
+
+  $("gregDate").textContent = new Intl.DateTimeFormat("ar-EG", { timeZone: "Africa/Cairo", dateStyle: "full" }).format(now);
+  $("hijriDate").textContent = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+    timeZone: "Africa/Cairo", day: "numeric", month: "long", year: "numeric"
+  }).format(now);
+
+  const weekday = egyptNow.getDay();
+  let occasion = "يوم مبارك";
+  if (cfg.enabledSections.ramadan) occasion = "🌙 وضع رمضان مفعل";
+  if (cfg.enabledSections.eid) occasion = "🎉 وضع العيد مفعل";
+  if (weekday === 1 || weekday === 4) occasion += " · صيام الاثنين والخميس";
+  $("occasionBadge").textContent = occasion;
+
+  const currentSecOfDay = egyptNow.getHours() * 3600 + egyptNow.getMinutes() * 60 + egyptNow.getSeconds();
+
+  // الصلاة على النبي ﷺ كل ساعة ونصف (كل 5400 ثانية = 90 دقيقة) يوميًا بصوت
+  if (cfg.hourlyReminder) {
+    const slot90 = Math.floor(currentSecOfDay / 5400);
+    const slotSec = slot90 * 5400;
+    const slotKey = `${egyptNow.toDateString()}-${slot90}`;
+    if (currentSecOfDay >= slotSec && currentSecOfDay <= slotSec + 2 && lastSalawatSlotKey !== slotKey) {
+      lastSalawatSlotKey = slotKey;
+      playAudioUrl(cfg.salawatUrl, cfg.hourlyText || "اللهم صل وسلم وبارك على نبينا محمد ﷺ (كل ساعة ونصف)");
+    }
+  }
+
+  // في رمضان (عند فتح صنف رمضان من اللوحة): قبل الإفطار (المغرب) بـ 5 ثوانٍ يشتغل صوت «حان موعد الإفطار»
+  if (timings && cfg.enabledSections.ramadan) {
+    const maghribSecOfDay = timeMinutes(timings.Maghrib) * 60;
+    const iftarTriggerSec = maghribSecOfDay - 5;
+    const iKey = `${egyptNow.toDateString()}-iftar-5s`;
+    if (currentSecOfDay >= iftarTriggerSec && currentSecOfDay <= iftarTriggerSec + 2 && lastIftarKey !== iKey) {
+      lastIftarKey = iKey;
+      playAudioUrl(cfg.iftarUrl, "حان موعد الإفطار — تقبل الله صيامكم");
+    }
+  }
+}
+
+const adhanUrls = {
+  makkah: "https://www.islamcan.com/audio/adhan/azan1.mp3",
+  madinah: "https://www.islamcan.com/audio/adhan/azan2.mp3",
+  egypt: "https://www.islamcan.com/audio/adhan/azan15.mp3",
+  alafasy: "https://www.islamcan.com/audio/adhan/azan20.mp3"
+};
+
+$("testAdhan").onclick = () => {
+  const cfg = getCfg();
+  const val = $("adhanSelect").value;
+  if (val === "off") return;
+  if (val.startsWith("custom:")) {
+    const idx = Number(val.split(":")[1]);
+    playAudioUrl(cfg.customSounds?.[idx]?.url, cfg.customSounds?.[idx]?.name);
+  } else {
+    playAudioUrl(adhanUrls[val], "الأذان");
+  }
+};
+$("testSalawatBtn").onclick = () => playAudioUrl(getCfg().salawatUrl, "الصلاة على النبي ﷺ (كل ساعة ونصف)");
+$("testIftarBtn").onclick = () => playAudioUrl(getCfg().iftarUrl, "حان موعد الإفطار");
+$("testEidBtn").onclick = () => playAudioUrl(getCfg().eidSongUrl, "يا ليلة العيد");
+
+function renderTimingsUI(t, cityLabel) {
+  timings = t;
+  $("prayerStatus").textContent = cityLabel;
+  $("prayers").innerHTML = prayerKeys.map((k, i) => `
+    <div class="prayer" id="pcard-${i}"><span>${prayerNames[i]}</span><b>${format12Hour(t[k])}</b></div>
+  `).join("");
+  buildImsakiyah(t);
+  updateCountdown();
+}
+
+function loadTimes() {
+  const idx = Number($("city").value || 0);
+  const c = cities[idx];
+  const cacheMap = JSON.parse(localStorage.getItem("shafe_cached_timings") || "{}");
+  if (cacheMap[c[0]]) {
+    renderTimingsUI(cacheMap[c[0]], `مواقيت محفوظة · ${c[0]}`);
+  } else {
+    $("prayerStatus").textContent = "جارٍ تحميل المواقيت…";
+  }
+
+  if (!navigator.onLine) return;
+
+  fetch(`https://api.aladhan.com/v1/timings?latitude=${c[1]}&longitude=${c[2]}&method=5`)
+    .then(r => r.json())
+    .then(j => {
+      if (j.code !== 200) throw new Error();
+      cacheMap[c[0]] = j.data.timings;
+      localStorage.setItem("shafe_cached_timings", JSON.stringify(cacheMap));
+      renderTimingsUI(j.data.timings, `مواقيت اليوم · ${c[0]}`);
+    })
+    .catch(() => {
+      if (!timings) $("prayerStatus").textContent = "وضع بدون إنترنت";
+    });
+}
+
+function buildImsakiyah(t) {
+  let rows = "";
+  for (let d = 1; d <= 30; d++) {
+    rows += `<tr>
+      <td>رمضان ${d}</td>
+      <td>${format12Hour(t.Fajr)}</td>
+      <td>${format12Hour(t.Sunrise)}</td>
+      <td>${format12Hour(t.Dhuhr)}</td>
+      <td>${format12Hour(t.Asr)}</td>
+      <td>${format12Hour(t.Maghrib)}</td>
+      <td>${format12Hour(t.Isha)}</td>
+    </tr>`;
+  }
+  $("imsakiyahBody").innerHTML = rows;
+}
+
+function updateCountdown() {
+  if (!timings) return;
+  const now = new Date();
+  const egyptNow = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
+  const mins = egyptNow.getHours() * 60 + egyptNow.getMinutes();
+  const secs = egyptNow.getSeconds();
+
+  let next = null;
+  for (const i of [0, 2, 3, 4, 5]) {
+    const v = timeMinutes(timings[prayerKeys[i]]);
+    if (v > mins) { next = { i, v, tomorrow: false }; break; }
+  }
+  if (!next) next = { i: 0, v: timeMinutes(timings.Fajr), tomorrow: true };
+
+  document.querySelectorAll(".prayer").forEach(el => el.classList.remove("next-active"));
+  $(`pcard-${next.i}`)?.classList.add("next-active");
+
+  const diffSec = (next.v - mins + (next.tomorrow ? 1440 : 0)) * 60 - secs;
+  const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+  const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+  const ss = String(diffSec % 60).padStart(2, "0");
+  $("nextPrayerText").textContent = `الصلاة القادمة: ${prayerNames[next.i]} (${format12Hour(timings[prayerKeys[next.i]])})`;
+  $("countdownTimer").textContent = `متبقي ${hh}:${mm}:${ss}`;
+}
+
+const surahs = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+surahs.forEach((s, i) => {
+  const o = document.createElement("option");
+  o.value = i + 1;
+  o.textContent = `${i + 1}. سورة ${s}`;
+  $("surahSelect").append(o);
+});
+$("loadSurah").onclick = async () => {
+  const n = $("surahSelect").value;
+  if (!navigator.onLine) {
+    $("quranText").textContent = "أنت في وضع بدون إنترنت؛ يرجى الاتصال بالإنترنت لتحميل السورة أو التلاوة.";
+    return;
+  }
+  $("quranText").textContent = "جارٍ تحميل السورة…";
+  const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}`);
+  const j = await r.json();
+  $("quranText").textContent = j.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(" ");
+  $("quranAudio").src = `https://cdn.islamic.network/quran/audio-surah/128/${$("reciter").value}/${n}.mp3`;
+};
+
+const baseAdhkar = {
+  morning: [
+    ["أصبحنا وأصبح الملك لله", "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده."],
+    ["سيد الاستغفار", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت."],
+    ["رضيت بالله ربًا", "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا."],
+    ["حسبي الله لا إله إلا هو", "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم (سبع مرات)."]
+  ],
+  evening: [
+    ["أمسينا وأمسى الملك لله", "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها."],
+    ["أعوذ بكلمات الله التامات", "أعوذ بكلمات الله التامات من شر ما خلق (ثلاث مرات)."],
+    ["بسم الله الذي لا يضر", "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (ثلاث مرات)."]
+  ],
+  sleep: [
+    ["باسمك اللهم أموت وأحيا", "باسمك اللهم أموت وأحيا."],
+    ["آية الكرسي قبل النوم", "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ…"],
+    ["اللهم قني عذابك", "اللهم قني عذابك يوم تبعث عبادك (ثلاث مرات)."]
+  ],
+  duas: [
+    ["ربنا آتنا في الدنيا حسنة", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ."],
+    ["دعاء الهداية والرحمة", "اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت."],
+    ["دعاء تفريج الكرب", "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم."]
+  ]
+};
+
+function renderAdhkar(k) {
+  const cfg = getCfg();
+  const list = [...(baseAdhkar[k] || []), ...((cfg.customAdhkar && cfg.customAdhkar[k]) || [])];
+  $("adhkarList").innerHTML = list.map(x => `<div class="adhkar-item"><strong>${x[0]}</strong>${x[1]}</div>`).join("");
+}
+document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-kind]").forEach(x => x.classList.remove("gold"));
+  b.classList.add("gold");
+  renderAdhkar(b.dataset.kind);
+});
+
+$("tasbeehPhraseSelect").onchange = () => {
+  $("activeTasbeehPhrase").textContent = $("tasbeehPhraseSelect").value;
+};
+
+$("count").textContent = count;
+$("totalTasbeehPill").textContent = `الإجمالي الكلي: ${totalCount}`;
+$("countBtn").onclick = () => {
+  count++; totalCount++;
+  $("count").textContent = count;
+  $("totalTasbeehPill").textContent = `الإجمالي الكلي: ${totalCount}`;
+  localStorage.setItem("shafe_tasbeeh_count", count);
+  localStorage.setItem("shafe_tasbeeh_total", totalCount);
+};
+$("resetCount").onclick = () => { count = 0; $("count").textContent = 0; localStorage.setItem("shafe_tasbeeh_count", 0); };
+
+const hijriMonths = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+hijriMonths.forEach((m, i) => {
+  const d = document.createElement("div");
+  d.className = "prayer";
+  d.innerHTML = `<span>الشهر ${String(i + 1).padStart(2, "0")}</span><b>${m}</b>`;
+  $("monthsList").append(d);
+});
+
+$("sendSupportBtn").onclick = () => {
+  const text = $("supportText").value.trim();
+  if (!text) return;
+  const sender = $("supportName").value.trim() || "مستخدم";
+  const msgs = JSON.parse(localStorage.getItem("shafe_support_msgs") || "[]");
+  msgs.unshift({ sender, text, reply: "", time: new Date().toLocaleString("ar-EG") });
+  localStorage.setItem("shafe_support_msgs", JSON.stringify(msgs));
+  $("supportText").value = "";
+  renderUserSupportReplies();
+  showToast("✅ تم إرسال رسالتك إلى فريق الدعم!");
+};
+
+function renderUserSupportReplies() {
+  const msgs = JSON.parse(localStorage.getItem("shafe_support_msgs") || "[]");
+  $("userSupportReplies").innerHTML = msgs.map(m => `
+    <div class="story-card">
+      <b>رسالتك (${m.sender}):</b>
+      <p style="margin:6px 0">${m.text}</p>
+      ${m.reply ? `<div style="background:rgba(217,183,107,0.14);padding:8px 12px;border-radius:10px;color:var(--gold2)"><b>رد الدعم:</b> ${m.reply}</div>` : `<span class="muted" style="font-size:12px">بانتظار رد الدعم…</span>`}
+    </div>
+  `).join("");
+}
+
+// تعبئة قائمة المحافظات في مصر
+if ($("city")) {
+  cities.forEach((c, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = c[0];
+    $("city").append(opt);
+  });
+  const cfgInit = getCfg();
+  $("city").value = (cfgInit.defaultCity >= 0 && cfgInit.defaultCity < cities.length) ? cfgInit.defaultCity : 0;
+  $("city").onchange = () => {
+    loadTimes();
+    updateClockAndOccasion();
+  };
+}
+
+// دوال مساعدة لتحويل الوقت (لو مش متعرفة فوق)
+if (typeof timeMinutes !== "function") {
+  window.timeMinutes = function (tStr) {
+    if (!tStr) return 0;
+    const clean = String(tStr).trim().split(" ")[0];
+    const parts = clean.split(":");
+    return (Number(parts[0]) || 0) * 60 + (Number(parts[1]) || 0);
+  };
+}
+
+if (typeof format12Hour !== "function") {
+  window.format12Hour = function (tStr) {
+    if (!tStr) return "--:--";
+    const clean = String(tStr).trim().split(" ")[0];
+    const parts = clean.split(":");
+    let h = Number(parts[0]) || 0;
+    const m = String(Number(parts[1]) || 0).padStart(2, "0");
+    const period = h >= 12 ? "م" : "ص";
+    h = h % 12;
+    if (h === 0) h = 12;
+    return `${h}:${m} ${period}`;
+  };
+}
+
+// إخفاء العناصر الثلاثة للمستخدم (صلاة على النبي كل ساعة ونصف، حان موعد الإفطار، تجربة صوت العيد)
+["testSalawatBtn", "testIftarBtn", "testEidBtn", "hourlyStatusPill"].forEach(id => {
+  const el = $(id);
+  if (el) el.style.display = "none";
+});
+
+$("notifyBtn").onclick = async () => {
+  if ("Notification" in window) {
+    const p = await Notification.requestPermission();
+    showToast(p === "granted" ? "🔔 تم تفعيل الإشعارات!" : "يرجى السماح بالإشعارات من المتصفح.");
+  }
+};
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
+syncUrlConfigIfPresent();
+updateNetworkStatus();
+applyConfig();
+if (typeof updateClockAndOccasion === "function") updateClockAndOccasion();
+loadTimes();
+setInterval(() => {
+  if (typeof updateClockAndOccasion === "function") updateClockAndOccasion();
+  updateCountdown();
+}, 1000);
+</script>
+
+<div id="appSplashScreen" style="position:fixed;inset:0;z-index:99999;background:#071827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease">
+  <img src="logo.jpg" alt="الشافع لك" onerror="this.style.display='none'" style="width:96px;height:96px;border-radius:24px;border:2px solid #d9b76b;object-fit:cover">
+  <div style="color:#f4d99a;font-size:22px;font-weight:800">الشافع لك</div>
+  <div style="color:#a9bac6;font-size:13px">جارٍ تحميل المحتويات...</div>
+  <div style="width:180px;height:5px;background:#15334a;border-radius:10px;overflow:hidden">
+    <div id="splashBar" style="width:20%;height:100%;background:linear-gradient(90deg,#b58b3c,#f4d99a);transition:width 1.4s ease"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  function hideSplash() {
+    const bar = document.getElementById("splashBar");
+    const splash = document.getElementById("appSplashScreen");
+    if (bar) bar.style.width = "100%";
+    if (splash && splash.style.display !== "none") {
+      splash.style.opacity = "0";
+      setTimeout(() => {
+        splash.style.display = "none";
+      }, 400);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const bar = document.getElementById("splashBar");
+    if (bar) setTimeout(() => { bar.style.width = "100%"; }, 80);
+    setTimeout(hideSplash, 1500);
+  });
+
+  window.addEventListener("load", () => {
+    setTimeout(hideSplash, 1500);
+  });
+
+  // مؤقت أمان عشان الشاشة متفضلش معلقة أبدًا
+  setTimeout(hideSplash, 2500);
+})();
+
+function notifyUser(title, body) {
+  if (window.AndroidApp && typeof window.AndroidApp.showNotification === "function") {
+    window.AndroidApp.showNotification(title, body);
+  } else if ("Notification" in window && Notification.permission === "granted") {
+    new Notification(title, { body, icon: "logo.jpg" });
+  }
+}
+</script>
+</body>
+</html>
