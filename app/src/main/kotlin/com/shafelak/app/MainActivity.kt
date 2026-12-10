@@ -1,4 +1,4 @@
-package com.elshaf3.laak
+package com.shafelak.app
 
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
@@ -13,8 +13,6 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -74,16 +72,23 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun showNotification(title: String, message: String) {
             runOnUiThread {
-                val builder = NotificationCompat.Builder(context, channelId)
+                val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    android.app.Notification.Builder(context, channelId)
+                } else {
+                    @Suppress("DEPRECATION")
+                    android.app.Notification.Builder(context)
+                }
+
+                val notification = builder
                     .setSmallIcon(android.R.drawable.ic_popup_reminder)
                     .setContentTitle(title.ifBlank { "الشافع لك" })
                     .setContentText(message)
-                    .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setAutoCancel(true)
+                    .build()
 
                 try {
-                    NotificationManagerCompat.from(context)
-                        .notify(System.currentTimeMillis().toInt(), builder.build())
+                    manager.notify(System.currentTimeMillis().toInt(), notification)
                 } catch (_: SecurityException) {
                 }
             }
