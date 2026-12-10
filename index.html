@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الشافع لك">
-<meta name="description" content="الشافع لك - مواقيت الصلاة في مصر والقرآن الكريم والأذكار والسبحة ورمضان وزكاة الفطر وقصص الأنبياء">
+<meta name="description" content="الشافع لك - مواقيت الصلاة في مصر والقرآن الكريم والأذكار والسبحة وقصص الأنبياء">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <title id="docTitle">الشافع لك | رفيق يومك</title>
@@ -53,10 +53,31 @@ body.ramadan{
 }
 .announcement-bar{display:none;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));color:#071827;text-align:center;padding:8px 16px;font-weight:700;font-size:13px}
 .announcement-bar.show{display:block}
-.maintenance-bar{display:none;background:#6d1b24;color:#ffe4e7;text-align:center;padding:10px 16px;font-weight:800;font-size:13px;border-bottom:1px solid #b83745}
-.maintenance-bar.show{display:block}
 .offline-bar{display:none;background:#263949;color:var(--gold2);text-align:center;padding:7px 14px;font-weight:700;font-size:12px;border-bottom:1px solid var(--line)}
 .offline-bar.show{display:block}
+
+/* شاشة قفل الموقع بالكامل عند تفعيل الصيانة من اللوحة */
+.site-lock-screen{
+  display:none;
+  min-height:100vh;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  text-align:center;
+}
+.site-lock-screen.active{display:flex}
+.site-lock-card{
+  max-width:480px;
+  width:100%;
+  background:var(--panel);
+  border:1.5px solid var(--gold);
+  border-radius:26px;
+  padding:32px 24px;
+  box-shadow:var(--shadow);
+}
+.site-lock-card img{width:84px;height:84px;border-radius:22px;border:1.5px solid var(--gold);object-fit:cover;margin-bottom:14px}
+.site-lock-card h2{margin:0 0 10px;color:var(--gold2);font-size:24px}
+.site-lock-card p{margin:0 0 20px;color:var(--muted);line-height:1.9}
 
 header{max-width:1240px;margin:auto;padding:20px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:13px}
@@ -136,323 +157,333 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
 </head>
 <body>
 
-<div class="offline-bar" id="offlineBar">⚡ أنت الآن في وضع بدون إنترنت — الأذكار والسبحة وقصص الأنبياء والمواقيت والإعدادات المحفوظة تعمل محليًا.</div>
-<div class="maintenance-bar" id="maintenanceBar"></div>
-<div class="announcement-bar" id="announcementBar"></div>
-
-<header>
-  <div class="brand">
-    <img src="logo.jpg" alt="شعار الشافع لك" onerror="this.src='https://placehold.co/140x140/071827/d9b76b?text=الشافع+لك'">
-    <div>
-      <h1 id="siteTitle">الشافع لك</h1>
-      <p id="siteSubtitle">رفيق يومك إلى الطاعة والسكينة</p>
-    </div>
+<div class="site-lock-screen" id="siteLockScreen">
+  <div class="site-lock-card">
+    <img src="logo.jpg" alt="الشافع لك" onerror="this.src='https://placehold.co/140x140/071827/d9b76b?text=الشافع+لك'">
+    <h2>الموقع تحت الصيانة حاليًا</h2>
+    <p id="lockScreenMsg">الموقع مغلق حاليًا للصيانة والتطوير، سنعود قريبًا بإذن الله.</p>
+    <a href="admin.html" class="btn">دخول الإدارة</a>
   </div>
-  <div class="head-actions">
-    <span class="pill" id="netStatusPill">متصل بالإنترنت</span>
-    <a class="btn" id="headerYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ يوتيوب</a>
-    <button class="btn" id="darkBtn">☾ الوضع الليلي</button>
-    <button class="btn gold" id="notifyBtn">🔔 تفعيل الإشعارات</button>
-  </div>
-</header>
+</div>
 
-<nav id="nav">
-  <button class="active" data-tab="home">الرئيسية</button>
-  <button data-tab="radio">إذاعة القرآن</button>
-  <button data-tab="quran">المصحف الشريف</button>
-  <button data-tab="adhkar">الأذكار والأدعية</button>
-  <button data-tab="tasbeeh">السبحة</button>
-  <button data-tab="ramadan-zakat">رمضان وزكاة الفطر</button>
-  <button data-tab="kids">الأطفال وقصص الأنبياء</button>
-  <button data-tab="months">التقويم الهجري</button>
-  <button data-tab="fasting">فضل الصيام والمناسبات</button>
-  <button data-tab="support">تواصل مع الدعم</button>
-</nav>
+<div id="userAppShell">
+  <div class="offline-bar" id="offlineBar">⚡ أنت الآن في وضع بدون إنترنت — الأذكار والسبحة وقصص الأنبياء والمواقيت والإعدادات المحفوظة تعمل محليًا.</div>
+  <div class="announcement-bar" id="announcementBar"></div>
 
-<main>
-  <section class="section active" id="home">
-    <div class="hero">
+  <header>
+    <div class="brand">
+      <img src="logo.jpg" alt="شعار الشافع لك" onerror="this.src='https://placehold.co/140x140/071827/d9b76b?text=الشافع+لك'">
       <div>
-        <span class="eyebrow" id="heroEyebrow">﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾</span>
-        <h2 id="heroTitle">اجعل يومك عامرًا بذكر الله</h2>
-        <p id="heroDesc">مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، وأذكارك اليومية… كلّها في مكان واحد.</p>
-        <div class="clockbox">
-          <div class="clock">
-            <small id="govClockLabel">توقيت القاهرة الآن (مصر)</small>
-            <strong id="egyptLocalClock">--:--:--</strong>
-          </div>
-          <div class="clock">
-            <small>التاريخ الهجري</small>
-            <strong id="hijriDate">--</strong>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card" style="background:rgba(7,24,39,0.65);border-color:rgba(217,183,107,0.4);height:100%">
-          <h3>📍 مدينتك في جمهورية مصر</h3>
-          <select class="select" id="city"></select>
-          <div class="row" style="margin-top:8px">
-            <span class="muted">التاريخ الميلادي:</span>
-            <b id="gregDate" style="font-size:13px">--</b>
-          </div>
-          <div class="row" style="margin-top:8px">
-            <span class="muted">المناسبة اليوم:</span>
-            <b id="occasionBadge" style="font-size:13px;color:var(--gold2)">--</b>
-          </div>
-          <p class="note">صلاة على النبي ﷺ بصوت كل ساعة ونصف، وفي رمضان قبل الإفطار بـ 5 ثوانٍ يشتغل صوت «حان موعد الإفطار».</p>
-        </div>
+        <h1 id="siteTitle">الشافع لك</h1>
+        <p id="siteSubtitle">رفيق يومك إلى الطاعة والسكينة</p>
       </div>
     </div>
-
-    <div class="grid" id="homeCardsGrid">
-      <div class="card full" id="block-prayers">
-        <div class="row" style="margin-bottom:12px">
-          <h3 style="margin:0">🕌 مواقيت الصلاة المحلية</h3>
-          <span class="pill" id="prayerStatus">جارٍ تحميل المواقيت…</span>
-        </div>
-        <div class="prayers" id="prayers"></div>
-        <div class="nextprayer">
-          <span id="nextPrayerText">يتم تحديد الصلاة القادمة…</span>
-          <span id="countdownTimer" style="font-variant-numeric:tabular-nums">--:--:--</span>
-        </div>
-        <div class="row" style="margin-top:14px">
-          <div class="row" style="gap:8px">
-            <label class="muted" for="adhanSelect">صوت الأذان / الأصوات:</label>
-            <select class="select" id="adhanSelect" style="max-width:260px;margin:0">
-              <option value="makkah">أذان الحرم المكي</option>
-              <option value="madinah">أذان المسجد النبوي</option>
-              <option value="egypt">أذان مصري خاشع</option>
-              <option value="alafasy">أذان مشاري العفاسي</option>
-              <option value="off">بدون صوت</option>
-            </select>
-          </div>
-          <div class="row" style="gap:8px">
-            <button class="btn" id="testAdhan">▶ تجربة الأذان</button>
-            <button class="btn" id="testSalawatBtn">🕌 صلاة على النبي (كل ساعة ونصف)</button>
-            <button class="btn" id="testIftarBtn">🌙 حان موعد الإفطار (قبل 5ث)</button>
-            <button class="btn" id="testEidBtn">🎉 تجربة صوت العيد</button>
-            <button class="btn danger" id="stopAdhan" style="display:none">⏹ إيقاف الصوت</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="card" id="block-ayah">
-        <h3>📖 وردك اليومي</h3>
-        <div class="ayah" id="dailyAyah">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</div>
-        <p class="muted" style="text-align:center;margin:10px 0">سورة البقرة — آية ١٥٢</p>
-        <button class="btn gold" style="width:100%" onclick="showTab('quran')">افتح المصحف الشريف</button>
-      </div>
-
-      <div class="card" id="block-reminder">
-        <h3>🌙 تذكير اليوم</h3>
-        <p id="dailyReminder" style="line-height:2">الصلاة على وقتها من أحب الأعمال إلى الله، فاجعلها أولوية يومك.</p>
-        <div class="row" style="margin-top:14px">
-          <span class="pill" id="hourlyStatusPill">صلاة على النبي كل ساعة ونصف: مفعل</span>
-          <button class="btn" onclick="showTab('ramadan-zakat')">رمضان وزكاة الفطر</button>
-        </div>
-      </div>
-
-      <div class="card full" id="block-custom-widgets">
-        <h3>✨ إضافات وعناصر مخصصة</h3>
-        <div id="customWidgetsContainer"></div>
-      </div>
+    <div class="head-actions">
+      <span class="pill" id="netStatusPill">متصل بالإنترنت</span>
+      <a class="btn" id="headerYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ يوتيوب</a>
+      <button class="btn" id="darkBtn">☾ الوضع الليلي</button>
+      <button class="btn gold" id="notifyBtn">🔔 تفعيل الإشعارات</button>
     </div>
-  </section>
+  </header>
 
-  <section class="section" id="radio">
-    <div class="grid">
-      <div class="card full">
-        <div class="row">
-          <h3>📻 إذاعة القرآن الكريم</h3>
-          <span class="pill">بث مباشر</span>
+  <nav id="nav">
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="radio" data-sec="radio">إذاعة القرآن</button>
+    <button data-tab="quran" data-sec="quran">المصحف الشريف</button>
+    <button data-tab="adhkar" data-sec="adhkar">الأذكار والأدعية</button>
+    <button data-tab="tasbeeh" data-sec="tasbeeh">السبحة</button>
+    <button data-tab="ramadan-zakat" data-sec="ramadan-or-zakat">رمضان والزكاة</button>
+    <button data-tab="kids" data-sec="kids">الأطفال وقصص الأنبياء</button>
+    <button data-tab="months" data-sec="months">التقويم الهجري</button>
+    <button data-tab="fasting" data-sec="fasting">فضل الصيام والمناسبات</button>
+    <button data-tab="support" data-sec="support">تواصل مع الدعم</button>
+  </nav>
+
+  <main>
+    <section class="section active" id="home">
+      <div class="hero">
+        <div>
+          <span class="eyebrow" id="heroEyebrow">﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾</span>
+          <h2 id="heroTitle">اجعل يومك عامرًا بذكر الله</h2>
+          <p id="heroDesc">مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، وأذكارك اليومية… كلّها في مكان واحد.</p>
+          <div class="clockbox">
+            <div class="clock">
+              <small id="govClockLabel">توقيت القاهرة الآن (مصر)</small>
+              <strong id="egyptLocalClock">--:--:--</strong>
+            </div>
+            <div class="clock">
+              <small>التاريخ الهجري</small>
+              <strong id="hijriDate">--</strong>
+            </div>
+          </div>
         </div>
-        <p class="muted">استمع إلى إذاعة القرآن الكريم مباشرة (يتطلب اتصالًا بالإنترنت):</p>
-        <select class="select" id="radioStationSelect" style="max-width:340px">
-          <option value="https://stream.radioquran.com.eg:8002/stream">إذاعة القرآن الكريم من القاهرة</option>
-          <option value="https://n01.radiojar.com/8s5u5tpdtwzuv">إذاعة القرآن الكريم — بث عام</option>
-        </select>
-        <audio id="radioAudio" controls preload="none"></audio>
+
+        <div>
+          <div class="card" style="background:rgba(7,24,39,0.65);border-color:rgba(217,183,107,0.4);height:100%">
+            <h3>📍 مدينتك في جمهورية مصر</h3>
+            <select class="select" id="city"></select>
+            <div class="row" style="margin-top:8px">
+              <span class="muted">التاريخ الميلادي:</span>
+              <b id="gregDate" style="font-size:13px">--</b>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <span class="muted">المناسبة اليوم:</span>
+              <b id="occasionBadge" style="font-size:13px;color:var(--gold2)">--</b>
+            </div>
+            <p class="note">صلاة على النبي ﷺ بصوت كل ساعة ونصف، وفي رمضان قبل الإفطار بـ 5 ثوانٍ يشتغل صوت «حان موعد الإفطار».</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section" id="quran">
-    <div class="grid">
-      <div class="card full">
-        <div class="row">
-          <h3>📚 المصحف الشريف كاملًا</h3>
-          <span class="pill">114 سورة</span>
+      <div class="grid" id="homeCardsGrid">
+        <div class="card full" id="block-prayers">
+          <div class="row" style="margin-bottom:12px">
+            <h3 style="margin:0">🕌 مواقيت الصلاة المحلية</h3>
+            <span class="pill" id="prayerStatus">جارٍ تحميل المواقيت…</span>
+          </div>
+          <div class="prayers" id="prayers"></div>
+          <div class="nextprayer">
+            <span id="nextPrayerText">يتم تحديد الصلاة القادمة…</span>
+            <span id="countdownTimer" style="font-variant-numeric:tabular-nums">--:--:--</span>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <div class="row" style="gap:8px">
+              <label class="muted" for="adhanSelect">صوت الأذان / الأصوات:</label>
+              <select class="select" id="adhanSelect" style="max-width:260px;margin:0">
+                <option value="makkah">أذان الحرم المكي</option>
+                <option value="madinah">أذان المسجد النبوي</option>
+                <option value="egypt">أذان مصري خاشع</option>
+                <option value="alafasy">أذان مشاري العفاسي</option>
+                <option value="off">بدون صوت</option>
+              </select>
+            </div>
+            <div class="row" style="gap:8px">
+              <button class="btn" id="testAdhan">▶ تجربة الأذان</button>
+              <button class="btn" id="testSalawatBtn">🕌 صلاة على النبي (كل ساعة ونصف)</button>
+              <button class="btn" id="testIftarBtn" data-sec="ramadan">🌙 حان موعد الإفطار (قبل 5ث)</button>
+              <button class="btn" id="testEidBtn" data-sec="eid">🎉 تجربة صوت العيد</button>
+              <button class="btn danger" id="stopAdhan" style="display:none">⏹ إيقاف الصوت</button>
+            </div>
+          </div>
         </div>
-        <select class="select" id="surahSelect"></select>
-        <div class="row" style="justify-content:flex-start">
-          <select class="select" id="reciter" style="max-width:250px;margin:0">
-            <option value="ar.alafasy">مشاري راشد العفاسي</option>
-            <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
-            <option value="ar.husary">محمود خليل الحصري</option>
-            <option value="ar.minshawi">محمد صديق المنشاوي</option>
+
+        <div class="card" id="block-ayah">
+          <h3>📖 وردك اليومي</h3>
+          <div class="ayah" id="dailyAyah">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</div>
+          <p class="muted" style="text-align:center;margin:10px 0">سورة البقرة — آية ١٥٢</p>
+          <button class="btn gold" style="width:100%" onclick="showTab('quran')">افتح المصحف الشريف</button>
+        </div>
+
+        <div class="card" id="block-reminder">
+          <h3>🌙 تذكير اليوم</h3>
+          <p id="dailyReminder" style="line-height:2">الصلاة على وقتها من أحب الأعمال إلى الله، فاجعلها أولوية يومك.</p>
+          <div class="row" style="margin-top:14px">
+            <span class="pill" id="hourlyStatusPill">صلاة على النبي كل ساعة ونصف: مفعل</span>
+            <button class="btn" id="openRamadanZakatBtn" data-sec="ramadan-or-zakat" onclick="showTab('ramadan-zakat')">رمضان والزكاة</button>
+          </div>
+        </div>
+
+        <div class="card full" id="block-custom-widgets">
+          <h3>✨ إضافات وعناصر مخصصة</h3>
+          <div id="customWidgetsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="radio">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <h3>📻 إذاعة القرآن الكريم</h3>
+            <span class="pill">بث مباشر</span>
+          </div>
+          <p class="muted">استمع إلى إذاعة القرآن الكريم مباشرة (يتطلب اتصالًا بالإنترنت):</p>
+          <select class="select" id="radioStationSelect" style="max-width:340px">
+            <option value="https://stream.radioquran.com.eg:8002/stream">إذاعة القرآن الكريم من القاهرة</option>
+            <option value="https://n01.radiojar.com/8s5u5tpdtwzuv">إذاعة القرآن الكريم — بث عام</option>
           </select>
-          <button class="btn gold" id="loadSurah">عرض وتلاوة السورة</button>
-        </div>
-        <audio id="quranAudio" controls></audio>
-        <div class="quran-text" id="quranText">اختر السورة ثم اضغط «عرض وتلاوة السورة».</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="adhkar">
-    <div class="grid">
-      <div class="card full">
-        <h3>🤲 أذكار اليوم والليلة والأدعية</h3>
-        <div class="row" style="justify-content:flex-start;margin-bottom:12px">
-          <button class="btn gold" data-kind="morning">أذكار الصباح</button>
-          <button class="btn" data-kind="evening">أذكار المساء</button>
-          <button class="btn" data-kind="sleep">أذكار النوم</button>
-          <button class="btn" data-kind="duas">أدعية جامعة</button>
-        </div>
-        <div id="adhkarList"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="tasbeeh">
-    <div class="grid">
-      <div class="card full" style="text-align:center">
-        <h3>📿 سبحتك الإلكترونية</h3>
-        <select class="select" id="tasbeehPhraseSelect" style="max-width:340px;margin:0 auto 10px">
-          <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
-          <option value="الحمد لله">الحمد لله</option>
-          <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
-          <option value="الله أكبر">الله أكبر</option>
-          <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
-          <option value="اللهم صل وسلم وبارك على نبينا محمد ﷺ">اللهم صل وسلم وبارك على نبينا محمد ﷺ</option>
-        </select>
-        <div class="pill" id="activeTasbeehPhrase">سبحان الله وبحمده</div>
-        <div class="counter" id="count">0</div>
-        <button class="tasbeeh-button" id="countBtn">سَبِّح</button>
-        <div class="row" style="justify-content:center;margin-top:12px">
-          <button class="btn" id="resetCount">إعادة العداد</button>
-          <span class="pill" id="totalTasbeehPill">الإجمالي الكلي: 0</span>
+          <audio id="radioAudio" controls preload="none"></audio>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="ramadan-zakat">
-    <div class="grid">
-      <div class="card">
-        <h3>🌙 لماذا نصوم رمضان وفضله علينا؟</h3>
-        <p id="ramadanWhyText" style="line-height:2"></p>
-      </div>
-
-      <div class="card">
-        <h3>💰 حاسبة زكاة الفطر</h3>
-        <label class="muted">عدد الأفراد</label>
-        <input type="number" id="zakatPeopleInput" class="input" min="1" value="1">
-        <div class="row">
-          <span class="muted">قيمة الفرد (حسب الإفتاء):</span>
-          <b id="zakatUnitVal" style="color:var(--gold2)">35 جنيه</b>
-        </div>
-        <div class="nextprayer" style="margin-top:12px">
-          <span>إجمالي زكاة الفطر المستحقة:</span>
-          <b id="zakatTotalVal" style="font-size:20px">35 جنيه</b>
-        </div>
-      </div>
-
-      <div class="card full">
-        <h3>🗓️ إمساكية شهر رمضان (حسب المحافظة المختارة)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>اليوم</th>
-                <th>الإمساك / الفجر</th>
-                <th>الشروق</th>
-                <th>الظهر</th>
-                <th>العصر</th>
-                <th>المغرب / الإفطار</th>
-                <th>العشاء</th>
-              </tr>
-            </thead>
-            <tbody id="imsakiyahBody"></tbody>
-          </table>
+    <section class="section" id="quran">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <h3>📚 المصحف الشريف كاملًا</h3>
+            <span class="pill">114 سورة</span>
+          </div>
+          <select class="select" id="surahSelect"></select>
+          <div class="row" style="justify-content:flex-start">
+            <select class="select" id="reciter" style="max-width:250px;margin:0">
+              <option value="ar.alafasy">مشاري راشد العفاسي</option>
+              <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
+            </select>
+            <button class="btn gold" id="loadSurah">عرض وتلاوة السورة</button>
+          </div>
+          <audio id="quranAudio" controls></audio>
+          <div class="quran-text" id="quranText">اختر السورة ثم اضغط «عرض وتلاوة السورة».</div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="kids">
-    <div class="grid">
-      <div class="card full">
-        <div class="row">
-          <h3>🧒 صفحة الأطفال — قصص الأنبياء</h3>
-          <a class="btn gold" id="kidsYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ قصص وفيديوهات على يوتيوب</a>
+    <section class="section" id="adhkar">
+      <div class="grid">
+        <div class="card full">
+          <h3>🤲 أذكار اليوم والليلة والأدعية</h3>
+          <div class="row" style="justify-content:flex-start;margin-bottom:12px">
+            <button class="btn gold" data-kind="morning">أذكار الصباح</button>
+            <button class="btn" data-kind="evening">أذكار المساء</button>
+            <button class="btn" data-kind="sleep">أذكار النوم</button>
+            <button class="btn" data-kind="duas">أدعية جامعة</button>
+          </div>
+          <div id="adhkarList"></div>
         </div>
-        <p class="muted">قصص مبسطة وممتعة للأطفال عن الأنبياء والمرسلين:</p>
-        <div id="prophetsContainer"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="months">
-    <div class="grid">
-      <div class="card full">
-        <h3>🌙 الشهور الهجرية</h3>
-        <div class="prayers" id="monthsList"></div>
+    <section class="section" id="tasbeeh">
+      <div class="grid">
+        <div class="card full" style="text-align:center">
+          <h3>📿 سبحتك الإلكترونية</h3>
+          <select class="select" id="tasbeehPhraseSelect" style="max-width:340px;margin:0 auto 10px">
+            <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
+            <option value="الحمد لله">الحمد لله</option>
+            <option value="لا إله إلا الله وحده لا شريك له">لا إله إلا الله وحده لا شريك له</option>
+            <option value="الله أكبر">الله أكبر</option>
+            <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+            <option value="اللهم صل وسلم وبارك على نبينا محمد ﷺ">اللهم صل وسلم وبارك على نبينا محمد ﷺ</option>
+          </select>
+          <div class="pill" id="activeTasbeehPhrase">سبحان الله وبحمده</div>
+          <div class="counter" id="count">0</div>
+          <button class="tasbeeh-button" id="countBtn">سَبِّح</button>
+          <div class="row" style="justify-content:center;margin-top:12px">
+            <button class="btn" id="resetCount">إعادة العداد</button>
+            <span class="pill" id="totalTasbeehPill">الإجمالي الكلي: 0</span>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="fasting">
-    <div class="grid">
-      <div class="card">
-        <h3>✨ ليلة القدر</h3>
-        <p id="laylatAlQadrText" style="line-height:2"></p>
-      </div>
-      <div class="card">
-        <h3>🌕 الأيام البيض</h3>
-        <p id="whiteDaysText" style="line-height:2"></p>
-      </div>
-      <div class="card">
-        <h3>⛰️ يوم عرفة</h3>
-        <p id="arafahText" style="line-height:2"></p>
-      </div>
-      <div class="card">
-        <h3>📅 لماذا نصوم الاثنين والخميس؟</h3>
-        <p id="monThuText" style="line-height:2"></p>
-      </div>
-    </div>
-  </section>
+    <section class="section" id="ramadan-zakat">
+      <div class="grid">
+        <div class="card" id="ramadanWhyCard" data-sec="ramadan">
+          <h3>🌙 لماذا نصوم رمضان وفضله علينا؟</h3>
+          <p id="ramadanWhyText" style="line-height:2"></p>
+        </div>
 
-  <section class="section" id="support">
-    <div class="grid">
-      <div class="card full">
-        <h3>💬 تواصل مع الدعم</h3>
-        <p class="muted">أرسل رسالتك أو استفسارك لتصل إلى لوحة الإدارة ونرد عليك هنا.</p>
-        <label class="muted">اسمك (اختياري)</label>
-        <input type="text" id="supportName" class="input" placeholder="اكتب اسمك">
-        <label class="muted">رسالتك للدعم</label>
-        <textarea id="supportText" class="input" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
-        <button class="btn gold" id="sendSupportBtn">إرسال الرسالة للدعم</button>
-        <div id="userSupportReplies" style="margin-top:16px"></div>
+        <div class="card" id="zakatCalcCard" data-sec="zakat">
+          <h3>💰 حاسبة زكاة الفطر</h3>
+          <label class="muted">عدد الأفراد</label>
+          <input type="number" id="zakatPeopleInput" class="input" min="1" value="1">
+          <div class="row">
+            <span class="muted">قيمة الفرد (حسب الإفتاء):</span>
+            <b id="zakatUnitVal" style="color:var(--gold2)">35 جنيه</b>
+          </div>
+          <div class="nextprayer" style="margin-top:12px">
+            <span>إجمالي زكاة الفطر المستحقة:</span>
+            <b id="zakatTotalVal" style="font-size:20px">35 جنيه</b>
+          </div>
+        </div>
+
+        <div class="card full" id="imsakiyahCard" data-sec="ramadan">
+          <h3>🗓️ إمساكية شهر رمضان (حسب المحافظة المختارة)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>الإمساك / الفجر</th>
+                  <th>الشروق</th>
+                  <th>الظهر</th>
+                  <th>العصر</th>
+                  <th>المغرب / الإفطار</th>
+                  <th>العشاء</th>
+                </tr>
+              </thead>
+              <tbody id="imsakiyahBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <section class="section" id="kids">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <h3>🧒 صفحة الأطفال — قصص الأنبياء</h3>
+            <a class="btn gold" id="kidsYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ قصص وفيديوهات على يوتيوب</a>
+          </div>
+          <p class="muted">قصص مبسطة وممتعة للأطفال عن الأنبياء والمرسلين:</p>
+          <div id="prophetsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="months">
+      <div class="grid">
+        <div class="card full">
+          <h3>🌙 الشهور الهجرية</h3>
+          <div class="prayers" id="monthsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fasting">
+      <div class="grid">
+        <div class="card">
+          <h3>✨ ليلة القدر</h3>
+          <p id="laylatAlQadrText" style="line-height:2"></p>
+        </div>
+        <div class="card">
+          <h3>🌕 الأيام البيض</h3>
+          <p id="whiteDaysText" style="line-height:2"></p>
+        </div>
+        <div class="card">
+          <h3>⛰️ يوم عرفة</h3>
+          <p id="arafahText" style="line-height:2"></p>
+        </div>
+        <div class="card">
+          <h3>📅 لماذا نصوم الاثنين والخميس؟</h3>
+          <p id="monThuText" style="line-height:2"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="grid">
+        <div class="card full">
+          <h3>💬 تواصل مع الدعم</h3>
+          <p class="muted">أرسل رسالتك أو استفسارك لتصل إلى لوحة الإدارة ونرد عليك هنا.</p>
+          <label class="muted">اسمك (اختياري)</label>
+          <input type="text" id="supportName" class="input" placeholder="اكتب اسمك">
+          <label class="muted">رسالتك للدعم</label>
+          <textarea id="supportText" class="input" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+          <button class="btn gold" id="sendSupportBtn">إرسال الرسالة للدعم</button>
+          <div id="userSupportReplies" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="names">
+      <span>Develop by Omar Elhedaby</span>
+      <span>|</span>
+      <span>Develop by Mohamed Abdallah</span>
     </div>
-  </section>
-</main>
+    <div style="margin-top:8px">الشافع لك © <span id="year"></span> — اللهم اجعله عملًا خالصًا نافعًا</div>
+  </footer>
+</div>
 
 <div class="toast-banner" id="toastBanner">
   <span id="toastText"></span>
   <button class="btn" onclick="document.getElementById('toastBanner').classList.remove('show')" style="padding:5px 9px;font-size:12px">✕</button>
 </div>
-
-<footer>
-  <div class="names">
-    <span>Develop by Omar Elhedaby</span>
-    <span>|</span>
-    <span>Develop by Mohamed Abdallah</span>
-  </div>
-  <div style="margin-top:8px">الشافع لك © <span id="year"></span> — اللهم اجعله عملًا خالصًا نافعًا</div>
-</footer>
 
 <script>
 const cities = [
@@ -488,16 +519,14 @@ const defaultCfg = {
   announcement: "",
   defaultCity: 0,
   themeMode: "dark",
-  forceRamadan: false,
   maintenanceMode: false,
-  maintenanceMsg: "التطبيق في وضع الصيانة حاليًا لتحسين الخدمة، نرجو المحاولة بعد قليل.",
+  maintenanceMsg: "الموقع مغلق حاليًا للصيانة والتطوير، سنعود قريبًا بإذن الله.",
   hourlyReminder: true,
   hourlyText: "اللهم صل وسلم وبارك على نبينا محمد ﷺ (تذكير كل ساعة ونصف)",
   goldColor: "#d9b76b",
   salawatUrl: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3",
   iftarUrl: "https://www.islamcan.com/audio/adhan/azan15.mp3",
   eidSongUrl: "",
-  forceEid: false,
   radioUrl: "https://stream.radioquran.com.eg:8002/stream",
   youtubeUrl: "https://www.youtube.com/@amgad_samir",
   zakatPerPerson: 35,
@@ -506,6 +535,19 @@ const defaultCfg = {
   whiteDays: "تذكير بصيام الأيام البيض (13، 14، 15)؛ صيامها كصيام الدهر كله.",
   arafah: "صيام يوم عرفة (9 ذي الحجة) يكفّر السنة التي قبله والسنة التي بعده.",
   monThu: "نصوم الاثنين والخميس اتباعًا لسنة النبي ﷺ لأن فيهما تُعرض الأعمال على الله.",
+  enabledSections: {
+    radio: true,
+    quran: true,
+    adhkar: true,
+    tasbeeh: true,
+    ramadan: false,
+    zakat: false,
+    kids: true,
+    months: true,
+    fasting: true,
+    support: true,
+    eid: false
+  },
   customAdhkar: { morning: [], evening: [], sleep: [], duas: [] },
   customSounds: [],
   customWidgets: [],
@@ -513,8 +555,6 @@ const defaultCfg = {
     { title: "سيدنا آدم عليه السلام", lesson: "التوبة والاستغفار والرجوع إلى الله", story: "خلق الله آدم بيده ونفخ فيه من روحه وأسجد له الملائكة، وعندما أخطأ استغفر فتاب الله عليه." },
     { title: "سيدنا نوح عليه السلام", lesson: "الصبر والثبات على الحق", story: "دعا نوح قومه سنين طويلة وصبر على أذاهم، وبنى السفينة بأمر الله فنجا هو ومن آمن معه." },
     { title: "سيدنا إبراهيم عليه السلام", lesson: "التوكل على الله واليقين", story: "أُلقِي إبراهيم في النار فجعلها الله بردًا وسلامًا عليه، وبنى الكعبة المشرفة مع ابنه إسماعيل." },
-    { title: "سيدنا يوسف عليه السلام", lesson: "الأمانة وحسن الظن بالله", story: "صبر يوسف على الابتلاءات وصدق في القول والأمانة، فمكّنه الله وجعله على خزائن الأرض." },
-    { title: "سيدنا موسى عليه السلام", lesson: "الشجاعة والاستعانة بالله", story: "أرسله الله إلى فرعون بدلائل واضحة، ونجّاه الله وبني إسرائيل وشقّ لهم البحر." },
     { title: "سيدنا محمد ﷺ", lesson: "الرحمة والصدق وحسن الخلق", story: "خاتم الأنبياء والمرسلين، بعثه الله رحمة للعالمين ليعلم الناس الخير والمحبة والعبادة." }
   ]
 };
@@ -533,7 +573,12 @@ function syncUrlConfigIfPresent() {
 function getCfg() {
   try {
     const raw = localStorage.getItem("shafe_ui_config");
-    return raw ? { ...defaultCfg, ...JSON.parse(raw) } : { ...defaultCfg };
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      ...defaultCfg,
+      ...parsed,
+      enabledSections: { ...defaultCfg.enabledSections, ...(parsed.enabledSections || {}) }
+    };
   } catch (e) {
     return { ...defaultCfg };
   }
@@ -585,8 +630,50 @@ function updateNetworkStatus() {
 window.addEventListener("online", () => { updateNetworkStatus(); loadTimes(); });
 window.addEventListener("offline", updateNetworkStatus);
 
+function applySectionsVisibility(sec) {
+  document.querySelectorAll("nav button[data-sec]").forEach(btn => {
+    const tag = btn.dataset.sec;
+    if (tag === "ramadan-or-zakat") {
+      btn.style.display = (sec.ramadan || sec.zakat) ? "" : "none";
+    } else {
+      btn.style.display = sec[tag] === false ? "none" : "";
+    }
+  });
+
+  document.querySelectorAll("[data-sec='ramadan']").forEach(el => {
+    el.style.display = sec.ramadan ? "" : "none";
+  });
+  document.querySelectorAll("[data-sec='zakat']").forEach(el => {
+    el.style.display = sec.zakat ? "" : "none";
+  });
+  document.querySelectorAll("[data-sec='eid']").forEach(el => {
+    el.style.display = sec.eid ? "" : "none";
+  });
+
+  const rzBtn = $("openRamadanZakatBtn");
+  if (rzBtn) rzBtn.style.display = (sec.ramadan || sec.zakat) ? "" : "none";
+
+  const activeSec = document.querySelector(".section.active");
+  if (activeSec && activeSec.id !== "home") {
+    const navBtn = document.querySelector(`nav button[data-tab="${activeSec.id}"]`);
+    if (navBtn && navBtn.style.display === "none") showTab("home");
+  }
+}
+
 function applyConfig() {
   const cfg = getCfg();
+
+  // إغلاق الموقع بالكامل وقت الصيانة
+  if (cfg.maintenanceMode) {
+    $("lockScreenMsg").textContent = cfg.maintenanceMsg || defaultCfg.maintenanceMsg;
+    $("siteLockScreen").classList.add("active");
+    $("userAppShell").style.display = "none";
+    return;
+  } else {
+    $("siteLockScreen").classList.remove("active");
+    $("userAppShell").style.display = "";
+  }
+
   $("siteTitle").textContent = cfg.siteTitle;
   $("docTitle").textContent = cfg.siteTitle + " | رفيق يومك";
   $("siteSubtitle").textContent = cfg.siteSubtitle;
@@ -607,18 +694,12 @@ function applyConfig() {
     $("announcementBar").classList.remove("show");
   }
 
-  if (cfg.maintenanceMode) {
-    $("maintenanceBar").textContent = `⚠️ وضع الصيانة: ${cfg.maintenanceMsg}`;
-    $("maintenanceBar").classList.add("show");
-    showToast(`⚠️ إشعار صيانة: ${cfg.maintenanceMsg}`);
-  } else {
-    $("maintenanceBar").classList.remove("show");
-  }
-
   $("hourlyStatusPill").textContent = cfg.hourlyReminder ? "صلاة على النبي كل ساعة ونصف: مفعل" : "صلاة على النبي كل ساعة ونصف: متوقف";
 
   if (cfg.themeMode === "light") document.body.classList.add("light");
   else document.body.classList.remove("light");
+
+  document.body.classList.toggle("ramadan", Boolean(cfg.enabledSections.ramadan));
 
   if (localStorage.getItem("shafe_user_city") === null) {
     $("city").value = String(cfg.defaultCity);
@@ -674,6 +755,8 @@ function applyConfig() {
       }
     });
   }
+
+  applySectionsVisibility(cfg.enabledSections);
 
   const activeKind = document.querySelector("[data-kind].gold")?.dataset.kind || "morning";
   renderAdhkar(activeKind);
@@ -734,6 +817,8 @@ function timeMinutes(t) {
 
 function updateClockAndOccasion() {
   const cfg = getCfg();
+  if (cfg.maintenanceMode) return;
+
   const now = new Date();
   const egyptNow = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
   const cityName = cities[Number($("city").value || 0)][0];
@@ -748,24 +833,16 @@ function updateClockAndOccasion() {
     timeZone: "Africa/Cairo", day: "numeric", month: "long", year: "numeric"
   }).format(now);
 
-  const hMonth = Number(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "Africa/Cairo", month: "numeric" }).format(now));
-  const hDay = Number(new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { timeZone: "Africa/Cairo", day: "numeric" }).format(now));
   const weekday = egyptNow.getDay();
-
-  const isRamadan = hMonth === 9 || cfg.forceRamadan;
-  const isEidNight = cfg.forceEid || (hMonth === 9 && hDay >= 29) || (hMonth === 10 && hDay <= 3) || (hMonth === 12 && hDay >= 9 && hDay <= 13);
-  document.body.classList.toggle("ramadan", isRamadan);
-
   let occasion = "يوم مبارك";
-  if (isRamadan) occasion = hDay >= 21 ? "🌙 رمضان — العشر الأواخر / تحرّوا ليلة القدر" : "🌙 شهر رمضان المبارك";
-  if (isEidNight) occasion = "🎉 ليالي العيد المبارك";
-  if ([13, 14, 15].includes(hDay)) occasion += " · الأيام البيض";
-  if (hMonth === 12 && hDay === 9) occasion = "⛰️ يوم عرفة";
+  if (cfg.enabledSections.ramadan) occasion = "🌙 وضع رمضان مفعل";
+  if (cfg.enabledSections.eid) occasion = "🎉 وضع العيد مفعل";
   if (weekday === 1 || weekday === 4) occasion += " · صيام الاثنين والخميس";
   $("occasionBadge").textContent = occasion;
 
   const currentSecOfDay = egyptNow.getHours() * 3600 + egyptNow.getMinutes() * 60 + egyptNow.getSeconds();
 
+  // الصلاة على النبي ﷺ كل ساعة ونصف (كل 5400 ثانية = 90 دقيقة) يوميًا بصوت
   if (cfg.hourlyReminder) {
     const slot90 = Math.floor(currentSecOfDay / 5400);
     const slotSec = slot90 * 5400;
@@ -776,7 +853,8 @@ function updateClockAndOccasion() {
     }
   }
 
-  if (timings && isRamadan) {
+  // في رمضان (عند فتح صنف رمضان من اللوحة): قبل الإفطار (المغرب) بـ 5 ثوانٍ يشتغل صوت «حان موعد الإفطار»
+  if (timings && cfg.enabledSections.ramadan) {
     const maghribSecOfDay = timeMinutes(timings.Maghrib) * 60;
     const iftarTriggerSec = maghribSecOfDay - 5;
     const iKey = `${egyptNow.toDateString()}-iftar-5s`;
@@ -784,11 +862,6 @@ function updateClockAndOccasion() {
       lastIftarKey = iKey;
       playAudioUrl(cfg.iftarUrl, "حان موعد الإفطار — تقبل الله صيامكم");
     }
-  }
-
-  if (isEidNight && cfg.eidSongUrl && !window.__eidAutoPlayed) {
-    window.__eidAutoPlayed = true;
-    playAudioUrl(cfg.eidSongUrl, "يا ليلة العيد — ليالي العيد");
   }
 }
 
