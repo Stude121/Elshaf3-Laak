@@ -9,6 +9,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -44,7 +46,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var errorText: TextView
 
     private val appUrl = "https://stude121.github.io/Elshaf3-Laak/"
+    private val localAssetUrl = "file:///android_asset/index.html"
     private val channelId = "elshaf3_laak_channel"
+    private var loadedLocalFallback = false
 
     private val requestNotificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -77,7 +81,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         errorText = TextView(this).apply {
-            text = "تعذر تحميل التطبيق حاليًا. تأكد من الاتصال بالإنترنت."
+            text = "تعذر تحميل التطبيق حاليًا."
             setTextColor(Color.parseColor("#F4F0E7"))
             textSize = 16f
             gravity = Gravity.CENTER
@@ -88,7 +92,8 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener {
                 errorLayout.visibility = View.GONE
                 progressBar.visibility = View.VISIBLE
-                webView.loadUrl(appUrl)
+                loadedLocalFallback = false
+                loadInitialContent()
             }
         }
 
@@ -151,7 +156,7 @@ class MainActivity : AppCompatActivity() {
                     startApkDownload(url, "Elshaf3-Laak.apk")
                     return true
                 }
-                if (url.startsWith("http://") || url.startsWith("https://")) {
+                if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("file://")) {
                     return false
                 }
                 return try {
@@ -160,6 +165,11 @@ class MainActivity : AppCompatActivity() {
                 } catch (_: Exception) {
                     true
                 }
+            }
+
+            override fun onPageCommitVisible(view: WebView?, url: String?) {
+                progressBar.visibility = View.GONE
+                errorLayout.visibility = View.GONE
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
@@ -172,16 +182,21 @@ class MainActivity : AppCompatActivity() {
                 error: WebResourceError?
             ) {
                 if (request?.isForMainFrame == true) {
-                    progressBar.visibility = View.GONE
-                    errorText.text = "تعذر تحميل الصفحة (${error?.description ?: "خطأ اتصال"})."
-                    errorLayout.visibility = View.VISIBLE
+                    if (!loadedLocalFallback) {
+                        loadedLocalFallback = true
+                        webView.loadUrl(localAssetUrl)
+                    } else {
+                        progressBar.visibility = View.GONE
+                        errorText.text = "تعذر تحميل التطبيق (${error?.description ?: "خطأ غير معروف"})."
+                        errorLayout.visibility = View.VISIBLE
+                    }
                 }
             }
         }
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                if (newProgress >= 100) {
+                if (newProgress >= 35) {
                     progressBar.visibility = View.GONE
                 }
             }
@@ -205,7 +220,25 @@ class MainActivity : AppCompatActivity() {
             startApkDownload(url, fileName)
         }
 
-        webView.loadUrl(appUrl)
+        loadInitialContent()
+    }
+
+    private fun loadInitialContent() {
+        if (isNetworkAvailable()) {
+            webView.settings.cacheMode = WebSettings.LOAD_DEFAULT
+            webView.loadUrl(appUrl)
+        } else {
+            loadedLocalFallback = true
+            webView.settings.cacheMode = WebSettings.LOAD_CACHE_ELSE_NETWORK
+            webView.loadUrl(localAssetUrl)
+        }
+    }
+
+    private fun isNetworkAvailable(): Boolean {
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = cm.activeNetwork ?: return false
+        val capabilities = cm.getNetworkCapabilities(network) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private fun startApkDownload(url: String, suggestedName: String) {
