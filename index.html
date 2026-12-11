@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="الشافع لك">
-<meta name="description" content="الشافع لك - مواقيت الصلاة في مصر والقرآن الكريم والأحاديث والسنن والأذكار وقصص الأنبياء ومصحف الأطفال">
+<meta name="description" content="الشافع لك - مواقيت الصلاة في مصر والقرآن الكريم والأذكار والسبحة وقصص الأنبياء">
 <link rel="apple-touch-icon" href="logo.jpg">
 <link rel="icon" type="image/jpeg" href="logo.jpg">
 <title id="docTitle">الشافع لك | رفيق يومك</title>
@@ -108,46 +108,70 @@ body.light .clock{background:rgba(255,255,255,0.85)}
 .clock strong{font-size:20px;color:var(--gold2);font-variant-numeric:tabular-nums;display:block}
 body.light .clock strong{color:#8c6318}
 
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}
-.card{grid-column:span 6;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);min-width:0}
-.card.full{grid-column:1/-1}
-.card h3{margin:0 0 13px;color:var(--gold);font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px}
+.card{
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1.5px solid rgba(217,183,107,0.28);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:var(--shadow);
+  min-width:0;
+  position:relative;
+  overflow:hidden;
+  transition:transform .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--gold)}
+.card.full{grid-column:1 / -1}
+.card-badge-icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  background:rgba(217,183,107,0.14);
+  border:1px solid rgba(217,183,107,0.38);
+  color:var(--gold2);
+  font-size:22px;
+  margin-bottom:10px;
+}
+.card h3{margin:0 0 12px;color:var(--gold2);font-size:19px;font-weight:800}
 .muted{color:var(--muted)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .select,.input{width:100%;padding:11px 12px;border-radius:12px;background:var(--panel2);color:var(--text);border:1px solid var(--line);margin:5px 0 10px;outline:none}
 .select:focus,.input:focus{border-color:var(--gold)}
 
 .prayers{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.prayer{background:var(--panel2);border:1px solid var(--line);border-radius:14px;text-align:center;padding:13px 6px}
-.prayer.next-active{border-color:var(--gold);background:rgba(217,183,107,0.14)}
+.prayer{background:var(--panel2);border:1px solid var(--line);border-radius:16px;text-align:center;padding:13px 6px}
+.prayer.next-active{border-color:var(--gold);background:rgba(217,183,107,0.16)}
 .prayer span{display:block;color:var(--muted);font-size:12px}
 .prayer b{display:block;font-size:17px;color:var(--gold2);margin-top:5px;font-variant-numeric:tabular-nums}
-.nextprayer{margin-top:14px;background:rgba(217,183,107,0.12);border:1px solid rgba(217,183,107,0.4);padding:13px 15px;border-radius:13px;color:var(--gold2);font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.nextprayer{margin-top:14px;background:rgba(217,183,107,0.12);border:1px solid rgba(217,183,107,0.4);padding:13px 15px;border-radius:15px;color:var(--gold2);font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 .section{display:none}
 .section.active{display:block}
-.ayah{font:24px/2.1 'Amiri',serif;text-align:center;background:var(--panel2);padding:18px;border-radius:15px;border:1px solid var(--line)}
-.quran-text{font:25px/2.25 'Amiri',serif;text-align:justify;max-height:460px;overflow-y:auto;padding:18px;background:var(--panel2);border-radius:14px;margin-top:12px;border:1px solid var(--line)}
-.kids-quran-text{font:29px/2.4 'Amiri',serif;text-align:center;max-height:440px;overflow-y:auto;padding:20px;background:var(--panel2);border-radius:16px;margin-top:12px;border:1.5px solid var(--gold);color:var(--gold2)}
-.adhkar-item{padding:14px;border-bottom:1px solid var(--line);line-height:2.05}
-.adhkar-item:last-child{border-bottom:0}
-.adhkar-item strong{color:var(--gold2);display:block;margin-bottom:4px;font-size:15px}
-.hadith-box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;line-height:2.05}
-.hadith-text{font:21px/2.1 'Amiri',serif;color:var(--text);margin:8px 0}
-.hadith-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--gold2)}
-.sunnah-tag{display:inline-block;padding:3px 10px;border-radius:14px;font-size:11px;font-weight:700;background:rgba(217,183,107,0.18);color:var(--gold2);margin-bottom:6px}
+.ayah{font:24px/2.1 'Amiri',serif;text-align:center;background:var(--panel2);padding:18px;border-radius:16px;border:1px solid var(--line)}
+.quran-text{font:25px/2.25 'Amiri',serif;text-align:justify;max-height:460px;overflow-y:auto;padding:18px;background:var(--panel2);border-radius:16px;margin-top:12px;border:1px solid var(--line)}
+.adhkar-item{padding:16px;margin-bottom:12px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;line-height:2.1}
+.adhkar-item:last-child{margin-bottom:0}
+.adhkar-item strong{color:var(--gold2);display:block;margin-bottom:6px;font-size:15px}
+.adhkar-source{display:inline-block;margin-top:8px;background:rgba(217,183,107,0.14);color:var(--gold2);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
 .counter{font-size:52px;color:var(--gold2);font-weight:800;text-align:center;margin:10px;font-variant-numeric:tabular-nums}
 .tasbeeh-button{width:150px;height:150px;border-radius:50%;border:7px solid rgba(217,183,107,0.6);background:linear-gradient(145deg,#173b53,#071827);color:#f4d99a;font-size:28px;font-weight:800;display:block;margin:15px auto;cursor:pointer}
 .note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
 .pill{background:rgba(217,183,107,0.16);color:var(--gold2);padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700}
 audio{width:100%;margin-top:10px;border-radius:12px}
 
+.qibla-box{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;margin-top:10px}
+.qibla-angle{font-size:28px;font-weight:800;color:var(--gold2);margin:6px 0}
+.quick-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{border:1px solid var(--line);padding:10px;text-align:center}
 th{background:var(--panel2);color:var(--gold2)}
 
-.story-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.story-card{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
 .story-card h4{margin:0 0 6px;color:var(--gold2);font-size:17px}
 .toast-banner{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel);border:1.5px solid var(--gold);color:var(--text);padding:13px 18px;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,0.6);z-index:999;display:none;align-items:center;gap:12px;max-width:92vw}
 .toast-banner.show{display:flex}
@@ -155,8 +179,13 @@ th{background:var(--panel2);color:var(--gold2)}
 footer{text-align:center;padding:26px 15px;color:var(--gold);font-size:14px;border-top:1px solid rgba(217,183,107,0.18);margin-top:20px}
 footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-weight:700;color:var(--gold2)}
 
-@media(max-width:860px){.prayers{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:20px}.card{grid-column:1/-1}.brand img{width:58px;height:58px}}
+@media(max-width:900px){.prayers{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding:20px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:18px;border-radius:20px}
+  .brand img{width:58px;height:58px}
+}
 </style>
 </head>
 <body>
@@ -171,7 +200,7 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
 </div>
 
 <div id="userAppShell">
-  <div class="offline-bar" id="offlineBar">⚡ أنت الآن في وضع بدون إنترنت — الأذكار والسنن والأحاديث والسبحة وقصص الأنبياء والمواقيت المحفوظة تعمل محليًا.</div>
+  <div class="offline-bar" id="offlineBar">⚡ أنت الآن في وضع بدون إنترنت — الأذكار والسبحة وقصص الأنبياء والمواقيت والإعدادات المحفوظة تعمل محليًا.</div>
   <div class="announcement-bar" id="announcementBar"></div>
 
   <header>
@@ -192,13 +221,12 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
 
   <nav id="nav">
     <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="radio" data-sec="radio">إذاعة القرآن</button>
     <button data-tab="quran" data-sec="quran">المصحف الشريف</button>
-    <button data-tab="hadith" data-sec="hadith">موسوعة الأحاديث</button>
-    <button data-tab="sunnah" data-sec="sunnah">السنن المهجورة والعادية</button>
     <button data-tab="adhkar" data-sec="adhkar">الأذكار والأدعية</button>
     <button data-tab="tasbeeh" data-sec="tasbeeh">السبحة</button>
-    <button data-tab="kids" data-sec="kids">بيت الأطفال (القصص والمصحف)</button>
     <button data-tab="ramadan-zakat" data-sec="ramadan-or-zakat">رمضان والزكاة</button>
+    <button data-tab="kids" data-sec="kids">الأطفال وقصص الأنبياء</button>
     <button data-tab="months" data-sec="months">التقويم الهجري</button>
     <button data-tab="fasting" data-sec="fasting">فضل الصيام والمناسبات</button>
     <button data-tab="support" data-sec="support">تواصل مع الدعم</button>
@@ -210,7 +238,7 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
         <div>
           <span class="eyebrow" id="heroEyebrow">﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾</span>
           <h2 id="heroTitle">اجعل يومك عامرًا بذكر الله</h2>
-          <p id="heroDesc">مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، والأحاديث والسنن، وأذكارك اليومية… كلّها في مكان واحد.</p>
+          <p id="heroDesc">مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، وأذكارك اليومية… كلّها في مكان واحد.</p>
           <div class="clockbox">
             <div class="clock">
               <small id="govClockLabel">توقيت القاهرة الآن (مصر)</small>
@@ -224,8 +252,9 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
         </div>
 
         <div>
-          <div class="card" style="background:rgba(7,24,39,0.65);border-color:rgba(217,183,107,0.4);height:100%">
-            <h3>📍 مدينتك في جمهورية مصر</h3>
+          <div class="card" style="background:rgba(7,24,39,0.65);border-color:rgba(217,183,107,0.4);height:100%;margin:0">
+            <div class="card-badge-icon">📍</div>
+            <h3>مدينتك في جمهورية مصر</h3>
             <select class="select" id="city"></select>
             <div class="row" style="margin-top:8px">
               <span class="muted">التاريخ الميلادي:</span>
@@ -235,7 +264,7 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
               <span class="muted">المناسبة اليوم:</span>
               <b id="occasionBadge" style="font-size:13px;color:var(--gold2)">--</b>
             </div>
-            <p class="note">تذكير بالصلاة على النبي ﷺ تلقائيًا، ومتابعة كاملة لمواقيت الصلاة حسب محافظتك.</p>
+            <p class="note">صلاة على النبي ﷺ بصوت كل ساعة ونصف، وفي رمضان قبل الإفطار بـ 5 ثوانٍ يشتغل صوت «حان موعد الإفطار».</p>
           </div>
         </div>
       </div>
@@ -243,7 +272,10 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
       <div class="grid" id="homeCardsGrid">
         <div class="card full" id="block-prayers">
           <div class="row" style="margin-bottom:12px">
-            <h3 style="margin:0">🕌 مواقيت الصلاة المحلية</h3>
+            <div class="row" style="gap:10px">
+              <div class="card-badge-icon" style="margin:0">🕌</div>
+              <h3 style="margin:0">مواقيت الصلاة المحلية</h3>
+            </div>
             <span class="pill" id="prayerStatus">جارٍ تحميل المواقيت…</span>
           </div>
           <div class="prayers" id="prayers"></div>
@@ -253,7 +285,7 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
           </div>
           <div class="row" style="margin-top:14px">
             <div class="row" style="gap:8px">
-              <label class="muted" for="adhanSelect">صوت الأذان:</label>
+              <label class="muted" for="adhanSelect">صوت الأذان / الأصوات:</label>
               <select class="select" id="adhanSelect" style="max-width:260px;margin:0">
                 <option value="makkah">أذان الحرم المكي</option>
                 <option value="madinah">أذان المسجد النبوي</option>
@@ -264,30 +296,86 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
             </div>
             <div class="row" style="gap:8px">
               <button class="btn" id="testAdhan">▶ تجربة الأذان</button>
+              <button class="btn" id="testSalawatBtn">🕌 صلاة على النبي (كل ساعة ونصف)</button>
+              <button class="btn" id="testIftarBtn" data-sec="ramadan">🌙 حان موعد الإفطار (قبل 5ث)</button>
+              <button class="btn" id="testEidBtn" data-sec="eid">🎉 تجربة صوت العيد</button>
               <button class="btn danger" id="stopAdhan" style="display:none">⏹ إيقاف الصوت</button>
             </div>
           </div>
         </div>
 
         <div class="card" id="block-ayah">
-          <h3>📖 وردك اليومي</h3>
+          <div class="card-badge-icon">📖</div>
+          <h3>وردك اليومي</h3>
           <div class="ayah" id="dailyAyah">﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾</div>
           <p class="muted" style="text-align:center;margin:10px 0">سورة البقرة — آية ١٥٢</p>
-          <button class="btn gold" style="width:100%" onclick="showTab('quran')">افتح المصحف الشريف</button>
+          <div class="quick-chips">
+            <button class="btn gold" style="flex:1" onclick="showTab('quran')">افتح المصحف الشريف</button>
+            <button class="btn" onclick="openRecommendedSurah(36)">سورة يس</button>
+            <button class="btn" onclick="openRecommendedSurah(67)">سورة الملك</button>
+          </div>
         </div>
 
         <div class="card" id="block-reminder">
-          <h3>🌙 تذكير اليوم</h3>
+          <div class="card-badge-icon">🌙</div>
+          <h3>تذكير اليوم</h3>
           <p id="dailyReminder" style="line-height:2">الصلاة على وقتها من أحب الأعمال إلى الله، فاجعلها أولوية يومك.</p>
           <div class="row" style="margin-top:14px">
-            <button class="btn" onclick="showTab('sunnah')">السنن المهجورة</button>
+            <span class="pill" id="hourlyStatusPill">صلاة على النبي كل ساعة ونصف: مفعل</span>
             <button class="btn" id="openRamadanZakatBtn" data-sec="ramadan-or-zakat" onclick="showTab('ramadan-zakat')">رمضان والزكاة</button>
           </div>
         </div>
 
+        <div class="card" id="block-qibla">
+          <div class="card-badge-icon">🧭</div>
+          <h3>اتجاه القبلة حسب مدينتك</h3>
+          <p class="muted" style="margin:0">زاوية القبلة من الشمال الحقيقي لمحافظتك في مصر:</p>
+          <div class="qibla-box">
+            <div class="muted" id="qiblaCityLabel">القاهرة</div>
+            <div class="qibla-angle" id="qiblaAngleValue">136°</div>
+            <div class="pill" id="qiblaDirectionText">اتجاه مكة المكرمة من القاهرة</div>
+          </div>
+        </div>
+
+        <div class="card" id="block-daily-goal">
+          <div class="card-badge-icon">📿</div>
+          <h3>هدفك اليومي السريع</h3>
+          <p class="muted" style="margin:0 0 10px">تابع تسبيحاتك اليومية وابدأ جولة سريعة من الأذكار:</p>
+          <div class="row">
+            <span class="pill" id="homeTasbeehSummary">تسبيح اليوم: 0</span>
+            <button class="btn gold" onclick="showTab('tasbeeh')">افتح السبحة</button>
+          </div>
+          <div class="quick-chips">
+            <button class="btn" onclick="quickAdhkar('morning')">أذكار الصباح</button>
+            <button class="btn" onclick="quickAdhkar('evening')">أذكار المساء</button>
+            <button class="btn" onclick="quickAdhkar('sleep')">أذكار النوم</button>
+          </div>
+        </div>
+
         <div class="card full" id="block-custom-widgets">
-          <h3>✨ إضافات وعناصر مخصصة</h3>
+          <div class="card-badge-icon">✨</div>
+          <h3>إضافات وعناصر مخصصة</h3>
           <div id="customWidgetsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="radio">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <div class="row" style="gap:10px">
+              <div class="card-badge-icon" style="margin:0">📻</div>
+              <h3 style="margin:0">إذاعة القرآن الكريم</h3>
+            </div>
+            <span class="pill">بث مباشر</span>
+          </div>
+          <p class="muted">استمع إلى إذاعة القرآن الكريم مباشرة (يتطلب اتصالًا بالإنترنت):</p>
+          <select class="select" id="radioStationSelect" style="max-width:340px">
+            <option value="https://stream.radioquran.com.eg:8002/stream">إذاعة القرآن الكريم من القاهرة</option>
+            <option value="https://n01.radiojar.com/8s5u5tpdtwzuv">إذاعة القرآن الكريم — بث عام</option>
+          </select>
+          <audio id="radioAudio" controls preload="none"></audio>
         </div>
       </div>
     </section>
@@ -296,78 +384,24 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
       <div class="grid">
         <div class="card full">
           <div class="row">
-            <h3>📚 المصحف الشريف كاملًا</h3>
-            <span class="pill" id="quranAudioStatus">114 سورة · جميع القراء يعملون</span>
+            <div class="row" style="gap:10px">
+              <div class="card-badge-icon" style="margin:0">📚</div>
+              <h3 style="margin:0">المصحف الشريف كاملًا</h3>
+            </div>
+            <span class="pill">114 سورة</span>
           </div>
           <select class="select" id="surahSelect"></select>
           <div class="row" style="justify-content:flex-start">
-            <select class="select" id="reciter" style="max-width:290px;margin:0">
-              <option value="afs">مشاري راشد العفاسي</option>
-              <option value="sds">عبدالرحمن السديس</option>
-              <option value="husr">محمود خليل الحصري (مرتل)</option>
-              <option value="minsh">محمد صديق المنشاوي (مرتل)</option>
-              <option value="maher">ماهر المعيقلي</option>
-              <option value="basit">عبدالباسط عبدالصمد (مرتل)</option>
-              <option value="yasser">ياسر الدوسري</option>
-              <option value="fares">فارس عباد</option>
-              <option value="ajm">أحمد بن علي العجمي</option>
+            <select class="select" id="reciter" style="max-width:250px;margin:0">
+              <option value="ar.alafasy">مشاري راشد العفاسي</option>
+              <option value="ar.abdurrahmaansudais">عبدالرحمن السديس</option>
+              <option value="ar.husary">محمود خليل الحصري</option>
+              <option value="ar.minshawi">محمد صديق المنشاوي</option>
             </select>
             <button class="btn gold" id="loadSurah">عرض وتلاوة السورة</button>
           </div>
-          <audio id="quranAudio" controls preload="none"></audio>
-          <div class="quran-text" id="quranText">اختر السورة والقارئ ثم اضغط «عرض وتلاوة السورة».</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="hadith">
-      <div class="grid">
-        <div class="card full">
-          <div class="row">
-            <h3>📜 موسوعة الأحاديث النبوية الشريفة</h3>
-            <span class="pill" id="hadithCountPill">موسوعة شاملة وبحث فوري</span>
-          </div>
-          <p class="muted">تصفح جوامع الكلم والأحاديث الصحيحة في العقيدة والأخلاق والعبادات، أو حمّل أحاديث من كتب السنة المعتمدة:</p>
-          <div class="row" style="justify-content:flex-start;margin-bottom:10px">
-            <button class="btn gold" data-hcat="all">الكل</button>
-            <button class="btn" data-hcat="nawawi">الأربعون النووية</button>
-            <button class="btn" data-hcat="akhlaq">الأخلاق والآداب</button>
-            <button class="btn" data-hcat="fadael">فضائل الأعمال والذكر</button>
-            <button class="btn" data-hcat="ibadat">الصلاة والطهارة</button>
-          </div>
-          <div class="row">
-            <input type="text" id="hadithSearchInput" class="input" style="flex:1;min-width:220px" placeholder="ابحث بكلمة في نص الحديث أو الراوي (مثل: النية، الصدق، الصلاة، بر الوالدين)...">
-            <select id="hadithBookApi" class="select" style="max-width:250px">
-              <option value="">-- جلب المزيد من كتب السنة --</option>
-              <option value="ara-bukhari">صحيح البخاري</option>
-              <option value="ara-muslim">صحيح مسلم</option>
-              <option value="ara-abudawud">سنن أبي داود</option>
-              <option value="ara-tirmidhi">جامع الترمذي</option>
-              <option value="ara-nasai">سنن النسائي</option>
-              <option value="ara-ibnmajah">سنن ابن ماجه</option>
-            </select>
-            <button class="btn" id="loadMoreHadithBtn">تحميل أحاديث من الكتاب</button>
-          </div>
-          <div id="hadithListContainer" style="margin-top:12px"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sunnah">
-      <div class="grid">
-        <div class="card full">
-          <div class="row">
-            <h3>🌿 السنن النبوية (المهجورة والعادية)</h3>
-            <span class="pill">إحياء السنة</span>
-          </div>
-          <p class="muted">قال رسول الله ﷺ: «مَنْ أَحْيَا سُنَّةً مِنْ سُنَّتِي قَدْ أُمِيتَتْ بَعْدِي فَإِنَّ لَهُ مِنَ الْأَجْرِ مِثْلَ مَنْ عَمِلَ بِهَا مِنْ غَيْرِ أَنْ يَنْقُصَ مِنْ أُجُورِهِمْ شَيْئًا».</p>
-          <div class="row" style="justify-content:flex-start;margin-bottom:14px">
-            <button class="btn gold" data-scat="all">جميع السنن</button>
-            <button class="btn" data-scat="mahjoora">✨ السنن المهجورة</button>
-            <button class="btn" data-scat="daily">☀️ السنن العادية واليومية</button>
-            <button class="btn" data-scat="rawatib">🕌 السنن الرواتب والصلاة</button>
-          </div>
-          <div id="sunnahListContainer"></div>
+          <audio id="quranAudio" controls></audio>
+          <div class="quran-text" id="quranText">اختر السورة ثم اضغط «عرض وتلاوة السورة».</div>
         </div>
       </div>
     </section>
@@ -375,13 +409,16 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
     <section class="section" id="adhkar">
       <div class="grid">
         <div class="card full">
-          <h3>🤲 أذكار اليوم والليلة والأدعية</h3>
+          <div class="card-badge-icon">🤲</div>
+          <h3>أذكار اليوم والليلة والأدعية</h3>
           <div class="row" style="justify-content:flex-start;margin-bottom:12px">
             <button class="btn gold" data-kind="morning">أذكار الصباح</button>
             <button class="btn" data-kind="evening">أذكار المساء</button>
             <button class="btn" data-kind="sleep">أذكار النوم</button>
-            <button class="btn" data-kind="duas">أدعية جامعة</button>
+            <button class="btn" data-kind="duas">أدعية مختارة</button>
+            <button class="btn" data-kind="chapters">أذكار وأبواب متنوعة</button>
           </div>
+          <input type="text" id="adhkarSearchInput" class="input" placeholder="ابحث في الأذكار أو الأبواب (مثال: الوضوء، السفر، الكرب، الاستغفار)...">
           <div id="adhkarList"></div>
         </div>
       </div>
@@ -390,7 +427,8 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
     <section class="section" id="tasbeeh">
       <div class="grid">
         <div class="card full" style="text-align:center">
-          <h3>📿 سبحتك الإلكترونية</h3>
+          <div class="card-badge-icon" style="margin:0 auto 10px">📿</div>
+          <h3>سبحتك الإلكترونية</h3>
           <select class="select" id="tasbeehPhraseSelect" style="max-width:340px;margin:0 auto 10px">
             <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
             <option value="الحمد لله">الحمد لله</option>
@@ -398,6 +436,8 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
             <option value="الله أكبر">الله أكبر</option>
             <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
             <option value="اللهم صل وسلم وبارك على نبينا محمد ﷺ">اللهم صل وسلم وبارك على نبينا محمد ﷺ</option>
+            <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+            <option value="سبحان الله وبحمده سبحان الله العظيم">سبحان الله وبحمده سبحان الله العظيم</option>
           </select>
           <div class="pill" id="activeTasbeehPhrase">سبحان الله وبحمده</div>
           <div class="counter" id="count">0</div>
@@ -410,50 +450,17 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
       </div>
     </section>
 
-    <section class="section" id="kids">
-      <div class="grid">
-        <div class="card full">
-          <div class="row">
-            <h3>🧒 بيت الأطفال — قصص الأنبياء ومصحف الأطفال</h3>
-            <a class="btn gold" id="kidsYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ قصص وفيديوهات على يوتيوب</a>
-          </div>
-          <div class="row" style="justify-content:flex-start;margin:12px 0">
-            <button class="btn gold" id="kidsStoriesTabBtn">🌟 قصص الأنبياء كاملة للأطفال (25 نبيًا)</button>
-            <button class="btn" id="kidsQuranTabBtn">📖 مصحف الأطفال الميسّر والمعلم</button>
-          </div>
-
-          <div id="kidsStoriesView">
-            <input type="text" id="prophetSearchInput" class="input" placeholder="ابحث عن قصة نبي (مثل: آدم، نوح، إبراهيم، يوسف، موسى، عيسى، محمد)...">
-            <div id="prophetsContainer"></div>
-          </div>
-
-          <div id="kidsQuranView" style="display:none">
-            <p class="muted">مصحف مخصص للأطفال بخط كبير وواضح وتشكيل مريح، مع إمكانية اختيار المعلم للترديد والحفظ:</p>
-            <div class="row" style="justify-content:flex-start">
-              <select class="select" id="kidsSurahSelect" style="max-width:260px;margin:0"></select>
-              <select class="select" id="kidsReciterSelect" style="max-width:280px;margin:0">
-                <option value="husr">الشيخ محمود الحصري (المعلم/مرتل)</option>
-                <option value="minsh">الشيخ محمد صديق المنشاوي</option>
-                <option value="afs">الشيخ مشاري العفاسي</option>
-              </select>
-              <button class="btn gold" id="loadKidsSurahBtn">افتح السورة واستمع</button>
-            </div>
-            <audio id="kidsQuranAudio" controls preload="none"></audio>
-            <div class="kids-quran-text" id="kidsQuranText">اختر سورة من المصحف (مثل الفاتحة أو الإخلاص أو الناس) واضغط «افتح السورة واستمع».</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="ramadan-zakat">
       <div class="grid">
         <div class="card" id="ramadanWhyCard" data-sec="ramadan">
-          <h3>🌙 لماذا نصوم رمضان وفضله علينا؟</h3>
+          <div class="card-badge-icon">🌙</div>
+          <h3>لماذا نصوم رمضان وفضله علينا؟</h3>
           <p id="ramadanWhyText" style="line-height:2"></p>
         </div>
 
         <div class="card" id="zakatCalcCard" data-sec="zakat">
-          <h3>💰 حاسبة زكاة الفطر</h3>
+          <div class="card-badge-icon">💰</div>
+          <h3>حاسبة زكاة الفطر</h3>
           <label class="muted">عدد الأفراد</label>
           <input type="number" id="zakatPeopleInput" class="input" min="1" value="1">
           <div class="row">
@@ -467,7 +474,8 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
         </div>
 
         <div class="card full" id="imsakiyahCard" data-sec="ramadan">
-          <h3>🗓️ إمساكية شهر رمضان (حسب المحافظة المختارة)</h3>
+          <div class="card-badge-icon">🗓️</div>
+          <h3>إمساكية شهر رمضان (حسب المحافظة المختارة)</h3>
           <div class="table-wrap">
             <table>
               <thead>
@@ -488,10 +496,27 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
       </div>
     </section>
 
+    <section class="section" id="kids">
+      <div class="grid">
+        <div class="card full">
+          <div class="row">
+            <div class="row" style="gap:10px">
+              <div class="card-badge-icon" style="margin:0">🧒</div>
+              <h3 style="margin:0">صفحة الأطفال — قصص الأنبياء</h3>
+            </div>
+            <a class="btn gold" id="kidsYoutubeBtn" href="https://www.youtube.com/@amgad_samir" target="_blank" rel="noopener">▶ قصص وفيديوهات على يوتيوب</a>
+          </div>
+          <p class="muted">قصص مبسطة وممتعة للأطفال عن الأنبياء والمرسلين:</p>
+          <div id="prophetsContainer"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="months">
       <div class="grid">
         <div class="card full">
-          <h3>🌙 الشهور الهجرية</h3>
+          <div class="card-badge-icon">🌙</div>
+          <h3>الشهور الهجرية</h3>
           <div class="prayers" id="monthsList"></div>
         </div>
       </div>
@@ -500,19 +525,23 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
     <section class="section" id="fasting">
       <div class="grid">
         <div class="card">
-          <h3>✨ ليلة القدر</h3>
+          <div class="card-badge-icon">✨</div>
+          <h3>ليلة القدر</h3>
           <p id="laylatAlQadrText" style="line-height:2"></p>
         </div>
         <div class="card">
-          <h3>🌕 الأيام البيض</h3>
+          <div class="card-badge-icon">🌕</div>
+          <h3>الأيام البيض</h3>
           <p id="whiteDaysText" style="line-height:2"></p>
         </div>
         <div class="card">
-          <h3>⛰️ يوم عرفة</h3>
+          <div class="card-badge-icon">⛰️</div>
+          <h3>يوم عرفة</h3>
           <p id="arafahText" style="line-height:2"></p>
         </div>
         <div class="card">
-          <h3>📅 لماذا نصوم الاثنين والخميس؟</h3>
+          <div class="card-badge-icon">📅</div>
+          <h3>لماذا نصوم الاثنين والخميس؟</h3>
           <p id="monThuText" style="line-height:2"></p>
         </div>
       </div>
@@ -521,7 +550,8 @@ footer .names{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-w
     <section class="section" id="support">
       <div class="grid">
         <div class="card full">
-          <h3>💬 تواصل مع الدعم</h3>
+          <div class="card-badge-icon">💬</div>
+          <h3>تواصل مع الدعم</h3>
           <p class="muted">أرسل رسالتك أو استفسارك لتصل إلى لوحة الإدارة ونرد عليك هنا.</p>
           <label class="muted">اسمك (اختياري)</label>
           <input type="text" id="supportName" class="input" placeholder="اكتب اسمك">
@@ -573,90 +603,12 @@ let currentAudio = null;
 let count = Number(localStorage.getItem("shafe_tasbeeh_count") || 0);
 let totalCount = Number(localStorage.getItem("shafe_tasbeeh_total") || 0);
 
-// قصص الأنبياء كاملة للأطفال (25 نبيًا ورسولًا)
-const allProphetStories = [
-  { title: "1. سيدنا آدم عليه السلام", lesson: "التوبة والاستغفار والرجوع إلى الله", story: "أبو البشر وأول الأنبياء، خلقه الله بيده وأسجد له الملائكة وأسكنه الجنة. وعندما وسوس له الشيطان وأكل من الشجرة، ندم وتاب إلى الله فتاب الله عليه وأنزله إلى الأرض ليعمرها بطاعة الله." },
-  { title: "2. سيدنا إدريس عليه السلام", lesson: "حب العلم والعمل الصالح", story: "كان نبيًا صادقًا صبورًا، وهو أول من خطّ بالقلم وخاط الثياب، وكان يكثر من التسبيح والعبادة فرفعه الله مكانًا عليًا." },
-  { title: "3. سيدنا نوح عليه السلام", lesson: "الصبر الطويل والثبات على الحق", story: "دعا قومه إلى عبادة الله وحده 950 سنة، فلم يؤمن معه إلا قليل. أمره الله ببناء سفينة عظيمة، ولما جاء الطوفان نجّى الله نوحًا ومن آمن معه." },
-  { title: "4. سيدنا هود عليه السلام", lesson: "التواضع وشكر نعم الله", story: "أُرسل إلى قوم عاد الذين كانوا أقوياء الأجسام وبنوا قصورًا عظيمة لكنهم تكبروا وعبدوا الأصنام، فنجّى الله هودًا والمؤمنين وأهلك الظالمين بريح شديدة." },
-  { title: "5. سيدنا صالح عليه السلام", lesson: "الوفاء بالعهد وعدم إيذاء خلق الله", story: "أُرسل إلى قوم ثمود الذين ينحتون البيوت في الجبال، وأخرج الله لهم معجزة الناقة، لكنهم عقروا الناقة فعاقبهم الله ونجّى صالحًا ومن آمن معه." },
-  { title: "6. سيدنا إبراهيم عليه السلام", lesson: "التوكل على الله واليقين التام", story: "خليل الرحمن، حطّم الأصنام وألقاه قومه في النار فجعلها الله بردًا وسلامًا عليه، ورفع قواعد الكعبة المشرفة مع ابنه إسماعيل." },
-  { title: "7. سيدنا لوط عليه السلام", lesson: "العفة والطهارة والبعد عن الفواحش", story: "دعا قومه إلى الفضيلة وترك المنكرات، ولما أصروا على عصيانهم نجّى الله لوطًا وأهله المؤمنين." },
-  { title: "8. سيدنا إسماعيل عليه السلام", lesson: "طاعة الوالدين وطاعة الله", story: "ابن سيدنا إبراهيم، نشأ في مكة عند بئر زمزم، وأطاع أباه في أمر الله وبنى معه الكعبة المشرفة." },
-  { title: "9. سيدنا إسحاق عليه السلام", lesson: "البركة في الذرية الصالحة", story: "بشّرت الملائكة إبراهيم وسارة بولادته، وكان نبيًا صالحًا ومن ذريته جاء أنبياء بني إسرائيل." },
-  { title: "10. سيدنا يعقوب عليه السلام", lesson: "الصبر الجميل وحسن الظن بالله", story: "هو نبي الله إسرائيل، ابتُلي بفقد ابنه يوسف فصبر صبرًا جميلًا ولم ييأس من رحمة الله حتى ردّ الله إليه يوسف وبصره." },
-  { title: "11. سيدنا يوسف عليه السلام", lesson: "العفو عند المقدرة والأمانة", story: "ألقاه إخوته في البئر وبيع في مصر وسُجن ظلمًا، فصبر وعفّ حتى جعله الله عزيز مصر، ولما جاءه إخوته عفا عنهم وسامحهم." },
-  { title: "12. سيدنا أيوب عليه السلام", lesson: "الصبر على المرض والابتلاء", story: "ابتلاه الله بمرض شديد وفقد المال والولد سنين طويلة، فظل صابرًا حامدًا لله حتى شفاه الله وعوّضه أضعاف ما فقد." },
-  { title: "13. سيدنا ذو الكفل عليه السلام", lesson: "الوفاء بالوعد وكظم الغيظ", story: "نبي كريم اشتهر بالصدق والعدل وكفالة أمور الناس بالحق والصبر على طاعة الله." },
-  { title: "14. سيدنا شعيب عليه السلام", lesson: "الأمانة في البيع والشراء", story: "أُرسل إلى أهل مدين الذين كانوا ينقصون المكيال والميزان، فدعاهم إلى العدل والإيمان بالله." },
-  { title: "15. سيدنا موسى عليه السلام", lesson: "الشجاعة ونصرة المظلوم", story: "كليم الله، حفظه الله في اليمّ صغيرًا، وأرسله إلى فرعون الظالم، وشقّ الله له البحر بعصاه فنجا مع بني إسرائيل وغرق فرعون." },
-  { title: "16. سيدنا هارون عليه السلام", lesson: "التعاون على الخير ومساندة الأخ", story: "أخو سيدنا موسى ووزيره، كان فصيح اللسان يعين أخاه في تبليغ رسالة الله." },
-  { title: "17. سيدنا داود عليه السلام", lesson: "شكر النعمة والعدل في الحكم", story: "آتاه الله الملك والحكمة والزبور، وألان له الحديد، وكانت الجبال والطير تسبّح معه لجمال صوته." },
-  { title: "18. سيدنا سليمان عليه السلام", lesson: "شكر الله على النعم العظيمة", story: "سخّر الله له الريح والجن وعلّمه منطق الطير والنمل، فكان دائم الشكر لله على فضله." },
-  { title: "19. سيدنا إلياس عليه السلام", lesson: "الدعوة إلى التوحيد وترك عبادة الأوثان", story: "دعا قومه إلى ترك عبادة صنم بعل والرجوع إلى عبادة الله الواحد الأحد." },
-  { title: "20. سيدنا اليسع عليه السلام", lesson: "الاستقامة على منهج الأنبياء", story: "أكمل مسيرة الدعوة إلى الله بعد سيدنا إلياس وكان من الأخيار الصالحين." },
-  { title: "21. سيدنا يونس عليه السلام", lesson: "التسبيح والاستغفار وقت الشدة", story: "ابتلعه الحوت في ظلمات البحر، فنادى ربه: «لا إله إلا أنت سبحانك إني كنت من الظالمين» فنجّاه الله وآمن قومه." },
-  { title: "22. سيدنا زكريا عليه السلام", lesson: "الدعاء بإلحاح وعدم اليأس", story: "دعا ربه وهو كبير في السن أن يرزقه ولدًا صالحًا يرث النبوة، فاستجاب الله له وبشّره بيحيى." },
-  { title: "23. سيدنا يحيى عليه السلام", lesson: "البر بالوالدين والرحمة", story: "آتاه الله الحكم صبيًا، وكان تقّيًا بارًا بوالديه رحيمًا بالناس." },
-  { title: "24. سيدنا عيسى عليه السلام", lesson: "المحبة والرحمة والصدق", story: "ولده الله بمعجزة من السيدة مريم العذراء، وتكلم في المهد، وأبرأ الأكمه والأبرص بإذن الله، وبشّر بمجيء النبي محمد ﷺ." },
-  { title: "25. سيدنا محمد ﷺ", lesson: "الرحمة المهداة ومكارم الأخلاق", story: "خاتم الأنبياء والمرسلين، أنزل الله عليه القرآن الكريم، وكان الصادق الأمين، ونشر نور الإسلام والرحمة في العالمين." }
-];
-
-// موسوعة الأحاديث النبوية الشريفة
-const baseHadiths = [
-  { cat: "nawawi", book: "صحيح البخاري ومسلم", narrator: "عمر بن الخطاب رضي الله عنه", text: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ." },
-  { cat: "nawawi", book: "صحيح مسلم", narrator: "أبو هريرة رضي الله عنه", text: "مِنْ حُسْنِ إِسْلاَمِ الْمَرْءِ تَرْكُهُ مَا لاَ يَعْنِيهِ." },
-  { cat: "nawawi", book: "صحيح البخاري ومسلم", narrator: "أنس بن مالك رضي الله عنه", text: "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ." },
-  { cat: "nawawi", book: "صحيح البخاري ومسلم", narrator: "النعمان بن بشير رضي الله عنهما", text: "إِنَّ الْحَلاَلَ بَيِّنٌ وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا مُشْتَبِهَاتٌ لاَ يَعْلَمُهُنَّ كَثِيرٌ مِنَ النَّاسِ، فَمَنِ اتَّقَى الشُّبُهَاتِ اسْتَبْرَأَ لِدِينِهِ وَعِرْضِهِ." },
-  { cat: "akhlaq", book: "صحيح البخاري ومسلم", narrator: "عبدالله بن مسعود رضي الله عنه", text: "عَلَيْكُمْ بِالصِّدْقِ، فَإِنَّ الصِّدْقَ يَهْدِي إِلَى الْبِرِّ، وَإِنَّ الْبِرَّ يَهْدِي إِلَى الْجَنَّةِ." },
-  { cat: "akhlaq", book: "صحيح مسلم", narrator: "أبو ذر الغفاري رضي الله عنه", text: "تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ." },
-  { cat: "akhlaq", book: "صحيح البخاري", narrator: "أبو هريرة رضي الله عنه", text: "لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ." },
-  { cat: "akhlaq", book: "صحيح البخاري ومسلم", narrator: "أبو هريرة رضي الله عنه", text: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيُكْرِمْ ضَيْفَهُ." },
-  { cat: "fadael", book: "صحيح البخاري", narrator: "أبو هريرة رضي الله عنه", text: "كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ." },
-  { cat: "fadael", book: "صحيح مسلم", narrator: "أبو مالك الأشعري رضي الله عنه", text: "الطُّهُورُ شَطْرُ الإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ، وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ مَا بَيْنَ السَّمَاوَاتِ وَالأَرْضِ." },
-  { cat: "fadael", book: "صحيح البخاري", narrator: "عثمان بن عفان رضي الله عنه", text: "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ." },
-  { cat: "ibadat", book: "صحيح البخاري ومسلم", narrator: "أبو هريرة رضي الله عنه", text: "أَرَأَيْتُمْ لَوْ أَنَّ نَهْرًا بِبَابِ أَحَدِكُمْ يَغْتَسِلُ فِيهِ كُلَّ يَوْمٍ خَمْسَ مَرَّاتٍ، هَلْ يَبْقَى مِنْ دَرَنِهِ شَيْءٌ؟ قَالُوا: لاَ يَبْقَى مِنْ دَرَنِهِ شَيْءٌ. قَالَ: فَذَلِكَ مَثَلُ الصَّلَوَاتِ الْخَمْسِ يَمْحُو اللَّهُ بِهِنَّ الْخَطَايَا." },
-  { cat: "ibadat", book: "صحيح مسلم", narrator: "ثوبان رضي الله عنه", text: "عَلَيْكَ بِكَثْرَةِ السُّجُودِ لِلَّهِ، فَإِنَّكَ لاَ تَسْجُدُ لِلَّهِ سَجْدَةً إِلاَّ رَفَعَكَ اللَّهُ بِهَا دَرَجَةً، وَحَطَّ عَنْكَ بِهَا خَطِيئَةً." }
-];
-let loadedApiHadiths = [];
-
-// السنن المهجورة والسنن العادية
-const sunnahData = [
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "الترديد خلف المؤذن ثم الصلاة على النبي وسؤال الوسيلة", desc: "أن تقول مثل ما يقول المؤذن (إلا في الحيعلتين فتقول: لا حول ولا قوة إلا بالله)، ثم تصلي على النبي ﷺ وتقول: «اللهم رب هذه الدعوة التامة والصلاة القائمة آت محمدًا الوسيلة والفضيلة...» فتُحلّ لك شفاعته." },
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "السواك عند كل وضوء وصلاة وعند دخول البيت", desc: "قال ﷺ: «لولا أن أشق على أمتي لأمرتهم بالسواك عند كل صلاة»، وكان أول ما يبدأ به إذا دخل بيته السواك." },
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "الشرب جالسًا وعلى ثلاث دفعات مع التسمية والحمد", desc: "أن تسمي الله قبل الشرب، وتشرب جالسًا على ثلاث دفعات وتتنفس خارج الإناء، وتحمد الله بعد الانتهاء." },
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "صلاة ركعتين خفيفتين بعد الوضوء مباشرة", desc: "قال ﷺ: «ما من أحد يتوضأ فيحسن الوضوء ويصلي ركعتين يقبل بقلبه ووجهه عليهما إلا وجبت له الجنة»." },
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "نفض الفراش ثلاث مرات قبل النوم", desc: "إذا أوى أحدكم إلى فراشه فلينفض فراشه بداخلة إزاره، فإنه لا يدري ما خلفه عليه، ثم يقول: باسمك ربي وضعت جنبي..." },
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "إفشاء السلام على من عرفت ومن لم تعرف", desc: "سُئل النبي ﷺ: أي الإسلام خير؟ قال: «تُطعم الطعام، وتقرأ السلام على من عرفت ومن لم تعرف»." },
-  { cat: "mahjoora", badge: "سنة مهجورة", title: "الدعاء بعد التشهد الأخير وقبل السلام", desc: "الاستعاذة بالله من أربع قبل السلام: من عذاب جهنم، ومن عذاب القبر، ومن فتنة المحيا والممات، ومن شر فتنة المسيح الدجال." },
-  { cat: "daily", badge: "سنة يومية", title: "التسمية عند دخول المنزل وعند الطعام", desc: "إذا دخل الرجل بيته فذكر الله عند دخوله وعند طعامه قال الشيطان: لا مبيت لكم ولا عشاء." },
-  { cat: "daily", badge: "سنة يومية", title: "الأكل باليمين ومما يليك", desc: "قال ﷺ: «يا غلام سمّ الله، وكل بيمينك، وكل مما يليك»." },
-  { cat: "daily", badge: "سنة يومية", title: "التيامن في اللبس والانتعال والترجل", desc: "كان النبي ﷺ يعجبه التيمن في تنعله وترجله وطهوره وفي شأنه كله." },
-  { cat: "daily", badge: "سنة يومية", title: "دعاء الخروج من المنزل", desc: "«بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ» فيُقال له: هُديت وكُفيت ووُقيت." },
-  { cat: "rawatib", badge: "سنة مؤكدة", title: "السنن الرواتب (12 ركعة في اليوم والليلة)", desc: "ركعتان قبل الفجر، وأربع قبل الظهر وركعتان بعدها، وركعتان بعد المغرب، وركعتان بعد العشاء؛ من حافظ عليها بنى الله له بيتًا في الجنة." },
-  { cat: "rawatib", badge: "سنة مؤكدة", title: "صلاة الضحى (صلاة الأوابين)", desc: "أقلها ركعتان وتُجزئ عن الصدقة عن كل مفصل في جسم الإنسان (360 صدقة)." },
-  { cat: "rawatib", badge: "سنة مؤكدة", title: "صلاة الوتر قبل النوم أو آخر الليل", desc: "قال ﷺ: «اجعلوا آخر صلاتكم بالليل وترًا» ولو بركعة واحدة." }
-];
-
-// سيرفرات MP3Quran الموثوقة للسور الكاملة لجميع القراء
-const reciterServers = {
-  afs: "https://server8.mp3quran.net/afs",
-  sds: "https://server11.mp3quran.net/sds",
-  husr: "https://server13.mp3quran.net/husr",
-  minsh: "https://server10.mp3quran.net/minsh",
-  maher: "https://server12.mp3quran.net/maher",
-  basit: "https://server7.mp3quran.net/basit",
-  yasser: "https://server11.mp3quran.net/yasser",
-  fares: "https://server8.mp3quran.net/frs_a",
-  ajm: "https://server10.mp3quran.net/ajm"
-};
-
 const defaultCfg = {
   siteTitle: "الشافع لك",
   siteSubtitle: "رفيق يومك إلى الطاعة والسكينة",
   heroEyebrow: "﴿ وَاذْكُر رَّبَّكَ كَثِيرًا ﴾",
   heroTitle: "اجعل يومك عامرًا بذكر الله",
-  heroDesc: "مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، والأحاديث والسنن، وأذكارك اليومية… كلّها في مكان واحد.",
+  heroDesc: "مواقيت صلاتك حسب محافظتك في مصر، وردك من القرآن الكريم، وأذكارك اليومية… كلّها في مكان واحد.",
   dailyAyah: "﴿ فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ ﴾",
   announcement: "",
   defaultCity: 0,
@@ -664,22 +616,22 @@ const defaultCfg = {
   maintenanceMode: false,
   maintenanceMsg: "الموقع مغلق حاليًا للصيانة والتطوير، سنعود قريبًا بإذن الله.",
   hourlyReminder: true,
-  hourlyText: "اللهم صل وسلم وبارك على نبينا محمد ﷺ",
+  hourlyText: "اللهم صل وسلم وبارك على نبينا محمد ﷺ (تذكير كل ساعة ونصف)",
   goldColor: "#d9b76b",
   salawatUrl: "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3",
   iftarUrl: "https://www.islamcan.com/audio/adhan/azan15.mp3",
   eidSongUrl: "",
+  radioUrl: "https://stream.radioquran.com.eg:8002/stream",
   youtubeUrl: "https://www.youtube.com/@amgad_samir",
   zakatPerPerson: 35,
-  ramadanWhy: "فرض الله صوم رمضان لتحقيق التقوى، وتهذيب النفس، ومضاعفة الأجر، وتجديد الصلة بالقرآن الكريم.",
+  ramadanWhy: "نفرض صوم رمضان لتحقيق التقوى، وتهذيب النفس، ومضاعفة الأجر، وتجديد الصلة بالقرآن الكريم.",
   laylatAlQadr: "تحرّوا ليلة القدر في العشر الأواخر من رمضان؛ فهي خير من ألف شهر.",
   whiteDays: "تذكير بصيام الأيام البيض (13، 14، 15)؛ صيامها كصيام الدهر كله.",
   arafah: "صيام يوم عرفة (9 ذي الحجة) يكفّر السنة التي قبله والسنة التي بعده.",
   monThu: "نصوم الاثنين والخميس اتباعًا لسنة النبي ﷺ لأن فيهما تُعرض الأعمال على الله.",
   enabledSections: {
+    radio: true,
     quran: true,
-    hadith: true,
-    sunnah: true,
     adhkar: true,
     tasbeeh: true,
     ramadan: false,
@@ -690,14 +642,18 @@ const defaultCfg = {
     support: true,
     eid: false
   },
-  customAdhkar: { morning: [], evening: [], sleep: [], duas: [] },
+  customAdhkar: { morning: [], evening: [], sleep: [], duas: [], chapters: [] },
   customSounds: [],
   customWidgets: [],
-  prophetStories: allProphetStories
+  prophetStories: [
+    { title: "سيدنا آدم عليه السلام", lesson: "التوبة والاستغفار والرجوع إلى الله", story: "خلق الله آدم بيده ونفخ فيه من روحه وأسجد له الملائكة، وعندما أخطأ استغفر فتاب الله عليه." },
+    { title: "سيدنا نوح عليه السلام", lesson: "الصبر والثبات على الحق", story: "دعا نوح قومه سنين طويلة وصبر على أذاهم، وبنى السفينة بأمر الله فنجا هو ومن آمن معه." },
+    { title: "سيدنا إبراهيم عليه السلام", lesson: "التوكل على الله واليقين", story: "أُلقِي إبراهيم في النار فجعلها الله بردًا وسلامًا عليه، وبنى الكعبة المشرفة مع ابنه إسماعيل." },
+    { title: "سيدنا محمد ﷺ", lesson: "الرحمة والصدق وحسن الخلق", story: "خاتم الأنبياء والمرسلين، بعثه الله رحمة للعالمين ليعلم الناس الخير والمحبة والعبادة." }
+  ]
 };
 
-// مزامنة الإعدادات من رابط لوحة التحكم (?cfg=) أو من ملف config.json على السيرفر لتطبيق الأندرويد
-async function syncRemoteAndUrlConfig() {
+function syncUrlConfigIfPresent() {
   try {
     const params = new URLSearchParams(window.location.search);
     const encoded = params.get("cfg");
@@ -706,32 +662,15 @@ async function syncRemoteAndUrlConfig() {
       localStorage.setItem("shafe_ui_config", JSON.stringify(decoded));
     }
   } catch (e) {}
-
-  if (navigator.onLine) {
-    try {
-      const res = await fetch(`./config.json?v=${Date.now()}`, { cache: "no-store" });
-      if (res.ok) {
-        const remoteCfg = await res.json();
-        if (remoteCfg && typeof remoteCfg === "object") {
-          localStorage.setItem("shafe_ui_config", JSON.stringify(remoteCfg));
-          applyConfig();
-        }
-      }
-    } catch (e) {}
-  }
 }
 
 function getCfg() {
   try {
     const raw = localStorage.getItem("shafe_ui_config");
     const parsed = raw ? JSON.parse(raw) : {};
-    const stories = (Array.isArray(parsed.prophetStories) && parsed.prophetStories.length > 4)
-      ? parsed.prophetStories
-      : allProphetStories;
     return {
       ...defaultCfg,
       ...parsed,
-      prophetStories: stories,
       enabledSections: { ...defaultCfg.enabledSections, ...(parsed.enabledSections || {}) }
     };
   } catch (e) {
@@ -740,8 +679,10 @@ function getCfg() {
 }
 
 function showToast(msg) {
-  $("toastText").textContent = msg;
-  $("toastBanner").classList.add("show");
+  try {
+    $("toastText").textContent = msg;
+    $("toastBanner").classList.add("show");
+  } catch (e) {}
 }
 
 function playAudioUrl(url, label = "تشغيل الصوت") {
@@ -764,7 +705,7 @@ function playAudioUrl(url, label = "تشغيل الصوت") {
     showToast(`🔊 ${label}`);
   }).catch(() => {
     $("stopAdhan").style.display = "none";
-    showToast("اضغط مرة أخرى لتشغيل الصوت.");
+    showToast("اضغط مرة أخرى لتشغيل الصوت في المتصفح.");
   });
 }
 
@@ -782,7 +723,7 @@ function updateNetworkStatus() {
   $("offlineBar").classList.toggle("show", !online);
   $("netStatusPill").textContent = online ? "متصل بالإنترنت" : "بدون إنترنت";
 }
-window.addEventListener("online", () => { updateNetworkStatus(); loadTimes(); syncRemoteAndUrlConfig(); });
+window.addEventListener("online", () => { updateNetworkStatus(); loadTimes(); });
 window.addEventListener("offline", updateNetworkStatus);
 
 function applySectionsVisibility(sec) {
@@ -801,6 +742,9 @@ function applySectionsVisibility(sec) {
   document.querySelectorAll("[data-sec='zakat']").forEach(el => {
     el.style.display = sec.zakat ? "" : "none";
   });
+  document.querySelectorAll("[data-sec='eid']").forEach(el => {
+    el.style.display = sec.eid ? "" : "none";
+  });
 
   const rzBtn = $("openRamadanZakatBtn");
   if (rzBtn) rzBtn.style.display = (sec.ramadan || sec.zakat) ? "" : "none";
@@ -812,112 +756,153 @@ function applySectionsVisibility(sec) {
   }
 }
 
-function renderProphetsList(filter = "") {
-  const cfg = getCfg();
-  const q = filter.trim();
-  const list = (cfg.prophetStories || allProphetStories).filter(p =>
-    !q || p.title.includes(q) || p.story.includes(q) || p.lesson.includes(q)
-  );
-  $("prophetsContainer").innerHTML = list.length ? list.map(p => `
-    <div class="story-card">
-      <h4>🌟 ${p.title}</h4>
-      <p style="line-height:2;margin:6px 0">${p.story}</p>
-      <span class="pill">الدرس المستفاد: ${p.lesson}</span>
-    </div>
-  `).join("") : "<p class='muted'>لا توجد قصة مطابقة لبحثك.</p>";
+function calculateQiblaAngle(lat, lng) {
+  const makkahLat = 21.4225 * Math.PI / 180;
+  const makkahLng = 39.8262 * Math.PI / 180;
+  const latRad = lat * Math.PI / 180;
+  const lngRad = lng * Math.PI / 180;
+  const dLng = makkahLng - lngRad;
+  const y = Math.sin(dLng);
+  const x = Math.cos(latRad) * Math.tan(makkahLat) - Math.sin(latRad) * Math.cos(dLng);
+  let bearing = Math.atan2(y, x) * 180 / Math.PI;
+  if (bearing < 0) bearing += 360;
+  return Math.round(bearing);
+}
+
+function updateQiblaCard() {
+  const idx = Number($("city")?.value || 0);
+  const c = cities[idx] || cities[0];
+  const angle = calculateQiblaAngle(c[1], c[2]);
+  if ($("qiblaCityLabel")) $("qiblaCityLabel").textContent = c[0];
+  if ($("qiblaAngleValue")) $("qiblaAngleValue").textContent = `${angle}°`;
+  if ($("qiblaDirectionText")) $("qiblaDirectionText").textContent = `اتجاه مكة المكرمة من ${c[0]}`;
+}
+
+function openRecommendedSurah(surahNumber) {
+  showTab("quran");
+  if ($("surahSelect")) {
+    $("surahSelect").value = String(surahNumber);
+    $("loadSurah")?.click();
+  }
+}
+
+function quickAdhkar(kind) {
+  showTab("adhkar");
+  const targetBtn = document.querySelector(`[data-kind="${kind}"]`);
+  if (targetBtn) targetBtn.click();
 }
 
 function applyConfig() {
-  const cfg = getCfg();
+  try {
+    const cfg = getCfg();
 
-  if (cfg.maintenanceMode) {
-    $("lockScreenMsg").textContent = cfg.maintenanceMsg || defaultCfg.maintenanceMsg;
-    $("siteLockScreen").classList.add("active");
-    $("userAppShell").style.display = "none";
-    return;
-  } else {
-    $("siteLockScreen").classList.remove("active");
-    $("userAppShell").style.display = "";
-  }
+    if (cfg.maintenanceMode) {
+      $("lockScreenMsg").textContent = cfg.maintenanceMsg || defaultCfg.maintenanceMsg;
+      $("siteLockScreen").classList.add("active");
+      $("userAppShell").style.display = "none";
+      return;
+    } else {
+      $("siteLockScreen").classList.remove("active");
+      $("userAppShell").style.display = "";
+    }
 
-  $("siteTitle").textContent = cfg.siteTitle;
-  $("docTitle").textContent = cfg.siteTitle + " | رفيق يومك";
-  $("siteSubtitle").textContent = cfg.siteSubtitle;
-  $("heroEyebrow").textContent = cfg.heroEyebrow;
-  $("heroTitle").textContent = cfg.heroTitle;
-  $("heroDesc").textContent = cfg.heroDesc;
-  $("dailyAyah").textContent = cfg.dailyAyah;
-  document.documentElement.style.setProperty("--gold", cfg.goldColor);
+    $("siteTitle").textContent = cfg.siteTitle || defaultCfg.siteTitle;
+    $("docTitle").textContent = (cfg.siteTitle || defaultCfg.siteTitle) + " | رفيق يومك";
+    $("siteSubtitle").textContent = cfg.siteSubtitle || defaultCfg.siteSubtitle;
+    $("heroEyebrow").textContent = cfg.heroEyebrow || defaultCfg.heroEyebrow;
+    $("heroTitle").textContent = cfg.heroTitle || defaultCfg.heroTitle;
+    $("heroDesc").textContent = cfg.heroDesc || defaultCfg.heroDesc;
+    $("dailyAyah").textContent = cfg.dailyAyah || defaultCfg.dailyAyah;
+    document.documentElement.style.setProperty("--gold", cfg.goldColor || defaultCfg.goldColor);
 
-  $("headerYoutubeBtn").href = cfg.youtubeUrl;
-  $("kidsYoutubeBtn").href = cfg.youtubeUrl;
+    $("headerYoutubeBtn").href = cfg.youtubeUrl || defaultCfg.youtubeUrl;
+    $("kidsYoutubeBtn").href = cfg.youtubeUrl || defaultCfg.youtubeUrl;
+    $("radioAudio").src = cfg.radioUrl || defaultCfg.radioUrl;
 
-  if (cfg.announcement) {
-    $("announcementBar").textContent = cfg.announcement;
-    $("announcementBar").classList.add("show");
-  } else {
-    $("announcementBar").classList.remove("show");
-  }
+    if (cfg.announcement) {
+      $("announcementBar").textContent = cfg.announcement;
+      $("announcementBar").classList.add("show");
+    } else {
+      $("announcementBar").classList.remove("show");
+    }
 
-  if (cfg.themeMode === "light") document.body.classList.add("light");
-  else document.body.classList.remove("light");
+    $("hourlyStatusPill").textContent = cfg.hourlyReminder
+      ? "صلاة على النبي كل ساعة ونصف: مفعل"
+      : "صلاة على النبي كل ساعة ونصف: متوقف";
 
-  document.body.classList.toggle("ramadan", Boolean(cfg.enabledSections.ramadan));
+    if (cfg.themeMode === "light") document.body.classList.add("light");
+    else document.body.classList.remove("light");
 
-  if (localStorage.getItem("shafe_user_city") === null) {
-    $("city").value = String(cfg.defaultCity);
-  }
+    document.body.classList.toggle("ramadan", Boolean(cfg.enabledSections.ramadan));
 
-  const sel = $("adhanSelect");
-  sel.innerHTML = `
-    <option value="makkah">أذان الحرم المكي</option>
-    <option value="madinah">أذان المسجد النبوي</option>
-    <option value="egypt">أذان مصري خاشع</option>
-    <option value="alafasy">أذان مشاري العفاسي</option>
-    <option value="off">بدون صوت</option>
-  `;
-  (cfg.customSounds || []).forEach((s, i) => {
-    const opt = document.createElement("option");
-    opt.value = `custom:${i}`;
-    opt.textContent = `🎵 ${s.name}`;
-    sel.appendChild(opt);
-  });
+    if (localStorage.getItem("shafe_user_city") === null) {
+      const safeCity = Number.isInteger(Number(cfg.defaultCity)) && cfg.defaultCity >= 0 && cfg.defaultCity < cities.length
+        ? Number(cfg.defaultCity)
+        : 0;
+      $("city").value = String(safeCity);
+    }
 
-  const widgets = cfg.customWidgets || [];
-  $("customWidgetsContainer").innerHTML = widgets.length ? widgets.map(w => `
-    <div class="story-card">
-      <h4>${w.title}</h4>
-      <p style="margin:6px 0;line-height:1.9">${w.desc}</p>
-      ${w.link ? `<a class="btn gold" href="${w.link}" target="_blank" rel="noopener">فتح الرابط</a>` : ""}
-    </div>
-  `).join("") : "<p class='muted'>يمكنك إضافة أي عناصر أو إعلانات أو روابط من لوحة التحكم.</p>";
-
-  $("ramadanWhyText").textContent = cfg.ramadanWhy;
-  $("laylatAlQadrText").textContent = cfg.laylatAlQadr;
-  $("whiteDaysText").textContent = cfg.whiteDays;
-  $("arafahText").textContent = cfg.arafah;
-  $("monThuText").textContent = cfg.monThu;
-  $("zakatUnitVal").textContent = `${cfg.zakatPerPerson} جنيه`;
-  updateZakatCalc();
-
-  renderProphetsList($("prophetSearchInput")?.value || "");
-
-  if (Array.isArray(cfg.blocksOrder)) {
-    const grid = $("homeCardsGrid");
-    cfg.blocksOrder.forEach(item => {
-      const el = $(item.id);
-      if (el) {
-        el.style.display = item.visible ? "" : "none";
-        grid.appendChild(el);
-      }
+    const sel = $("adhanSelect");
+    sel.innerHTML = `
+      <option value="makkah">أذان الحرم المكي</option>
+      <option value="madinah">أذان المسجد النبوي</option>
+      <option value="egypt">أذان مصري خاشع</option>
+      <option value="alafasy">أذان مشاري العفاسي</option>
+      <option value="off">بدون صوت</option>
+    `;
+    (cfg.customSounds || []).forEach((s, i) => {
+      const opt = document.createElement("option");
+      opt.value = `custom:${i}`;
+      opt.textContent = `🎵 ${s.name}`;
+      sel.appendChild(opt);
     });
-  }
 
-  applySectionsVisibility(cfg.enabledSections);
+    const widgets = cfg.customWidgets || [];
+    $("customWidgetsContainer").innerHTML = widgets.length ? widgets.map(w => `
+      <div class="story-card">
+        <h4>${w.title}</h4>
+        <p style="margin:6px 0;line-height:1.9">${w.desc}</p>
+        ${w.link ? `<a class="btn gold" href="${w.link}" target="_blank" rel="noopener">فتح الرابط</a>` : ""}
+      </div>
+    `).join("") : "<p class='muted'>يمكنك إضافة أي عناصر أو إعلانات أو روابط من لوحة التحكم.</p>";
 
-  const activeKind = document.querySelector("[data-kind].gold")?.dataset.kind || "morning";
-  renderAdhkar(activeKind);
-  renderUserSupportReplies();
+    $("ramadanWhyText").textContent = cfg.ramadanWhy || defaultCfg.ramadanWhy;
+    $("laylatAlQadrText").textContent = cfg.laylatAlQadr || defaultCfg.laylatAlQadr;
+    $("whiteDaysText").textContent = cfg.whiteDays || defaultCfg.whiteDays;
+    $("arafahText").textContent = cfg.arafah || defaultCfg.arafah;
+    $("monThuText").textContent = cfg.monThu || defaultCfg.monThu;
+    $("zakatUnitVal").textContent = `${cfg.zakatPerPerson || 35} جنيه`;
+    updateZakatCalc();
+
+    $("prophetsContainer").innerHTML = (cfg.prophetStories || defaultCfg.prophetStories).map(p => `
+      <div class="story-card">
+        <h4>🌟 ${p.title}</h4>
+        <p style="line-height:2;margin:6px 0">${p.story}</p>
+        <span class="pill">الدرس المستفاد: ${p.lesson}</span>
+      </div>
+    `).join("");
+
+    if (Array.isArray(cfg.blocksOrder)) {
+      const grid = $("homeCardsGrid");
+      cfg.blocksOrder.forEach(item => {
+        const el = $(item.id);
+        if (el) {
+          el.style.display = item.visible ? "" : "none";
+          grid.appendChild(el);
+        }
+      });
+    }
+
+    applySectionsVisibility(cfg.enabledSections);
+    updateQiblaCard();
+    if ($("homeTasbeehSummary")) {
+      $("homeTasbeehSummary").textContent = `تسبيح اليوم: ${count}`;
+    }
+
+    const activeKind = document.querySelector("[data-kind].gold")?.dataset.kind || "morning";
+    renderAdhkar(activeKind);
+    renderUserSupportReplies();
+  } catch (e) {}
 }
 
 function updateZakatCalc() {
@@ -947,13 +932,14 @@ $("year").textContent = new Date().getFullYear();
 
 cities.forEach((c, i) => {
   const o = document.createElement("option");
-  o.value = i;
+  o.value = String(i);
   o.textContent = c[0];
   $("city").append(o);
 });
 $("city").value = localStorage.getItem("shafe_user_city") || "0";
 $("city").onchange = () => {
   localStorage.setItem("shafe_user_city", $("city").value);
+  updateQiblaCard();
   loadTimes();
   updateClockAndOccasion();
 };
@@ -962,16 +948,16 @@ $("darkBtn").onclick = () => document.body.classList.toggle("light");
 
 function format12Hour(time24) {
   if (!time24) return "--:--";
-  const [hStr, mStr] = String(time24).trim().split(" ")[0].split(":");
+  const [hStr, mStr] = String(time24).split(" ")[0].split(":");
   let h = Number(hStr) || 0;
   const suffix = h >= 12 ? "م" : "ص";
   h = h % 12 || 12;
-  return `${String(h).padStart(2, "0")}:${String(Number(mStr) || 0).padStart(2, "0")} ${suffix}`;
+  return `${String(h).padStart(2, "0")}:${mStr || "00"} ${suffix}`;
 }
 
 function timeMinutes(t) {
   if (!t) return 0;
-  const [h, m] = String(t).trim().split(" ")[0].split(":").map(Number);
+  const [h, m] = String(t).split(" ")[0].split(":").map(Number);
   return (h || 0) * 60 + (m || 0);
 }
 
@@ -981,7 +967,7 @@ function updateClockAndOccasion() {
 
   const now = new Date();
   const egyptNow = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Cairo" }));
-  const cityName = cities[Number($("city").value || 0)][0];
+  const cityName = (cities[Number($("city").value || 0)] || cities[0])[0];
 
   $("govClockLabel").textContent = `توقيت ${cityName} الآن (مصر)`;
   $("egyptLocalClock").textContent = new Intl.DateTimeFormat("ar-EG", {
@@ -1008,8 +994,7 @@ function updateClockAndOccasion() {
     const slotKey = `${egyptNow.toDateString()}-${slot90}`;
     if (currentSecOfDay >= slotSec && currentSecOfDay <= slotSec + 2 && lastSalawatSlotKey !== slotKey) {
       lastSalawatSlotKey = slotKey;
-      notifyUser("الشافع لك", cfg.hourlyText || "اللهم صل وسلم وبارك على نبينا محمد ﷺ");
-      playAudioUrl(cfg.salawatUrl, cfg.hourlyText || "اللهم صل وسلم وبارك على نبينا محمد ﷺ");
+      playAudioUrl(cfg.salawatUrl, cfg.hourlyText || "اللهم صل وسلم وبارك على نبينا محمد ﷺ (كل ساعة ونصف)");
     }
   }
 
@@ -1019,7 +1004,6 @@ function updateClockAndOccasion() {
     const iKey = `${egyptNow.toDateString()}-iftar-5s`;
     if (currentSecOfDay >= iftarTriggerSec && currentSecOfDay <= iftarTriggerSec + 2 && lastIftarKey !== iKey) {
       lastIftarKey = iKey;
-      notifyUser("حان موعد الإفطار", "تقبل الله صيامكم وطاعتكم");
       playAudioUrl(cfg.iftarUrl, "حان موعد الإفطار — تقبل الله صيامكم");
     }
   }
@@ -1043,6 +1027,9 @@ $("testAdhan").onclick = () => {
     playAudioUrl(adhanUrls[val], "الأذان");
   }
 };
+$("testSalawatBtn").onclick = () => playAudioUrl(getCfg().salawatUrl, "الصلاة على النبي ﷺ (كل ساعة ونصف)");
+$("testIftarBtn").onclick = () => playAudioUrl(getCfg().iftarUrl, "حان موعد الإفطار");
+$("testEidBtn").onclick = () => playAudioUrl(getCfg().eidSongUrl, "يا ليلة العيد");
 
 function renderTimingsUI(t, cityLabel) {
   timings = t;
@@ -1056,8 +1043,11 @@ function renderTimingsUI(t, cityLabel) {
 
 function loadTimes() {
   const idx = Number($("city").value || 0);
-  const c = cities[idx];
-  const cacheMap = JSON.parse(localStorage.getItem("shafe_cached_timings") || "{}");
+  const c = cities[idx] || cities[0];
+  let cacheMap = {};
+  try {
+    cacheMap = JSON.parse(localStorage.getItem("shafe_cached_timings") || "{}");
+  } catch (e) {}
   if (cacheMap[c[0]]) {
     renderTimingsUI(cacheMap[c[0]], `مواقيت محفوظة · ${c[0]}`);
   } else {
@@ -1120,205 +1110,175 @@ function updateCountdown() {
   $("countdownTimer").textContent = `متبقي ${hh}:${mm}:${ss}`;
 }
 
-// المصحف الشريف وإصلاح أصوات جميع القراء
 const surahs = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-
 surahs.forEach((s, i) => {
   const o = document.createElement("option");
-  o.value = i + 1;
+  o.value = String(i + 1);
   o.textContent = `${i + 1}. سورة ${s}`;
   $("surahSelect").append(o);
-
-  const ko = document.createElement("option");
-  ko.value = i + 1;
-  ko.textContent = `${i + 1}. سورة ${s}`;
-  $("kidsSurahSelect").append(ko);
 });
-$("kidsSurahSelect").value = "1";
-
-function getSurahAudioUrl(reciterKey, surahNum) {
-  const padded = String(surahNum).padStart(3, "0");
-  const base = reciterServers[reciterKey] || reciterServers.afs;
-  return `${base}/${padded}.mp3`;
-}
-
-async function fetchAndPlaySurah(surahNum, reciterKey, textEl, audioEl) {
+$("loadSurah").onclick = async () => {
+  const n = $("surahSelect").value;
   if (!navigator.onLine) {
-    textEl.textContent = "أنت في وضع بدون إنترنت؛ يرجى الاتصال بالإنترنت لتحميل السورة أو التلاوة.";
+    $("quranText").textContent = "أنت في وضع بدون إنترنت؛ يرجى الاتصال بالإنترنت لتحميل السورة أو التلاوة.";
     return;
   }
-  textEl.textContent = "جارٍ تحميل نص السورة وتجهيز التلاوة…";
-  audioEl.src = getSurahAudioUrl(reciterKey, surahNum);
-  audioEl.load();
+  $("quranText").textContent = "جارٍ تحميل السورة…";
   try {
-    const r = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}`);
+    const r = await fetch(`https://api.alquran.cloud/v1/surah/${n}`);
     const j = await r.json();
-    textEl.textContent = j.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(" ");
+    $("quranText").textContent = j.data.ayahs.map(a => `${a.text} ﴿${a.numberInSurah}﴾`).join(" ");
+    $("quranAudio").src = `https://cdn.islamic.network/quran/audio-surah/128/${$("reciter").value}/${n}.mp3`;
   } catch (e) {
-    textEl.textContent = "تعذر تحميل نص السورة حاليًا، يمكنك الاستماع للتلاوة من المشغل أعلاه.";
-  }
-}
-
-$("loadSurah").onclick = () => {
-  fetchAndPlaySurah($("surahSelect").value, $("reciter").value, $("quranText"), $("quranAudio"));
-};
-$("reciter").onchange = () => {
-  $("quranAudio").src = getSurahAudioUrl($("reciter").value, $("surahSelect").value);
-  $("quranAudio").play().catch(() => {});
-};
-
-// موسوعة الأحاديث النبوية
-function renderHadiths() {
-  const activeCat = document.querySelector("[data-hcat].gold")?.dataset.hcat || "all";
-  const q = ($("hadithSearchInput").value || "").trim();
-  const combined = [...baseHadiths, ...loadedApiHadiths];
-  const filtered = combined.filter(h => {
-    const matchCat = activeCat === "all" || h.cat === activeCat;
-    const matchText = !q || h.text.includes(q) || h.narrator.includes(q) || h.book.includes(q);
-    return matchCat && matchText;
-  });
-
-  $("hadithCountPill").textContent = `عدد الأحاديث المعروضة: ${filtered.length}`;
-  $("hadithListContainer").innerHTML = filtered.length ? filtered.map(h => `
-    <div class="hadith-box">
-      <div class="hadith-meta">
-        <span>📖 ${h.book}</span>
-        <span>الراوي: ${h.narrator}</span>
-      </div>
-      <div class="hadith-text">«${h.text}»</div>
-    </div>
-  `).join("") : "<p class='muted'>لا توجد أحاديث مطابقة لبحثك.</p>";
-}
-
-document.querySelectorAll("[data-hcat]").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("[data-hcat]").forEach(b => b.classList.remove("gold"));
-    btn.classList.add("gold");
-    renderHadiths();
-  };
-});
-$("hadithSearchInput").oninput = renderHadiths;
-
-$("loadMoreHadithBtn").onclick = async () => {
-  const book = $("hadithBookApi").value;
-  if (!book) {
-    showToast("اختر كتابًا من كتب السنة أولًا.");
-    return;
-  }
-  if (!navigator.onLine) {
-    showToast("يتطلب تحميل أحاديث إضافية اتصالًا بالإنترنت.");
-    return;
-  }
-  const bookLabels = {
-    "ara-bukhari": "صحيح البخاري",
-    "ara-muslim": "صحيح مسلم",
-    "ara-abudawud": "سنن أبي داود",
-    "ara-tirmidhi": "جامع الترمذي",
-    "ara-nasai": "سنن النسائي",
-    "ara-ibnmajah": "سنن ابن ماجه"
-  };
-  showToast(`جارٍ تحميل أحاديث من ${bookLabels[book]}...`);
-  try {
-    const startId = Math.floor(Math.random() * 150) + 1;
-    const requests = [];
-    for (let i = 0; i < 15; i++) {
-      requests.push(
-        fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/${book}/${startId + i}.json`)
-          .then(r => r.ok ? r.json() : null)
-          .catch(() => null)
-      );
-    }
-    const results = await Promise.all(requests);
-    let added = 0;
-    results.forEach(item => {
-      if (item && Array.isArray(item.hadiths) && item.hadiths[0]?.text) {
-        loadedApiHadiths.unshift({
-          cat: "all",
-          book: `${bookLabels[book]} (حديث #${item.hadiths[0].hadithnumber})`,
-          narrator: "رواة الحديث الصحيح",
-          text: item.hadiths[0].text
-        });
-        added++;
-      }
-    });
-    renderHadiths();
-    showToast(added ? `✅ تم إضافة ${added} حديثًا جديدًا من ${bookLabels[book]}` : "تعذر جلب أحاديث إضافية حاليًا.");
-  } catch (e) {
-    showToast("حدث خطأ أثناء الاتصال بمكتبة الحديث.");
+    $("quranText").textContent = "تعذر تحميل السورة حاليًا.";
   }
 };
 
-// السنن المهجورة والعادية
-function renderSunnahs(cat = "all") {
-  const filtered = sunnahData.filter(s => cat === "all" || s.cat === cat);
-  $("sunnahListContainer").innerHTML = filtered.map(s => `
-    <div class="story-card">
-      <span class="sunnah-tag">${s.badge}</span>
-      <h4>${s.title}</h4>
-      <p style="margin:6px 0;line-height:2">${s.desc}</p>
-    </div>
-  `).join("");
-}
-document.querySelectorAll("[data-scat]").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("[data-scat]").forEach(b => b.classList.remove("gold"));
-    btn.classList.add("gold");
-    renderSunnahs(btn.dataset.scat);
-  };
-});
-
-// بيت الأطفال (التبديل بين القصص ومصحف الأطفال)
-$("kidsStoriesTabBtn").onclick = () => {
-  $("kidsStoriesTabBtn").classList.add("gold");
-  $("kidsQuranTabBtn").classList.remove("gold");
-  $("kidsStoriesView").style.display = "block";
-  $("kidsQuranView").style.display = "none";
-};
-$("kidsQuranTabBtn").onclick = () => {
-  $("kidsQuranTabBtn").classList.add("gold");
-  $("kidsStoriesTabBtn").classList.remove("gold");
-  $("kidsStoriesView").style.display = "none";
-  $("kidsQuranView").style.display = "block";
-};
-$("prophetSearchInput").oninput = () => renderProphetsList($("prophetSearchInput").value);
-$("loadKidsSurahBtn").onclick = () => {
-  fetchAndPlaySurah($("kidsSurahSelect").value, $("kidsReciterSelect").value, $("kidsQuranText"), $("kidsQuranAudio"));
-};
-
-// الأذكار
 const baseAdhkar = {
   morning: [
-    ["أصبحنا وأصبح الملك لله", "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده."],
-    ["سيد الاستغفار", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت."],
-    ["رضيت بالله ربًا", "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا."],
-    ["حسبي الله لا إله إلا هو", "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم (سبع مرات)."]
+    ["1 - سيد الاستغفار", "اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت. قال: «مَن قالها من النهار موقنًا بها، فمات من يومه قبل أن يُمسي، فهو من أهل الجنة، ومن قالها من الليل وهو مُوقن بها، فمات قبل أن يُصبح، فهو من أهل الجنة».", "رواه البخاري"],
+    ["2 - ذكر الصباح والمساء", "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور. (وفي المساء: اللهم بك أمسينا، وبك أصبَحنا، وبك نحيا، وبك نموت، وإليك المصير).", "صحيح؛ رواه الترمذي"],
+    ["3 - فطرة الإسلام وكلمة الإخلاص", "أصبحنا (أمسينا) على فِطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد -صلى الله عليه وسلم- ومِلة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين.", "صحيح؛ رواه أحمد"],
+    ["4 - سؤال العافية والحفظ", "اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي، وأهلي ومالي، اللهم استُر عوراتي، وآمِن رَوعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي.", "صحيح؛ رواه أبو داود"],
+    ["5 - العافية والاستعاذة (ثلاث مرات)", "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت (3 مرات). اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت (3 مرات).", "حسن؛ رواه أحمد"],
+    ["6 - الملك لله والاستعاذة من الكسل وسوء الكبر", "أصبحنا وأصبح (أمسينا وأمسى) المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم (الليلة)، وخير ما بعده، وأعوذ بك من شرِّ ما في هذا اليوم (الليلة)، وشر ما بعده، ربِّ أعوذ بك من الكسل، وسوء الكِبَر، ربِّ أعوذ بك من عذابٍ في النار وعذاب في القبر.", "رواه مسلم"],
+    ["7 - فاطر السموات والأرض", "اللهم فاطر السموات والأرض، عالم الغيب والشهادة، ربَّ كلِّ شيء ومليكه، أشهد أنْ لا إله إلا أنت، أعوذ بك من شرِّ نفسي، وشر الشيطان وشِرْكه، وأن أَقترف على نفسي سوءًا، أو أجرَّه إلى مسلم.", "صحيح؛ رواه الترمذي"],
+    ["8 - رضيت بالله ربًا", "رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد -صلى الله عليه وسلم- نبيًّا. «من قالها حين يُصبح وحين يمسي، كان حقًّا على الله أن يُرضيه».", "حسن؛ رواه الترمذي"],
+    ["9 - الاستغاثة بالحي القيوم", "يا حي يا قيُّوم، برحمتك أستغيث، أصلِح لي شأني كله، ولا تَكلني إلى نفسي طرْفة عينٍ.", "حسن؛ رواه الحاكم"],
+    ["10 - التوحيد مائة مرة", "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير (مائة مرة). من قالها مائة مرة في يوم، كانت له عَدْل عشر رِقاب، وكُتِب له مائة حسنة، ومُحِيت عنه مائة سيئة، وكانت له حِرزًا من الشيطان يومه ذلك حتى يُمسي.", "رواه البخاري ومسلم"],
+    ["11 - تسبيح عدد الخلق (ثلاث مرات)", "سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزِنة عرشه، ومداد كلماته (ثلاث مرات).", "رواه مسلم"],
+    ["12 - آية الكرسي", "﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيم ﴾ [البقرة: 255]. من قالها حين يصبح، أُجير من الجن حتى يمسي، ومن قالها حين يمسي، أُجير من الجن حتى يصبح.", "صحيح؛ رواه الحاكم"],
+    ["13 - المعوذات (ثلاث مرات)", "سورة الإخلاص، والفلق، والناس (ثلاث مرات). من قرأهم ثلاث مرات حين يُصبح وحين يمسي، تكفيه من كل شيء.", "صحيح؛ رواه أبو داود"],
+    ["14 - بسم الله الذي لا يضر مع اسمه شيء (ثلاث مرات)", "بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (ثلاث مرات). من قالها ثلاثًا إذا أصبح وثلاثًا إذا أمسى، لم يضرَّه شيء.", "صحيح؛ رواه الترمذي"],
+    ["15 - الإشهاد أربع مرات", "اللهم إني أصبحت (أمسيتُ) أُشهدك وأُشهد حمَلة عرشك وملائكتك، وجميع خلْقك أنَّك أنت الله، لا إله إلا أنت وأن محمدًا عبدك ورسولك (أربع مرات).", "حسن؛ رواه أبو داود"],
+    ["16 - علمًا نافعًا ورزقًا طيبًا", "اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملاً متقبَّلاً.", "صحيح؛ رواه ابن ماجه"],
+    ["17 - سبحان الله وبحمده مائة مرة", "سبحان الله وبحمده (مائة مرة). مَن قالها حين يصبح وحين يمسي مائة مرة، لم يأت أحد يوم القيامة بأفضل مما جاء به، إلا أحد قال مثل ما قال، أو زاد عليه.", "رواه مسلم"],
+    ["18 - الاستغفار مائة مرة", "أستغفر الله (مائة مرة).", "صحيح؛ رواه الطبراني"],
+    ["19 - التسبيح والتحميد والتكبير والتهليل قبل الشروق والغروب", "من قال: سبحان الله مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من مائة بدَنة، ومن قال: الحمد لله مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من مائة فرس يحمل عليها في سبيل الله، ومَن قال: الله أكبر مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من عتْق مائة رَقبة، ومن قال: لا إله إلا الله وحده لا شريك له ، له الملك وله الحمد وهو على كل شيء قديرٌ مائة مرة قبل طلوع الشمس وقبل غروبها - لم يَجئ يوم القيامة أحد بعمل أفضلَ من عمله، إلا من قال مثل قوله، أو زادَ عليه.", "حسن؛ رواه النسائي"]
   ],
   evening: [
-    ["أمسينا وأمسى الملك لله", "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها."],
-    ["أعوذ بكلمات الله التامات", "أعوذ بكلمات الله التامات من شر ما خلق (ثلاث مرات)."],
-    ["بسم الله الذي لا يضر", "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (ثلاث مرات)."]
+    ["1 - سيد الاستغفار (مساءً)", "اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت.", "رواه البخاري"],
+    ["2 - ذكر المساء", "اللهم بك أمسينا، وبك أصبَحنا، وبك نحيا، وبك نموت، وإليك المصير.", "صحيح؛ رواه الترمذي"],
+    ["3 - أمسينا على فطرة الإسلام", "أمسينا على فِطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد -صلى الله عليه وسلم- ومِلة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين.", "صحيح؛ رواه أحمد"],
+    ["4 - العافية والحفظ مساءً", "اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي، وأهلي ومالي، اللهم استُر عوراتي، وآمِن رَوعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي.", "صحيح؛ رواه أبو داود"],
+    ["5 - العافية والاستعاذة مساءً (ثلاث مرات)", "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت (3 مرات). اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت (3 مرات).", "حسن؛ رواه أحمد"],
+    ["6 - أمسينا وأمسى الملك لله", "أمسينا وأمسى المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شرِّ ما في هذه الليلة، وشر ما بعدها، ربِّ أعوذ بك من الكسل، وسوء الكِبَر، ربِّ أعوذ بك من عذابٍ في النار وعذاب في القبر.", "رواه مسلم"],
+    ["7 - فاطر السموات والأرض مساءً", "اللهم فاطر السموات والأرض، عالم الغيب والشهادة، ربَّ كلِّ شيء ومليكه، أشهد أنْ لا إله إلا أنت، أعوذ بك من شرِّ نفسي، وشر الشيطان وشِرْكه، وأن أَقترف على نفسي سوءًا، أو أجرَّه إلى مسلم.", "صحيح؛ رواه الترمذي"],
+    ["8 - رضيت بالله ربًا مساءً", "رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد -صلى الله عليه وسلم- نبيًّا. «من قالها حين يُصبح وحين يمسي، كان حقًّا على الله أن يُرضيه».", "حسن؛ رواه الترمذي"],
+    ["9 - الاستغاثة مساءً", "يا حي يا قيُّوم، برحمتك أستغيث، أصلِح لي شأني كله، ولا تَكلني إلى نفسي طرْفة عينٍ.", "حسن؛ رواه الحاكم"],
+    ["10 - آية الكرسي والمعوذات مساءً", "قراءة آية الكرسي وسور الإخلاص والفلق والناس (3 مرات)؛ ومن قال آية الكرسي حين يمسي، أُجير من الجن حتى يصبح.", "صحيح؛ رواه الحاكم وأبو داود"],
+    ["11 - بسم الله الذي لا يضر مساءً (ثلاث مرات)", "بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (ثلاث مرات).", "صحيح؛ رواه الترمذي"],
+    ["12 - سبحان الله وبحمده مساءً (مائة مرة)", "سبحان الله وبحمده (مائة مرة).", "رواه مسلم"]
   ],
   sleep: [
-    ["باسمك اللهم أموت وأحيا", "باسمك اللهم أموت وأحيا."],
-    ["آية الكرسي قبل النوم", "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ…"],
-    ["اللهم قني عذابك", "اللهم قني عذابك يوم تبعث عبادك (ثلاث مرات)."]
+    ["باسمك اللهم أموت وأحيا", "باسمك اللهم أموت وأحيا.", "متفق عليه"],
+    ["آية الكرسي قبل النوم", "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ…", "رواه البخاري"],
+    ["اللهم قني عذابك", "اللهم قني عذابك يوم تبعث عبادك (ثلاث مرات).", "رواه أبو داود والترمذي"]
   ],
   duas: [
-    ["ربنا آتنا في الدنيا حسنة", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ."],
-    ["دعاء الهداية والرحمة", "اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت."],
-    ["دعاء تفريج الكرب", "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم."]
+    ["دعاء 1", "اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك خاصمت، وبك حاكمت، فاغفر لي ما قدمت وما أخرت، وأسررت وأعلنت، وما أنت أعلم به مني، لا إله إلا أنت.", "متفق عليه"],
+    ["دعاء 2", "اللهم ربنا لك الحمد، ملء السماوات وملء الأرض، وملء ما شئت من شيء بعد أهل الثناء والمجد، لا مانع لما أعطيت، ولا معطي لما منعت ولا ينفع ذا الجد منك الجد.", "أخرجه مسلم"],
+    ["دعاء 3", "سبحانك اللهم ربنا وبحمدك، اللهم اغفر لي.", "متفق عليه"],
+    ["دعاء 4", "اللهم صل على محمد وعلى آل محمد، كما صليت على إبراهيم، وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد.", "متفق عليه"],
+    ["دعاء 5", "اللهم إني ظلمت نفسي ظلما كثيرا ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرة من عندك وارحمني، إنك أنت الغفور الرحيم.", "متفق عليه"],
+    ["دعاء 6", "اللهم إني أعوذ بك من العجز والكسل، والجبن والهرم والبخل، وأعوذ بك من عذاب القبر ومن فتنة المحيا والممات.", "متفق عليه"],
+    ["دعاء 7", "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين، وغلبة الرجال.", "أخرجه البخاري"],
+    ["دعاء 8", "اللهم إني أعوذ بك من العجز والكسل، والجبن والبخل، والهرم وعذاب القبر، اللهم آت نفسي تقواها، وزكها أنت خير من زكاها، أنت وليها ومولاها اللهم إني أعوذ بك من علم لا ينفع ومن قلب لا يخشع، ومن نفس لا تشبع، ومن دعوة لا يستجاب لها.", "أخرجه مسلم"],
+    ["دعاء 9", "اللهم إني أعوذ بك من الكسل والهرم، والمغرم والمأثم، اللهم إني أعوذ بك من عذاب النار وفتنة النار، وفتنة القبر وعذاب القبر، وشر فتنة الغنى، وشر فتنة الفقر، ومن شر فتنة المسيح الدجال، اللهم اغسل خطاياي بماء الثلج والبرد، ونق قلبي من الخطايا، كما ينقى الثوب الأبيض من الدنس، وباعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب.", "متفق عليه"],
+    ["دعاء 10", "اللهم إني أعوذ بك من الجبن، وأعوذ بك من البخل، وأعوذ بك من أن أرد إلى أرذل العمر، وأعوذ بك من فتنة الدنيا، وعذاب القبر.", "أخرجه البخاري"],
+    ["دعاء 11", "اللهم إني أعوذ بك من شر ما عملت، ومن شر ما لم أعمل.", "أخرجه مسلم"],
+    ["دعاء 12", "اللهم إني أعوذ بك من فتنة النار ومن عذاب النار، وأعوذ بك من فتنة القبر، وأعوذ بك من عذاب القبر، وأعوذ بك من فتنة الغنى، وأعوذ بك من فتنة الفقر، وأعوذ بك من فتنة المسيح الدجال.", "متفق عليه"],
+    ["دعاء 13", "اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك وفجاءة نقمتك، وجميع سخطك.", "أخرجه مسلم"],
+    ["دعاء 14", "اللهم إني أعوذ بك من البرص والجنون والجذام ومن سيئ الأسقام.", "أخرجه أبو داود والنسائي"],
+    ["دعاء 15", "اللهم إني أعوذ بك من منكرات الأخلاق والأعمال والأهواء.", "أخرجه الترمذي"],
+    ["دعاء 16", "اللهم إني أعوذ بك من شر سمعي ومن شر بصري ومن شر لساني ومن شر قلبي ومن شر منيي.", "أخرجه الترمذي والنسائي"],
+    ["دعاء 17", "اللهم إني أعوذ بك من الفقر والقلة والذلة وأعوذ بك من أن أظلم أو أظلم.", "أخرجه أبو داود والنسائي"],
+    ["دعاء 18", "اللهم إني أعوذ بعظمتك أن أغتال من تحتي.", "أخرجه أبو داود والنسائي"],
+    ["دعاء 19", "اللهم إني أعوذ بك من الهدم وأعوذ بك من التردي وأعوذ بك من الغرق والحرق والهرم وأعوذ بك أن يتخبطني الشيطان عند الموت وأعوذ بك أن أموت في سبيلك مدبرا وأعوذ بك أن أموت لديغا.", "أخرجه أبو داود والنسائي"],
+    ["دعاء 20", "اللهم إني أسألك من الخير كله عاجله وآجله ما علمت منه وما لم أعلم وأعوذ بك من الشر كله عاجله وآجله ما علمت منه وما لم أعلم اللهم إني أسألك من خير ما سألك عبدك ونبيك وأعوذ بك من شر ما عاذ به عبدك ونبيك اللهم إني أسألك الجنة وما قرب إليها من قول أو عمل وأعوذ بك من النار وما قرب إليها من قول أو عمل وأسألك أن تجعل كل قضاء قضيته لي خيرا.", "أخرجه أحمد وابن ماجه"],
+    ["دعاء 21", "اللهم إني أسألك يا الله بأنك الواحد الأحد الصمد الذي لم يلد ولم يولد ولم يكن له كفوا أحد أن تغفر لي ذنوبي إنك أنت الغفور الرحيم.", "أخرجه أبو داود والنسائي"],
+    ["دعاء 22", "اللهم إني أسألك بأن لك الحمد لا إله إلا أنت المنان بديع السماوات والأرض يا ذا الجلال والإكرام يا حي يا قيوم إني أسألك.", "أخرجه أبو داود والنسائي"],
+    ["دعاء 23", "اللهم إني أسألك بأني أشهد أنك أنت الله لا إله إلا أنت الأحد الصمد الذي لم يلد ولم يولد ولم يكن له كفوا أحد.", "أخرجه الترمذي وابن ماجه"],
+    ["دعاء 24", "اللهم إني أسألك فعل الخيرات وترك المنكرات وحب المساكين وإذا أردت بعبادك فتنة فاقبضني إليك غير مفتون.", "أخرجه الترمذي"],
+    ["دعاء 25", "اللهم إني أسألك الهدى والتقى والعفاف والغنى.", "أخرجه مسلم"],
+    ["دعاء 26", "اللهم أعني على ذكرك وشكرك وحسن عبادتك.", "أخرجه البخاري وأبو داود"],
+    ["دعاء 27", "اللهم اجعل في قلبي نورا، وفي بصري نورا، وفي سمعي نورا، وعن يميني نورا، وعن يساري نورا، وفوقي نورا، وتحتي نورا، وأمامي نورا، وخلفي نورا، وعظم لي نورا.", "أخرجه مسلم"],
+    ["دعاء 28", "اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير، واجعل الموت راحة لي من كل شر.", "أخرجه مسلم"],
+    ["دعاء 29", "اللهم اغفر لي خطيئتي، وجهلي وإسرافي، في أمري وما أنت أعلم به مني، اللهم اغفر لي جدي وهزلي وخطئي وعمدي وكل ذلك عندي، اللهم اغفر لي ما قدمت وما أخرت وما أسررت وما أعلنت وما أنت أعلم به مني أنت المقدم وأنت المؤخر، وأنت على كل شيء قدير.", "متفق عليه"],
+    ["دعاء 30", "اللهم حبب إلينا الإيمان وزينه في قلوبنا، وكره إلينا الكفر والفسوق والعصيان، واجعلنا من الراشدين، اللهم توفنا مسلمين وأحينا مسلمين وألحقنا بالصالحين غير خزايا ولا مفتونين.", "أخرجه أحمد والبخاري"],
+    ["دعاء 31", "اللهم اغفر لي وارحمني واهدني وارزقني.", "أخرجه مسلم"],
+    ["دعاء 32", "اللهم اغفر لي ذنبي كله، دقه وجله، وأوله وآخره، وعلانيته وسره.", "أخرجه مسلم"],
+    ["دعاء 33", "اللهم اغفر لي ما قدمت وما أخرت، وما أسررت وما أعلنت، وما أسرفت، وما أنت أعلم به مني، أنت المقدم وأنت المؤخر، لا إله إلا أنت.", "أخرجه مسلم"],
+    ["دعاء 34", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء لك بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.", "أخرجه البخاري"],
+    ["دعاء 35", "اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت وقني شر ما قضيت، إنك تقضي ولا يقضى عليك، وإنه لا يذل من واليت ولا يعز من عاديت تباركت ربنا وتعاليت.", "أخرجه أبو داود والترمذي"],
+    ["دعاء 36", "اللهم اهدني وسددني.", "أخرجه مسلم"],
+    ["دعاء 37", "اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك أنبت وبك خاصمت اللهم إني أعوذ بعزتك لا إله إلا أنت أن تضلني، أنت الحي الذي لا يموت، والجن والإنس يموتون.", "متفق عليه"],
+    ["دعاء 38", "اللهم ربنا آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار.", "متفق عليه"],
+    ["دعاء 39", "اللهم مصرف القلوب صرف قلوبنا على طاعتك.", "أخرجه مسلم"],
+    ["دعاء 40", "يا مقلب القلوب ثبت قلبي على دينك.", "أخرجه أحمد والترمذي"],
+    ["دعاء 41", "اللهم إني عبدك، وابن عبدك، وابن أمتك، ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك سميت به نفسك، أو أنزلته في كتابك، أو علمته أحدا من خلقك، أو استأثرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي.", "أخرجه أحمد"],
+    ["دعاء 42", "اللهم بعلمك الغيب وقدرتك على الخلق أحيني ما علمت الحياة خيرا لي وتوفني إذا علمت الوفاة خيرا لي اللهم وأسألك خشيتك في الغيب والشهادة وأسألك كلمة الحق في الرضا والغضب وأسألك القصد في الفقر والغنى وأسألك نعيما لا ينفد وأسألك قرة عين لا تنقطع وأسألك الرضاء بعد القضاء وأسألك برد العيش بعد الموت وأسألك لذة النظر إلى وجهك والشوق إلى لقائك في غير ضراء مضرة ولا فتنة مضلة اللهم زينا بزينة الإيمان واجعلنا هداة مهتدين.", "أخرجه النسائي"],
+    ["دعاء 43", "اللهم إنك عفو كريم تحب العفو فاعف عني.", "أخرجه الترمذي وابن ماجه"],
+    ["دعاء 44", "اللهم رب جبرائيل وميكائيل وإسرافيل، فاطر السماوات والأرض، عالم الغيب والشهادة، أنت تحكم بين عبادك فيما كانوا فيه يختلفون، اهدني لما اختلف فيه من الحق بإذنك إنك تهدي من تشاء إلى صراط مستقيم.", "أخرجه مسلم"],
+    ["دعاء 45", "اللهم أحسنت خلقي فأحسن خلقي.", "أخرجه أحمد"],
+    ["دعاء 46", "رب اغفر لي وتب علي إنك أنت التواب الغفور.", "أخرجه أحمد والترمذي"],
+    ["دعاء 47", "اللهم أعوذ برضاك من سخطك، وبمعافاتك من عقوبتك، وأعوذ بك منك، لا أحصي ثناء عليك، أنت كما أثنيت على نفسك.", "أخرجه مسلم"],
+    ["دعاء 48", "دعوة ذي النون، إذ دعا في بطن الحوت، قال: لا إله إلا أنت، سبحانك إني كنت من الظالمين : ما دعا بها أحد قط إلا استجيب له.", "رواه أحمد"],
+    ["دعاء 49", "اللهم ضع في أرضنا بركتها وزينتها وسكنها.", "رواه الطبراني في الأوسط"],
+    ["دعاء 50", "رب أعني، ولا تعن علي، وانصرني ولا تنصر علي، وامكر لي ولا تمكر علي، واهدني ويسر الهدى لي، وانصرني على من بغى علي، رب اجعلني لك شاكراً، لك ذاكراً، لك راهباً، لك مطواعاً، لك مخبتاً، إليك أواهاً منيباً، رب تقبل توبتي، واغسل حوبتي، وأجب دعواتي، وثبت حجتي، وسدد لساني، واهد قلبي، واسلل سخيمة صدري.", "رواه أبو داود"]
+  ],
+  chapters: [
+    ["باب ما يقول إذا استيقَظ من منامه", "1- «الحمد لله الذي أحيانًا بعد ما أماتنا وإليه النشور» (رواه البخاري). 2- «الحمد لله الذي ردَّ علي رُوحي، وعافاني في جسدي، وأَذِن لي بذِكره» (حسن؛ رواه الترمذي).", "أذكار الاستيقاظ"],
+    ["باب ما يقول إذا لبِس ثوبه وكيفية لبسه", "«اللهم إني أسألك من خيره وخير ما هو له، وأعوذ بك من شره وشرِّ ما هو له» (حسن؛ رواه أبو داود). «إذا توضَّأتُم أو لبستُم، فابدَؤوا بميامنكم» (صحيح؛ رواه أبو داود).", "اللباس والطهارة"],
+    ["باب دخول الخلاء والخروج منه", "الدخول: 1- «اللهم إني أعوذ بك من الخُبث والخبائث» (رواه البخاري). 2- «بسم الله» (حسن؛ رواه الطبراني). الخروج: «غفرانك» (صحيح؛ رواه الترمذي).", "آداب الخلاء"],
+    ["باب الوضوء والفراغ منه", "قبل الوضوء: «بسم الله» (حسن؛ رواه أبو داود). بعد الوضوء: 1- «أشهد أنْ لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله» (رواه مسلم). 2- «سبحانك اللهم وبحمْدك، أشهد أنْ لا إله إلا أنت، أستغفرك اللهم وأتوب إليك» (حسن؛ رواه النسائي).", "الوضوء"],
+    ["باب الخروج والدخول من المنزل والخروج للصلاة", "الخروج من المنزل: 1- «بسم الله، توكَّلت على الله، ولا حول ولا قوة إلا بالله» (صحيح؛ رواه أبو داود). 2- «اللهم إني أعوذ بك أن أَضِلَّ، أو أُضَل، أو أَزِل، أو أُزَل، أو أَظْلِم، أو أُظْلَم، أو أجْهَل، أو يُجهل علي» (صحيح؛ رواه ابن ماجه). الدخول: «بسم الله وَلَجنا، وبسم الله خرجنا، وعلى الله ربنا توكَّلنا» (حسن؛ رواه أبو داود). الخروج للصلاة: «اللهم اجعل في قلبي نورًا…» (رواه البخاري ومسلم).", "المنزل والصلاة"],
+    ["باب دخول المسجد والخروج منه وأذكار الأذان", "دخول المسجد: «أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم - من الشيطان الرجيم» + «بسم الله، والصلاة والسلام على رسول الله» + «اللهم افتح لي أبواب رحمتك» (رواه مسلم). الخروج: «اللهم إني أسألك من فضلك» (رواه مسلم). الأذان: إجابة المؤذن + الصلاة على النبي + «اللهم رب هذه الدعوة التامة…» + الدعاء بين الأذان والإقامة.", "المسجد والأذان"],
+    ["باب تسوية الصفوف ودعاء الاستفتاح والتعوذ", "تسوية الصفوف: «استَووا، ولا تختلفوا…» / «أتمُّوا الصف المقدَّم…» / «رصُّوا صفوفكم…». الاستفتاح: «وجهت وجهي للذي فطر السموات والأرض…» / «سبحانك اللهم وبحمدك…» / «اللهم باعِد بيني وبين خطاياي…» / «الحمد لله حمدًا كثيرًا…» / «الله أكبر كبيرًا…». التعوذ: «أعوذ بالله من الشيطان الرجيم؛ من همْزه، ونفْخه ونفْثه».", "أذكار الصلاة"],
+    ["باب الركوع والاعتدال والسجود وبين السجدتين والقنوت", "الركوع: «سبحان ربي العظيم» / «سبحان ربي العظيم وبحمده» / «سبُّوح قدُّوس…» / «سبحانك اللهم وبحمدك، اللهم اغفر لي» / «اللهم لك ركعت…». الاعتدال: «سمِع الله لمن حمِده» / «ربَّنا لك الحمد» / «ملء السماوات وملء الأرض…». السجود: «سبحان ربي الأعلى» / «سبحان ربي الأعلى وبحمده» / «اللهم لك سجَدت…». بين السجدتين: «رب اغفر لي وارحمني…». القنوت: «اللهم اهدني فيمَن هديت…».", "أركان الصلاة"],
+    ["باب التشهد والصلاة على النبي والدعاء بعده ودبر الصلاة والوتر", "التشهد: «التحيات لله…». الصلاة الإبراهيمية: «اللهم صلِّ على محمد وعلى آل محمد…». الدعاء قبل السلام: الاستعاذة من عذاب جهنم والقبر والفتن، و«اللهم حاسبني حسابًا يسيرًا»، و«اللهم إني ظَلمت نفسي…»، و«اللهم اغفر ما قدَّمت وما أخَّرت…». دبر الصلاة: الاستغفار + «اللهم أنت السلام…» + التهليل + التسبيح 33 والتحميد 33 والتكبير 33 + المعوذات. الوتر: «سبحان الملك القدوس» 3 مرات.", "التشهد والختام"],
+    ["باب دعاء الاستخارة وهلال رمضان والصيام", "الاستخارة: صلاة ركعتين ثم «اللهم إني أستخيرك بعلمك…». هلال رمضان: «اللهم أهِلَّه علينا باليُمن والإيمان…». إذا سابَّه أحد: «إني امرؤ صائم». عند الإفطار: «ذهب الظمأ وابتلَّت العروق، وثبت الأجر - إن شاء الله». عند أهل بيت: «أفطر عندكم الصائمون…».", "الاستخارة والصيام"],
+    ["باب الطعام والضيافة والمعروف والمحبة والمجلس", "قبل الطعام: التسمية والأكل باليمين ومما يلي. عند الفراغ: «الحمد لله الذي أطعمني هذا…» / «الحمد لله حمدًا كثيرًا…». للضيف/المطعم: «اللهم بارِك لهم فيما رزقتَهم…» / «اللهم أطعِم مَن أطعمني…». لمن صنع معروفًا: «جزاك الله خيرًا». لمن قال أحبك في الله: «أحبَّك الذي أحببتني له». كفارة المجلس: «سبحانك اللهم وبحمدك، أشهد أنْ لا إله إلا أنت، أستغفرك وأتوب إليك».", "آداب الطعام والمجالس"],
+    ["باب الحج والعمرة وركوب الدابة والسفر", "التلبية: «لبَّيك اللهم لبَّيك…». الركن الأسود والركن اليماني والصفا والمروة وعرفة والمشعر ورمي الجمار. الدابة والسفر: «بسم الله، الحمد لله: ﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا… ﴾» + «اللهمَّ إنَّا نسألك في سفرنا هذا البر والتقوى…» وفي الرجوع: «آيبون، تائبون، عابدون، لربنا حامدون».", "الحج والسفر"],
+    ["باب الأصوات والعدو والريح والمطر وطرد الشيطان وتحصين الأولاد", "صياح الديك ونهيق الحمار ونباح الكلاب. لقاء العدو: «حسبنا الله ونعم الوكيل» / «اللهم أنت عضدي…». الريح والمطر: «اللهم صيِّبًا نافعًا» وبعده «مُطِرنا بفضل الله ورحمته». طرد الشيطان: الاستعاذة + الأذان + سورة البقرة. الأولاد: «أُعيذكما بكلمات الله التامة…».", "التحصين والظواهر"],
+    ["باب الوجع والمريض والعطاس والمحتضر والمصيبة والتعزية والدين والغضب والهم والكرب", "الوجع: وضع اليد و«بسم الله» 3 مرات و«أعوذ بالله وقدرته…» 7 مرات. المريض: «أسأل الله العظيم ربَّ العرش العظيم، أن يَشفيك» 7 مرات. العطاس: الحمد لله وتشميت العاطس. المصيبة: «إنا لله وإنا إليه راجعون…». الدين: «اللهم اكفِني بحلالك عن حرامك…». الغضب: «أعوذ بالله من الشيطان الرجيم». الهم والحزن والكرب: «اللهم إني عبدك…» و«لا إله إلا الله العظيم الحليم…».", "الفرج والشفاء"]
   ]
 };
 
 function renderAdhkar(k) {
   const cfg = getCfg();
-  const list = [...(baseAdhkar[k] || []), ...((cfg.customAdhkar && cfg.customAdhkar[k]) || [])];
-  $("adhkarList").innerHTML = list.map(x => `<div class="adhkar-item"><strong>${x[0]}</strong>${x[1]}</div>`).join("");
+  const baseList = (baseAdhkar[k] || []).map(item => ({
+    title: item[0],
+    text: item[1],
+    source: item[2] || ""
+  }));
+  const customList = ((cfg.customAdhkar && cfg.customAdhkar[k]) || []).map(item => ({
+    title: item[0],
+    text: item[1],
+    source: item[2] || ""
+  }));
+  const query = ($("adhkarSearchInput")?.value || "").trim();
+  const list = [...baseList, ...customList].filter(x => {
+    if (!query) return true;
+    return x.title.includes(query) || x.text.includes(query) || x.source.includes(query);
+  });
+
+  $("adhkarList").innerHTML = list.length ? list.map(x => `
+    <div class="adhkar-item">
+      <strong>${x.title}</strong>
+      <div>${x.text}</div>
+      ${x.source ? `<span class="adhkar-source">${x.source}</span>` : ""}
+    </div>
+  `).join("") : "<p class='muted'>لا توجد نتائج مطابقة لبحثك.</p>";
 }
 document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-kind]").forEach(x => x.classList.remove("gold"));
   b.classList.add("gold");
   renderAdhkar(b.dataset.kind);
+});
+$("adhkarSearchInput")?.addEventListener("input", () => {
+  const activeKind = document.querySelector("[data-kind].gold")?.dataset.kind || "morning";
+  renderAdhkar(activeKind);
 });
 
 $("tasbeehPhraseSelect").onchange = () => {
@@ -1327,14 +1287,22 @@ $("tasbeehPhraseSelect").onchange = () => {
 
 $("count").textContent = count;
 $("totalTasbeehPill").textContent = `الإجمالي الكلي: ${totalCount}`;
+if ($("homeTasbeehSummary")) $("homeTasbeehSummary").textContent = `تسبيح اليوم: ${count}`;
+
 $("countBtn").onclick = () => {
   count++; totalCount++;
   $("count").textContent = count;
   $("totalTasbeehPill").textContent = `الإجمالي الكلي: ${totalCount}`;
+  if ($("homeTasbeehSummary")) $("homeTasbeehSummary").textContent = `تسبيح اليوم: ${count}`;
   localStorage.setItem("shafe_tasbeeh_count", count);
   localStorage.setItem("shafe_tasbeeh_total", totalCount);
 };
-$("resetCount").onclick = () => { count = 0; $("count").textContent = 0; localStorage.setItem("shafe_tasbeeh_count", 0); };
+$("resetCount").onclick = () => {
+  count = 0;
+  $("count").textContent = 0;
+  if ($("homeTasbeehSummary")) $("homeTasbeehSummary").textContent = `تسبيح اليوم: 0`;
+  localStorage.setItem("shafe_tasbeeh_count", 0);
+};
 
 const hijriMonths = ["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
 hijriMonths.forEach((m, i) => {
@@ -1367,6 +1335,11 @@ function renderUserSupportReplies() {
   `).join("");
 }
 
+["testSalawatBtn", "testIftarBtn", "testEidBtn", "hourlyStatusPill"].forEach(id => {
+  const el = $(id);
+  if (el) el.style.display = "none";
+});
+
 $("notifyBtn").onclick = async () => {
   if ("Notification" in window) {
     const p = await Notification.requestPermission();
@@ -1378,11 +1351,9 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
 
+syncUrlConfigIfPresent();
 updateNetworkStatus();
 applyConfig();
-renderHadiths();
-renderSunnahs("all");
-syncRemoteAndUrlConfig();
 updateClockAndOccasion();
 loadTimes();
 setInterval(() => {
@@ -1391,12 +1362,12 @@ setInterval(() => {
 }, 1000);
 </script>
 
-<div id="appSplashScreen" style="position:fixed;inset:0;z-index:99999;background:#071827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s ease">
+<div id="appSplashScreen" style="position:fixed;inset:0;z-index:99999;background:#071827;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .3s ease">
   <img src="logo.jpg" alt="الشافع لك" onerror="this.style.display='none'" style="width:96px;height:96px;border-radius:24px;border:2px solid #d9b76b;object-fit:cover">
   <div style="color:#f4d99a;font-size:22px;font-weight:800">الشافع لك</div>
   <div style="color:#a9bac6;font-size:13px">جارٍ تحميل المحتويات...</div>
   <div style="width:180px;height:5px;background:#15334a;border-radius:10px;overflow:hidden">
-    <div id="splashBar" style="width:20%;height:100%;background:linear-gradient(90deg,#b58b3c,#f4d99a);transition:width 1.4s ease"></div>
+    <div id="splashBar" style="width:40%;height:100%;background:linear-gradient(90deg,#b58b3c,#f4d99a);transition:width .5s ease"></div>
   </div>
 </div>
 
@@ -1410,21 +1381,21 @@ setInterval(() => {
       splash.style.opacity = "0";
       setTimeout(() => {
         splash.style.display = "none";
-      }, 400);
+      }, 250);
     }
   }
 
   window.addEventListener("DOMContentLoaded", () => {
     const bar = document.getElementById("splashBar");
-    if (bar) setTimeout(() => { bar.style.width = "100%"; }, 80);
-    setTimeout(hideSplash, 1500);
+    if (bar) setTimeout(() => { bar.style.width = "100%"; }, 40);
+    setTimeout(hideSplash, 500);
   });
 
   window.addEventListener("load", () => {
-    setTimeout(hideSplash, 1500);
+    setTimeout(hideSplash, 300);
   });
 
-  setTimeout(hideSplash, 2500);
+  setTimeout(hideSplash, 800);
 })();
 
 function notifyUser(title, body) {
@@ -1436,4 +1407,4 @@ function notifyUser(title, body) {
 }
 </script>
 </body>
-</html> 
+</html>
