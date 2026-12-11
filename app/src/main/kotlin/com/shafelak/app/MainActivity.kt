@@ -2,17 +2,24 @@ package com.shafelak.app
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.DownloadManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.view.Gravity
 import android.view.View
+import android.webkit.ConsoleMessage
+import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
+import android.webkit.URLUtil
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
@@ -24,6 +31,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -134,6 +142,26 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(AndroidBridge(this), "AndroidApp")
 
         webView.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(
+                view: WebView?,
+                request: WebResourceRequest?
+            ): Boolean {
+                val url = request?.url?.toString() ?: return false
+                if (url.endsWith(".apk", ignoreCase = true)) {
+                    startApkDownload(url, "Elshaf3-Laak.apk")
+                    return true
+                }
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    return false
+                }
+                return try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    true
+                } catch (_: Exception) {
+                    true
+                }
+            }
+
             override fun onPageFinished(view: WebView?, url: String?) {
                 progressBar.visibility = View.GONE
             }
@@ -158,12 +186,54 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
+            override fun onConsoleMessage(consoleMessage: ConsoleMessage?): Boolean {
+                if (consoleMessage?.messageLevel() == ConsoleMessage.MessageLevel.ERROR) {
+                    runOnUiThread {
+                        progressBar.visibility = View.GONE
+                    }
+                }
+                return super.onConsoleMessage(consoleMessage)
+            }
+
             override fun onPermissionRequest(request: PermissionRequest?) {
                 request?.grant(request.resources)
             }
         }
 
+        webView.setDownloadListener { url, _, contentDisposition, mimeType, _ ->
+            val fileName = URLUtil.guessFileName(url, contentDisposition, mimeType)
+            startApkDownload(url, fileName)
+        }
+
         webView.loadUrl(appUrl)
+    }
+
+    private fun startApkDownload(url: String, suggestedName: String) {
+        try {
+            val safeName = if (suggestedName.isBlank()) "Elshaf3-Laak.apk" else suggestedName
+            val request = DownloadManager.Request(Uri.parse(url)).apply {
+                val cookie = CookieManager.getInstance().getCookie(url)
+                if (!cookie.isNullOrBlank()) {
+                    addRequestHeader("Cookie", cookie)
+                }
+                addRequestHeader("User-Agent", webView.settings.userAgentString)
+                setTitle(safeName)
+                setDescription("جاري تحميل ملف التطبيق...")
+                setMimeType("application/vnd.android.package-archive")
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, safeName)
+            }
+
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            dm.enqueue(request)
+            Toast.makeText(this, "بدأ تحميل الملف، افتحه من التنزيلات بعد اكتماله", Toast.LENGTH_LONG).show()
+        } catch (_: Exception) {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            } catch (_: Exception) {
+                Toast.makeText(this, "تعذر بدء التحميل", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun askNotificationPermissionIfNeeded() {
