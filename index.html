@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>الشافع لك | بوابة إسلامية متكاملة</title>
-  <meta name="description" content="الشافع لك: القرآن الكريم بالصوت وإذاعة القرآن، مواقيت الصلاة والأذان، لعبة عامر ورحلة الكعبة، الأحاديث والأذكار والسبحة، قصص الأنبياء، دروس الشيخ أمجد سمير، والأصناف." />
+  <meta name="description" content="الشافع لك: القرآن الكريم بالصوت وإذاعة القرآن، مواقيت الصلاة والأذان، لعبة عامر ورحلة الكعبة، الأحاديث والأذكار والسبحة الرقمية بالخرز، قصص الأنبياء بالفيديو، دروس الشيخ أمجد سمير، والأصناف." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" />
   <script src="https://cdn.tailwindcss.com"></script>
 
   <script>
@@ -18,6 +18,7 @@
           fontFamily: {
             sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
             quran: ['Amiri', 'Georgia', 'serif'],
+            ruqaa: ['Aref Ruqaa', 'Amiri', 'serif'],
           },
           colors: {
             gold: {
@@ -39,7 +40,6 @@
   </script>
 
   <style>
-    /* Theme Design Tokens: Night Mode (Default) & Eye-Friendly Warm Light Mode */
     :root,
     html[data-theme="dark"] {
       --bg-page: #050c12;
@@ -69,7 +69,6 @@
       --canvas-block-text: #f8f5ec;
     }
 
-    /* Warm, low-glare parchment/sand light mode designed to reduce eye strain */
     html[data-theme="light"] {
       --bg-page: #f3ede0;
       --bg-surface: rgba(250, 246, 236, 0.88);
@@ -98,7 +97,7 @@
       --canvas-block-text: #1c2826;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -112,6 +111,24 @@
 
     .font-quran {
       font-family: 'Amiri', Georgia, serif;
+    }
+
+    .font-ruqaa {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+    }
+
+    .ruqaa-signature {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+      background: linear-gradient(120deg, var(--accent-gold-soft), var(--accent-gold), #fff1bd, var(--accent-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 18px rgba(217, 164, 56, 0.25);
+      display: inline-block;
+      padding: 0.15rem 0.65rem;
     }
 
     .sky-night {
@@ -199,6 +216,17 @@
       transform: scale(0.97);
     }
 
+    .tasbih-bead {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center-items;
+      justify-content: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.35), inset 2px 2px 4px rgba(255, 255, 255, 0.35);
+    }
+
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -234,7 +262,7 @@
     </svg>
   </div>
 
-  <!-- Login / Onboarding Gate Before Viewing Content -->
+  <!-- Login / Onboarding Gate -->
   <div id="loginGateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sky-night overflow-y-auto">
     <div class="app-card-gold max-w-md w-full rounded-3xl p-6 sm:p-8 space-y-5 my-auto">
       <div class="flex items-center justify-between gap-2">
@@ -270,7 +298,7 @@
     </div>
   </div>
 
-  <!-- Support Modal ("كلم الدعم") -->
+  <!-- Support Modal -->
   <div id="supportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="app-card-gold max-w-md w-full rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between border-b pb-3" style="border-color: var(--border-subtle);">
@@ -293,9 +321,8 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
-  <!-- Main App Wrapper (Hidden until login) -->
+  <!-- Main App Wrapper -->
   <div id="appShell" class="hidden min-h-screen flex flex-col">
-    <!-- Top Header -->
     <header class="sticky top-0 z-40 app-header backdrop-blur-md">
       <div class="mx-auto max-w-7xl px-3 sm:px-4 py-3 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2.5">
@@ -309,7 +336,6 @@
             </div>
           </button>
 
-          <!-- Search Input (Secret Admin Code Opens Control Panel Directly) + Theme + Support + Notifications -->
           <div class="flex flex-wrap items-center gap-2 flex-1 sm:flex-initial justify-end">
             <div class="relative w-full sm:w-56">
               <input id="globalSecretSearchInput" type="search" oninput="handleGlobalSearchInput(this.value)" placeholder="بحث في التطبيق..." class="app-input w-full rounded-xl px-3.5 py-2 text-xs font-semibold" />
@@ -330,7 +356,6 @@
           </div>
         </div>
 
-        <!-- Primary Sections Navigation -->
         <nav aria-label="أقسام التطبيق" class="flex items-center gap-1.5 overflow-x-auto pb-1">
           <button data-tab="home" onclick="switchTab('home')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold">الرئيسية</button>
           <button data-tab="prayers" onclick="switchTab('prayers')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">مواقيت الصلاة والأذان</button>
@@ -338,8 +363,8 @@
             لعبة عامر <span id="navScoreBadge" class="rounded-full px-1.5 py-0.2 text-[10px] font-extrabold" style="background: rgba(217,164,56,0.22); color: var(--accent-gold-soft);">0</span>
           </button>
           <button data-tab="quran" onclick="switchTab('quran')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">القرآن والإذاعة</button>
-          <button data-tab="tasbih" onclick="switchTab('tasbih')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">السبحة والأذكار</button>
-          <button data-tab="prophets" onclick="switchTab('prophets')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">قصص الأنبياء</button>
+          <button data-tab="tasbih" onclick="switchTab('tasbih')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">السبحة الرقمية بالخرز</button>
+          <button data-tab="prophets" onclick="switchTab('prophets')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">قصص الأنبياء بالفيديو</button>
           <button data-tab="amgad" onclick="switchTab('amgad')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">فيديوهات أمجد سمير</button>
           <button data-tab="categories" onclick="switchTab('categories')" class="nav-tab shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold">الأصناف</button>
           <button id="adminTabBtn" data-tab="admin" onclick="switchTab('admin')" class="nav-tab hidden shrink-0 rounded-xl px-3 py-1.5 text-xs font-extrabold">لوحة التحكم</button>
@@ -347,9 +372,8 @@
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="mx-auto max-w-7xl w-full px-3 sm:px-4 py-6 flex-1 space-y-8">
-      <!-- ==================== 1. HOME ==================== -->
+      <!-- 1. HOME -->
       <section id="section-home" class="app-section space-y-6">
         <div class="app-card-gold rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div class="lg:col-span-7 space-y-3">
@@ -360,7 +384,7 @@
               الشافع لك — نور القرآن والذكر والطاعة
             </h2>
             <p class="text-xs sm:text-base text-sub leading-relaxed">
-              مواقيت الصلاة مع صوت الأذان، القرآن الكريم بأصوات قراء متعددين، سبحة متعددة المظهر، قصص الأنبياء كاملة، دروس الشيخ أمجد سمير، الأصناف، ولعبة «عامر» للقفز على بلوكات الأدعية حتى 1,000 نقطة ثم الطواف حول الكعبة المشرفة في الحرم المكي.
+              مواقيت الصلاة مع صوت الأذان، القرآن الكريم بأصوات قراء متعددين، سبحة رقمية بخرز، قصص الأنبياء بالفيديو، دروس الشيخ أمجد سمير، الأصناف، ولعبة «عامر» للقفز على بلوكات الأدعية حتى 1,000 نقطة ثم الطواف حول الكعبة المشرفة في الحرم المكي.
             </p>
             <div class="flex flex-wrap gap-2.5 pt-2">
               <button type="button" onclick="switchTab('game')" class="action-btn rounded-2xl px-5 py-3 text-xs sm:text-sm font-extrabold" style="background: linear-gradient(to left, #d9a438, #f2d382); color: #0b1720;">
@@ -370,7 +394,7 @@
                 🎧 القرآن والإذاعة
               </button>
               <button type="button" onclick="switchTab('prophets')" class="action-btn rounded-2xl px-5 py-3 text-xs sm:text-sm font-bold app-surface text-main">
-                📖 قصص الأنبياء
+                🎬 قصص الأنبياء بالفيديو
               </button>
             </div>
           </div>
@@ -405,20 +429,19 @@
           </div>
         </div>
 
-        <!-- Quick Overview Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div onclick="switchTab('tasbih')" class="app-surface rounded-2xl p-4 cursor-pointer hover:opacity-95 transition">
             <div class="text-2xl mb-1">📿</div>
-            <h3 class="font-extrabold text-sm text-accent-gold">سبحة متعددة المظهر</h3>
-            <p class="text-xs text-sub mt-1">اختر شكل السبحة ولونها وعدّ تسبيحاتك بسهولة.</p>
+            <h3 class="font-extrabold text-sm text-accent-gold">سبحة رقمية بالخرز</h3>
+            <p class="text-xs text-sub mt-1">سبحة رقمية مع خرز متحرك وعدّاد فوري للتسبيح.</p>
           </div>
           <div onclick="switchTab('prophets')" class="app-surface rounded-2xl p-4 cursor-pointer hover:opacity-95 transition">
-            <div class="text-2xl mb-1">📜</div>
-            <h3 class="font-extrabold text-sm text-accent-gold">قصص الأنبياء الكاملة</h3>
-            <p class="text-xs text-sub mt-1">سيرة الأنبياء والرسل ودروسهم المستفادة.</p>
+            <div class="text-2xl mb-1">🎬</div>
+            <h3 class="font-extrabold text-sm text-accent-gold">قصص الأنبياء بالفيديو</h3>
+            <p class="text-xs text-sub mt-1">شاهد قصص الأنبياء بالفيديو مع الدروس المستفادة.</p>
           </div>
           <div onclick="switchTab('amgad')" class="app-surface rounded-2xl p-4 cursor-pointer hover:opacity-95 transition">
-            <div class="text-2xl mb-1">🎬</div>
+            <div class="text-2xl mb-1">🎙️</div>
             <h3 class="font-extrabold text-sm text-accent-gold">فيديوهات الشيخ أمجد سمير</h3>
             <p class="text-xs text-sub mt-1">محاضرات ومقاطع فقهية وتربوية مختارة.</p>
           </div>
@@ -430,7 +453,7 @@
         </div>
       </section>
 
-      <!-- ==================== 2. PRAYERS & ADHAN ==================== -->
+      <!-- 2. PRAYERS & ADHAN -->
       <section id="section-prayers" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -471,7 +494,7 @@
         </div>
       </section>
 
-      <!-- ==================== 3. AMER GAME (FULL CONTROL, REALISTIC CHARACTER, 1 PT/BLOCK, DUA ON CLICK, REALISTIC HARAM/KAABA AT 1000) ==================== -->
+      <!-- 3. AMER GAME -->
       <section id="section-game" class="app-section hidden space-y-5">
         <div class="app-card-gold rounded-3xl p-4 sm:p-6 space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -501,7 +524,6 @@
             </div>
           </div>
 
-          <!-- Progress Bar toward 1,000 points -->
           <div class="space-y-1">
             <div class="flex justify-between text-xs text-sub">
               <span id="gameProgressLabel">تقدم عامر نحو الحرم المكي: 0 / 1000 نقطة</span>
@@ -512,11 +534,9 @@
             </div>
           </div>
 
-          <!-- Canvas Viewport -->
           <div class="relative w-full h-[420px] sm:h-[480px] rounded-2xl overflow-hidden border" style="border-color: var(--border-strong);">
             <canvas id="amerGameCanvas"></canvas>
 
-            <!-- Choice Modal at 1,000 Points -->
             <div id="kaabaChoiceOverlay" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
               <div class="app-card-gold max-w-lg w-full rounded-3xl p-6 text-center space-y-4">
                 <div class="text-4xl">🕋</div>
@@ -538,9 +558,8 @@
             </div>
           </div>
 
-          <!-- Full Player Controls Outside Canvas -->
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" onpointerdown="setAmerMove(-1, true)" onpointerup="setAmerMove(-1, false)" onpointerleave="setAmerMove(-1, false)" onclick="nudgeAmer(-1)" class="action-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold app-surface text-main">
+            <button type="button" onpointerdown="setAmerMove(-1, true)" onpointerup="setAmerMove(-1, false)" onpointerleave="setAmerMove(-1, false)" class="action-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold app-surface text-main">
               ⬅️ يسار
             </button>
             <button type="button" onclick="jumpAmer()" class="action-btn rounded-xl px-5 py-2.5 text-xs sm:text-sm font-extrabold" style="background: linear-gradient(to left, #d9a438, #f2d382); color: #0b1720;">
@@ -549,7 +568,7 @@
             <button type="button" onclick="dashAmer()" class="action-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold app-surface text-main">
               ⚡ اندفاع
             </button>
-            <button type="button" onpointerdown="setAmerMove(1, true)" onpointerup="setAmerMove(1, false)" onpointerleave="setAmerMove(1, false)" onclick="nudgeAmer(1)" class="action-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold app-surface text-main">
+            <button type="button" onpointerdown="setAmerMove(1, true)" onpointerup="setAmerMove(1, false)" onpointerleave="setAmerMove(1, false)" class="action-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold app-surface text-main">
               يمين ➡️
             </button>
             <button type="button" onclick="addGamePoints(250, 'إضافة 250 نقطة')" class="action-btn rounded-xl px-3.5 py-2.5 text-xs font-bold app-surface text-accent-emerald">
@@ -560,7 +579,6 @@
             </button>
           </div>
 
-          <!-- Dua Box Shown When Clicking a Block (No Dhikr Shown on the Block Itself) -->
           <div id="clickedBlockDuaBox" class="app-surface-strong rounded-2xl p-5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span id="duaBoxBadge" class="rounded-full px-3 py-0.5 text-xs font-bold" style="background: rgba(217,164,56,0.18); color: var(--accent-gold-soft);">
@@ -578,13 +596,13 @@
         </div>
       </section>
 
-      <!-- ==================== 4. QURAN WITH MULTIPLE RECITERS & RADIO ==================== -->
+      <!-- 4. QURAN WITH MULTIPLE RECITERS & RADIO -->
       <section id="section-quran" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <h2 class="font-quran text-2xl sm:text-3xl font-bold text-accent-gold">القرآن الكريم بأصوات متعددة وإذاعة القرآن</h2>
-              <p class="text-xs sm:text-sm text-sub mt-1">اختر القارئ والسورة للاستماع، أو شغّل إذاعة القرآن الكريم المباشرة.</p>
+              <p class="text-xs sm:text-sm text-sub mt-1">جميع القراء مفعّلون مع تبديل تلقائي للخوادم البديلة عند الحاجة، بالإضافة إلى إذاعة القرآن الكريم.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="playQuranRecitation()" class="action-btn rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold" style="background: linear-gradient(to left, #d9a438, #f2d382); color: #0b1720;">
@@ -615,7 +633,7 @@
           </div>
 
           <div class="app-surface-strong rounded-2xl p-5 space-y-2">
-            <div class="flex items-center justify-between text-xs text-muted-app">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-app">
               <span id="quranPlayerStatus" class="font-bold text-accent-gold">جاهز للتشغيل</span>
               <span id="quranCurrentMeta">--</span>
             </div>
@@ -626,29 +644,46 @@
         </div>
       </section>
 
-      <!-- ==================== 5. MULTI-APPEARANCE TASBIH & ADHKAR ==================== -->
+      <!-- 5. DIGITAL BEAD TASBIH (سبحة رقمية بالخرز) -->
       <section id="section-tasbih" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h2 class="font-quran text-2xl sm:text-3xl font-bold text-accent-gold">السبحة الإلكترونية متعددة المظهر</h2>
-              <p class="text-xs sm:text-sm text-sub mt-1">اختر مظهر السبحة المناسب لعينك وسبّح بالذكر المختار.</p>
+              <h2 class="font-quran text-2xl sm:text-3xl font-bold text-accent-gold">السبحة الرقمية بالخرز</h2>
+              <p class="text-xs sm:text-sm text-sub mt-1">سبحة رقمية متكاملة بخرز يتقدم مع كل ضغطة وعدّاد رقمي مباشر.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="setTasbihStyle('wooden')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">🪵 خشبية كلاسيكية</button>
-              <button type="button" onclick="setTasbihStyle('emerald')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">💚 زمردية ملكية</button>
-              <button type="button" onclick="setTasbihStyle('gold')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">✨ ذهبية لؤلؤية</button>
-              <button type="button" onclick="setTasbihStyle('minimal')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">⚪ هادئة بسيطة</button>
+              <button type="button" onclick="setTasbihStyle('wooden')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">🪵 خرز خشبي</button>
+              <button type="button" onclick="setTasbihStyle('emerald')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">💚 خرز زمردي</button>
+              <button type="button" onclick="setTasbihStyle('gold')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">✨ خرز ذهبي</button>
+              <button type="button" onclick="setTasbihStyle('minimal')" class="action-btn rounded-xl px-3 py-2 text-xs font-bold app-surface text-main">⚪ خرز هادئ</button>
             </div>
           </div>
 
-          <div id="tasbihVisualCard" class="app-surface-strong rounded-3xl p-6 text-center space-y-4">
-            <select id="tasbihPhraseSelect" onchange="changeTasbihPhrase(this.value)" class="app-input rounded-xl px-4 py-2 text-xs sm:text-sm font-bold"></select>
-            <div id="tasbihBeadsRow" class="flex items-center justify-center gap-2 py-2"></div>
-            <div id="tasbihCounterDisplay" class="font-mono text-4xl sm:text-5xl font-extrabold text-accent-gold">0</div>
+          <div id="tasbihVisualCard" class="app-surface-strong rounded-3xl p-6 sm:p-8 text-center space-y-5">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <select id="tasbihPhraseSelect" onchange="changeTasbihPhrase(this.value)" class="app-input rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold"></select>
+              <span id="tasbihStyleBadge" class="rounded-full px-3 py-1 text-xs font-bold" style="background: rgba(217,164,56,0.16); color: var(--accent-gold-soft);">نمط: خرز خشبي</span>
+            </div>
+
+            <!-- Digital Rosary Bead Track -->
+            <div class="mx-auto max-w-xl rounded-2xl px-4 py-4 border space-y-2" style="border-color: var(--border-subtle); background: rgba(0,0,0,0.12);">
+              <div class="flex items-center justify-between text-[11px] text-muted-app">
+                <span>مسبحة الخرز الرقمية</span>
+                <span id="tasbihLapText" class="font-mono font-bold text-accent-emerald">الدورة: 0 • الخرزة: 0 / 33</span>
+              </div>
+              <div id="tasbihBeadsRow" class="flex items-center justify-center gap-2.5 py-2 flex-wrap"></div>
+            </div>
+
+            <!-- Digital Counter Screen -->
+            <div class="mx-auto max-w-xs rounded-2xl py-4 px-6 border" style="border-color: var(--border-strong); background: rgba(0,0,0,0.22);">
+              <span class="block text-[11px] text-muted-app mb-1">العدّاد الرقمي</span>
+              <div id="tasbihCounterDisplay" class="font-mono text-4xl sm:text-5xl font-extrabold text-accent-gold">0</div>
+            </div>
+
             <div class="flex flex-wrap items-center justify-center gap-3">
               <button type="button" onclick="tapTasbihCount()" id="tasbihTapBtn" class="action-btn rounded-2xl px-8 py-3.5 text-base font-extrabold shadow-lg" style="background: linear-gradient(to left, #d9a438, #f2d382); color: #0b1720;">
-                تسبيح (+1)
+                📿 تسبيح (+1)
               </button>
               <button type="button" onclick="resetTasbihCount()" class="action-btn rounded-xl px-4 py-3 text-xs font-bold app-surface text-main">
                 تصفير العداد
@@ -658,21 +693,40 @@
         </div>
       </section>
 
-      <!-- ==================== 6. ALL PROPHETS STORIES ==================== -->
+      <!-- 6. PROPHETS STORIES WITH VIDEO -->
       <section id="section-prophets" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="font-quran text-2xl sm:text-3xl font-bold text-accent-gold">موسوعة قصص الأنبياء الكاملة</h2>
-              <p class="text-xs sm:text-sm text-sub mt-1">قصص الأنبياء والرسل عليهم السلام مع الدروس والعبر المستفادة.</p>
+              <h2 class="font-quran text-2xl sm:text-3xl font-bold text-accent-gold">موسوعة قصص الأنبياء بالفيديو</h2>
+              <p class="text-xs sm:text-sm text-sub mt-1">اختر قصة نبي لمشاهدة الفيديو المخصص لها مع القصة الكاملة والفائدة التربوية.</p>
             </div>
             <input id="prophetSearchInput" type="search" oninput="renderProphetsList()" placeholder="ابحث عن نبي أو قصة..." class="app-input w-full sm:w-64 rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
           </div>
+
+          <!-- Active Prophet Video Player -->
+          <div id="prophetVideoStage" class="app-surface-strong rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="rounded-full px-3 py-0.5 text-xs font-bold" style="background: rgba(20,108,86,0.2); color: var(--accent-emerald);">فيديو القصة المختارة</span>
+                <h3 id="activeProphetTitle" class="font-quran text-2xl font-bold text-accent-gold mt-1">آدم عليه السلام</h3>
+              </div>
+              <span id="activeProphetDuration" class="font-mono text-xs font-bold text-muted-app">حلقة مرئية • قصص الأنبياء</span>
+            </div>
+
+            <div class="relative w-full aspect-video max-h-[420px] rounded-2xl overflow-hidden border bg-black" style="border-color: var(--border-strong);">
+              <video id="prophetStoryVideo" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
+            </div>
+
+            <p id="activeProphetStoryText" class="text-xs sm:text-sm text-sub leading-relaxed"></p>
+            <p id="activeProphetLessonText" class="text-xs sm:text-sm font-bold text-accent-emerald"></p>
+          </div>
+
           <div id="prophetsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
       </section>
 
-      <!-- ==================== 7. SHEIKH AMGAD SAMIR VIDEOS ==================== -->
+      <!-- 7. SHEIKH AMGAD SAMIR VIDEOS -->
       <section id="section-amgad" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -686,7 +740,7 @@
         </div>
       </section>
 
-      <!-- ==================== 8. CATEGORIES ==================== -->
+      <!-- 8. CATEGORIES -->
       <section id="section-categories" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -700,7 +754,7 @@
         </div>
       </section>
 
-      <!-- ==================== 9. NOTIFICATIONS CENTER ==================== -->
+      <!-- 9. NOTIFICATIONS CENTER -->
       <section id="section-notifications" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-4">
           <div class="flex items-center justify-between">
@@ -713,13 +767,13 @@
         </div>
       </section>
 
-      <!-- ==================== 10. SECRET ADMIN CONTROL PANEL ==================== -->
+      <!-- 10. ADMIN CONTROL PANEL -->
       <section id="section-admin" class="app-section hidden space-y-6">
         <div class="app-card-gold rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style="border-color: var(--border-subtle);">
             <div>
               <h2 class="font-quran text-2xl sm:text-3xl font-bold text-accent-gold">لوحة التحكم الكاملة</h2>
-              <p class="text-xs sm:text-sm text-sub mt-1">إرسال الإشعارات للمستخدمين، إضافة وحذف الأصناف، الفيديوهات، قصص الأنبياء، ومراجعة رسائل الدعم.</p>
+              <p class="text-xs sm:text-sm text-sub mt-1">إرسال الإشعارات للمستخدمين، إضافة وحذف الأصناف، الفيديوهات، ومراجعة رسائل الدعم.</p>
             </div>
             <button type="button" onclick="lockAdminPanel()" class="action-btn rounded-xl px-4 py-2 text-xs font-extrabold app-surface text-main">
               🔒 إغلاق اللوحة
@@ -727,7 +781,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Send Broadcast Notification -->
             <form onsubmit="adminSendNotification(event)" class="app-surface-strong rounded-2xl p-5 space-y-3">
               <h3 class="text-base font-extrabold text-accent-gold">📢 إرسال إشعار للمستخدمين</h3>
               <input id="adminNotifTitle" type="text" required placeholder="عنوان الإشعار..." class="app-input w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
@@ -737,7 +790,6 @@
               </button>
             </form>
 
-            <!-- Add New Category Item -->
             <form onsubmit="adminAddCategory(event)" class="app-surface-strong rounded-2xl p-5 space-y-3">
               <h3 class="text-base font-extrabold text-accent-gold">🗂️ إضافة صنف جديد</h3>
               <input id="adminCatName" type="text" required placeholder="اسم الصنف..." class="app-input w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
@@ -751,7 +803,6 @@
               </button>
             </form>
 
-            <!-- Add New Amgad Samir Video -->
             <form onsubmit="adminAddVideo(event)" class="app-surface-strong rounded-2xl p-5 space-y-3">
               <h3 class="text-base font-extrabold text-accent-gold">🎬 إضافة فيديو للشيخ أمجد سمير</h3>
               <input id="adminVidTitle" type="text" required placeholder="عنوان الدرس أو المقطع..." class="app-input w-full rounded-xl px-3.5 py-2 text-xs sm:text-sm" />
@@ -762,14 +813,12 @@
               </button>
             </form>
 
-            <!-- Support Messages Inbox -->
             <div class="app-surface-strong rounded-2xl p-5 space-y-3">
               <h3 class="text-base font-extrabold text-accent-gold">💬 رسائل الدعم الواردة</h3>
               <div id="adminSupportTicketsList" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
             </div>
           </div>
 
-          <!-- Manage Existing Categories Table/Cards -->
           <div class="app-surface-strong rounded-2xl p-5 space-y-3">
             <h3 class="text-base font-extrabold text-accent-gold">إدارة الأصناف الحالية</h3>
             <div id="adminCategoriesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -778,9 +827,9 @@
       </section>
     </main>
 
-    <!-- Bottom Category Icons Bar + Footer with Develop/AMO -->
+    <!-- Bottom Category Icons Bar + Ruqaa Signature Footer -->
     <footer class="app-header mt-10">
-      <div class="mx-auto max-w-7xl px-3 sm:px-4 py-5 space-y-4">
+      <div class="mx-auto max-w-7xl px-3 sm:px-4 py-6 space-y-5">
         <div class="space-y-2">
           <div class="flex items-center justify-between text-xs text-muted-app">
             <span class="font-bold text-accent-gold">أيقونات الأصناف</span>
@@ -789,9 +838,11 @@
           <div id="footerCategoryIconsBar" class="flex items-center gap-2.5 overflow-x-auto pb-2"></div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 border-t pt-4 text-xs text-muted-app" style="border-color: var(--border-subtle);">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t pt-5" style="border-color: var(--border-subtle);">
           <p class="font-quran text-base text-accent-gold">الشافع لك — نسأل الله القبول والبركة</p>
-          <p class="font-bold text-main">Develop/AMO</p>
+          <div class="rounded-2xl px-5 py-2 border" style="border-color: var(--border-strong); background: rgba(217, 164, 56, 0.08);">
+            <span class="ruqaa-signature" dir="ltr">Develop/AMO</span>
+          </div>
         </div>
       </div>
     </footer>
@@ -802,15 +853,8 @@
   <audio id="adhanAudioPlayer" preload="none"></audio>
 
   <script>
-    /* =========================================================================
-       SECRET ADMIN CODE (Hidden from UI; typing it in search opens Admin)
-       ========================================================================= */
     const SECRET_ADMIN_CODE = ['2', '1', '4', '9', '0'].join('');
-
-    /* =========================================================================
-       STORAGE & DEFAULT DATA
-       ========================================================================= */
-    const STORAGE_KEY = 'shafe3_lak_portal_v3';
+    const STORAGE_KEY = 'shafe3_lak_portal_v4';
 
     const DEFAULT_CATEGORIES = [
       { id: 'c1', name: 'المصاحف والتفاسير', group: 'القرآن', icon: '📖', desc: 'مصحف التجويد والتفسير الميسر وكتب علوم القرآن.' },
@@ -822,24 +866,48 @@
     ];
 
     const DEFAULT_PROPHETS = [
-      { name: 'آدم عليه السلام', summary: 'أبو البشر وخليفة الله في الأرض، علّمه الله الأسماء كلها، وتاب عليه فكان من المجتبين.', lesson: 'المبادرة بالتوبة الصادقة والرجوع إلى الله عند الخطأ.' },
-      { name: 'إدريس عليه السلام', summary: 'نبي كريم وصفه الله بالصدق والصبر، ورفعه مكاناً علياً.', lesson: 'الاستقامة على الطاعة والرفعة بالعلم والعمل الصالح.' },
-      { name: 'نوح عليه السلام', summary: 'دعا قومه ألف سنة إلا خمسين عاماً بصبر عظيم وبنى السفينة بأمر الله.', lesson: 'الثبات على الحق والصبر الطويل في الدعوة إلى الله.' },
-      { name: 'هود عليه السلام', summary: 'أُرسل إلى قوم عاد يدعوهم لعبادة الله وحده وشكر نعمه.', lesson: 'شكر النعم وعدم الاغترار بالقوة والعمارة.' },
-      { name: 'صالح عليه السلام', summary: 'أُرسل إلى ثمود وكانت آيتهم الناقة المباركة.', lesson: 'تعظيم شعائر الله وحرمة الاعتداء على ما جعله الله آية.' },
-      { name: 'إبراهيم عليه السلام', summary: 'خليل الرحمن وباني الكعبة المشرفة، صبر على الابتلاءات وصدّق الرؤيا.', lesson: 'التوكل الكامل على الله وتسليم الأمر له في الشدائد.' },
-      { name: 'لوط عليه السلام', summary: 'نبي كريم دعا قومه إلى العفة والاستقامة ونجّاه الله وأهله.', lesson: 'الأمر بالمعروف والنهي عن المنكر وحفظ الفطرة.' },
-      { name: 'إسماعيل عليه السلام', summary: 'الغلام الحليم الذي شارك أباه إبراهيم في رفع قواعد البيت الحرام.', lesson: 'بر الوالدين والطاعة واللين في القول والعمل.' },
-      { name: 'إسحاق ويعقوب عليهما السلام', summary: 'نبيان كريمان من ذرية إبراهيم، عُرف يعقوب بحسن الظن بالله والصبر الجميل.', lesson: 'الصبر الجميل وعدم اليأس من روح الله.' },
-      { name: 'يوسف عليه السلام', summary: 'صبر على الجب والسجن حتى مكّنه الله في الأرض بعفته وحكمته.', lesson: 'العفة والأمانة وحسن التدبير والعفو عند المقدرة.' },
-      { name: 'أيوب عليه السلام', summary: 'ضُرب به المثل في الصبر على المرض وفقد المال والولد حتى فرّج الله عنه.', lesson: 'الرضا بقضاء الله والدعاء بقلب منيب.' },
-      { name: 'شعيب عليه السلام', summary: 'نبي أهل مدين، دعا إلى إيفاء الكيل والميزان والإصلاح.', lesson: 'الأمانة في المعاملات المالية والصدق في البيع والشراء.' },
-      { name: 'موسى وهارون عليهما السلام', summary: 'كليم الله موسى وأخوه هارون، واجها الطغيان وأخرج الله بهما بني إسرائيل.', lesson: 'نصرة الحق والاعتماد على الله أمام الباطل.' },
-      { name: 'داود وسليمان عليهما السلام', summary: 'جمع الله لداود النبوة والملك، ولسليمان الحكمة والملك الواسع والشكر.', lesson: 'تسخير النعم في طاعة الله والشكر الدائم.' },
-      { name: 'يونس عليه السلام', summary: 'نادى في الظلمات: لا إله إلا أنت سبحانك إني كنت من الظالمين فنجّاه الله.', lesson: 'التسبيح والاستغفار واللجوء إلى الله في الكروب.' },
-      { name: 'زكريا ويحيى عليهما السلام', summary: 'رزق الله زكريا يحيى على الكبر استجابة لدعائه الخفي.', lesson: 'الإلحاح في الدعاء في كل حال.' },
-      { name: 'عيسى عليه السلام', summary: 'كلمة الله وروحه، جاء بالبينات والرحمة والدعوة إلى توحيد الله.', lesson: 'الصدق والبر والرحمة بالناس.' },
-      { name: 'محمد ﷺ', summary: 'خاتم الأنبياء والمرسلين، رحمة للعالمين، أتمّ الله به مكارم الأخلاق والدين.', lesson: 'الاقتداء بالنبي ﷺ في الأخلاق والعبادة والرحمة.' }
+      {
+        id: 'p-adam',
+        name: 'آدم عليه السلام',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        summary: 'أبو البشر وخليفة الله في الأرض، علّمه الله الأسماء كلها، وتاب عليه فكان من المجتبين.',
+        lesson: 'المبادرة بالتوبة الصادقة والرجوع إلى الله عند الخطأ.'
+      },
+      {
+        id: 'p-nuh',
+        name: 'نوح عليه السلام',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        summary: 'دعا قومه ألف سنة إلا خمسين عاماً بصبر عظيم وبنى السفينة بأمر الله.',
+        lesson: 'الثبات على الحق والصبر الطويل في الدعوة إلى الله.'
+      },
+      {
+        id: 'p-ibrahim',
+        name: 'إبراهيم عليه السلام',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        summary: 'خليل الرحمن وباني الكعبة المشرفة، صبر على الابتلاءات وصدّق الرؤيا.',
+        lesson: 'التوكل الكامل على الله وتسليم الأمر له في الشدائد.'
+      },
+      {
+        id: 'p-yusuf',
+        name: 'يوسف عليه السلام',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+        summary: 'صبر على الجب والسجن حتى مكّنه الله في الأرض بعفته وحكمته.',
+        lesson: 'العفة والأمانة وحسن التدبير والعفو عند المقدرة.'
+      },
+      {
+        id: 'p-musa',
+        name: 'موسى عليه السلام',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        summary: 'كليم الله موسى وأخوه هارون، واجها الطغيان وأخرج الله بهما بني إسرائيل.',
+        lesson: 'نصرة الحق والاعتماد على الله أمام الباطل.'
+      },
+      {
+        id: 'p-muhammad',
+        name: 'محمد ﷺ',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+        summary: 'خاتم الأنبياء والمرسلين، رحمة للعالمين، أتمّ الله به مكارم الأخلاق والدين.',
+        lesson: 'الاقتداء بالنبي ﷺ في الأخلاق والعبادة والرحمة.'
+      }
     ];
 
     const DEFAULT_AMGAD_VIDEOS = [
@@ -889,12 +957,12 @@
     ];
 
     const RECITERS = [
-      { id: 'afs', name: 'مشاري راشد العفاسي', baseUrl: 'https://server8.mp3quran.net/afs/' },
-      { id: 'maher', name: 'ماهر المعيقلي', baseUrl: 'https://server12.mp3quran.net/maher/' },
-      { id: 'minsh', name: 'محمد صديق المنشاوي', baseUrl: 'https://server10.mp3quran.net/minsh/' },
-      { id: 'husr', name: 'محمود خليل الحصري', baseUrl: 'https://server13.mp3quran.net/husr/' },
-      { id: 'basit', name: 'عبد الباسط عبد الصمد', baseUrl: 'https://server7.mp3quran.net/basit/' },
-      { id: 'sudais', name: 'عبد الرحمن السديس', baseUrl: 'https://server11.mp3quran.net/sds/' }
+      { id: 'afs', name: 'مشاري راشد العفاسي', mirrors: ['https://server8.mp3quran.net/afs/', 'https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/'] },
+      { id: 'maher', name: 'ماهر المعيقلي', mirrors: ['https://server12.mp3quran.net/maher/', 'https://download.quranicaudio.com/quran/maher_al_muaiqly/'] },
+      { id: 'minsh', name: 'محمد صديق المنشاوي', mirrors: ['https://server10.mp3quran.net/minsh/', 'https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshawee/'] },
+      { id: 'husr', name: 'محمود خليل الحصري', mirrors: ['https://server13.mp3quran.net/husr/', 'https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree_iza3a/'] },
+      { id: 'basit', name: 'عبد الباسط عبد الصمد', mirrors: ['https://server7.mp3quran.net/basit/', 'https://download.quranicaudio.com/quran/abdul_baasit_murattal/'] },
+      { id: 'sudais', name: 'عبد الرحمن السديس', mirrors: ['https://server11.mp3quran.net/sds/', 'https://download.quranicaudio.com/quran/abdurrahmaan_as-sudais/'] }
     ];
 
     const SURAHS = [
@@ -932,7 +1000,8 @@
       supportTickets: [],
       tasbihStyle: 'wooden',
       tasbihPhraseIdx: 0,
-      tasbihCount: 0
+      tasbihCount: 0,
+      selectedProphetId: DEFAULT_PROPHETS[0].id
     };
 
     function loadPersistedState() {
@@ -949,9 +1018,7 @@
         if (Array.isArray(parsed.notifications)) appState.notifications = parsed.notifications;
         if (Array.isArray(parsed.supportTickets)) appState.supportTickets = parsed.supportTickets;
         if (parsed.tasbihStyle) appState.tasbihStyle = parsed.tasbihStyle;
-      } catch (_) {
-        // Ignore storage read errors
-      }
+      } catch (_) {}
     }
 
     function savePersistedState() {
@@ -970,14 +1037,9 @@
             tasbihStyle: appState.tasbihStyle
           })
         );
-      } catch (_) {
-        // Ignore storage write errors
-      }
+      } catch (_) {}
     }
 
-    /* =========================================================================
-       THEME TOGGLE (DARK & EYE-FRIENDLY WARM LIGHT)
-       ========================================================================= */
     function applyTheme(theme) {
       appState.theme = theme === 'light' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', appState.theme);
@@ -991,15 +1053,11 @@
       applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
     }
 
-    /* =========================================================================
-       LOGIN GATE
-       ========================================================================= */
     function handleLoginSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('userNameInput').value.trim();
       const phone = document.getElementById('userPhoneInput').value.trim();
       if (!name || !phone) return;
-
       appState.user = { name, phone };
       savePersistedState();
       revealMainApp();
@@ -1015,9 +1073,6 @@
       resizeGameCanvas();
     }
 
-    /* =========================================================================
-       TOAST & NAVIGATION
-       ========================================================================= */
     function showToast(msg) {
       const container = document.getElementById('toastContainer');
       const div = document.createElement('div');
@@ -1060,9 +1115,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* =========================================================================
-       SECRET SEARCH ADMIN ACCESS (Hidden code typed in search opens Admin)
-       ========================================================================= */
     function handleGlobalSearchInput(val) {
       const clean = (val || '').trim();
       if (clean === SECRET_ADMIN_CODE) {
@@ -1082,7 +1134,7 @@
     }
 
     /* =========================================================================
-       PRAYER TIMES & ADHAN
+       PRAYERS & ADHAN
        ========================================================================= */
     function getPrayersForGov(gov, now = new Date()) {
       const start = new Date(now.getFullYear(), 0, 0);
@@ -1168,7 +1220,6 @@
       const prayers = getPrayersForGov(gov, now);
       const secNow = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
 
-      // Trigger Adhan on matching prayer minute (excluding sunrise)
       for (const p of prayers) {
         if (p.key === 'sunrise') continue;
         const pNorm = ((Math.round(p.min) % 1440) + 1440) % 1440;
@@ -1223,13 +1274,12 @@
     }
 
     /* =========================================================================
-       AMER GAME: FULL PLAYER CONTROL, REALISTIC CHARACTER, 1 PT/BLOCK,
-       DUA ON BLOCK CLICK, REALISTIC HARAM & KAABA AT 1,000 POINTS
+       AMER GAME
        ========================================================================= */
     const TARGET_HARAM_POINTS = 1000;
     const game = {
       score: 0,
-      mode: 'platforms', // 'platforms' | 'choice' | 'haram'
+      mode: 'platforms',
       journey: 'umrah',
       triggered1000: false,
       amer: {
@@ -1371,12 +1421,6 @@
       if (pressed) game.amer.facing = dir;
     }
 
-    function nudgeAmer(dir) {
-      if (game.mode !== 'platforms') return;
-      game.amer.facing = dir;
-      game.amer.vx = dir * 240;
-    }
-
     function jumpAmer() {
       if (game.mode !== 'platforms') return;
       if (game.amer.onGround || Math.abs(game.amer.vy) < 2) {
@@ -1501,19 +1545,16 @@
       }
     }
 
-    // Realistic human character rendering for Amer (head, hair, ears, expressive face, shaded tunic/arms/legs)
     function drawRealisticAmer(x, y, w, h, walkPhase = 0, facing = 1) {
       const cx = x + w / 2;
       const legSwing = Math.sin(walkPhase) * 6;
 
       gCtx.save();
-      // Ground contact shadow
       gCtx.fillStyle = 'rgba(0, 0, 0, 0.28)';
       gCtx.beginPath();
       gCtx.ellipse(cx, y + h, 14, 4.5, 0, 0, Math.PI * 2);
       gCtx.fill();
 
-      // Left & Right Legs with realistic movement
       gCtx.strokeStyle = '#1e293b';
       gCtx.lineWidth = 5;
       gCtx.lineCap = 'round';
@@ -1524,14 +1565,12 @@
       gCtx.lineTo(cx + 5 + legSwing, y + h - 2);
       gCtx.stroke();
 
-      // Shoes
       gCtx.fillStyle = '#3f2e21';
       gCtx.beginPath();
       gCtx.ellipse(cx - 5 - legSwing, y + h - 1, 5.5, 2.8, 0, 0, Math.PI * 2);
       gCtx.ellipse(cx + 5 + legSwing, y + h - 1, 5.5, 2.8, 0, 0, Math.PI * 2);
       gCtx.fill();
 
-      // Shaded Tunic / Thobe Body
       const bodyGrad = gCtx.createLinearGradient(cx - 13, y + 18, cx + 13, y + h - 14);
       bodyGrad.addColorStop(0, '#ffffff');
       bodyGrad.addColorStop(1, '#d8dee4');
@@ -1543,7 +1582,6 @@
       gCtx.fill();
       gCtx.stroke();
 
-      // Collar & gold trim
       gCtx.strokeStyle = '#c5922b';
       gCtx.lineWidth = 1.6;
       gCtx.beginPath();
@@ -1552,7 +1590,6 @@
       gCtx.lineTo(cx + 5, y + 18);
       gCtx.stroke();
 
-      // Arms
       gCtx.strokeStyle = '#e6b88a';
       gCtx.lineWidth = 4.5;
       gCtx.beginPath();
@@ -1562,7 +1599,6 @@
       gCtx.lineTo(cx + 16, y + 33 - legSwing * 0.4);
       gCtx.stroke();
 
-      // Realistic Head with skin gradient, ears, eyebrows, eyes, nose & smile
       const headY = y + 10;
       const headGrad = gCtx.createRadialGradient(cx - 3, headY - 3, 2, cx, headY, 11);
       headGrad.addColorStop(0, '#f7cfa5');
@@ -1579,13 +1615,11 @@
       gCtx.arc(cx, headY, 10, 0, Math.PI * 2);
       gCtx.fill();
 
-      // Hair crown
       gCtx.fillStyle = '#241b14';
       gCtx.beginPath();
       gCtx.arc(cx, headY - 2, 10.2, Math.PI * 1.05, Math.PI * 1.95);
       gCtx.fill();
 
-      // Eyebrows & Eyes shifted subtly by facing direction
       const lookShift = facing * 1.3;
       gCtx.strokeStyle = '#241b14';
       gCtx.lineWidth = 1.3;
@@ -1602,14 +1636,12 @@
       gCtx.arc(cx + 4 + lookShift, headY + 0.5, 1.5, 0, Math.PI * 2);
       gCtx.fill();
 
-      // Subtle nose & warm smile
       gCtx.strokeStyle = '#9c663c';
       gCtx.lineWidth = 1.2;
       gCtx.beginPath();
       gCtx.arc(cx + lookShift * 0.6, headY + 3.5, 3.2, 0.15 * Math.PI, 0.85 * Math.PI);
       gCtx.stroke();
 
-      // Name label above Amer
       gCtx.font = 'bold 11px Cairo, sans-serif';
       gCtx.textAlign = 'center';
       gCtx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent-gold-soft').trim() || '#f2d382';
@@ -1633,13 +1665,11 @@
       gCtx.fillStyle = bgGrad;
       gCtx.fillRect(0, 0, w, h);
 
-      // Ground
       gCtx.fillStyle = groundCol;
       gCtx.fillRect(0, groundY, w, h - groundY);
       gCtx.fillStyle = goldCol;
       gCtx.fillRect(0, groundY, w, 3);
 
-      // Blocks (show only block number/badge, NO dhikr text on the block; clicking shows Dua in box below)
       for (const b of game.blocks) {
         gCtx.save();
         gCtx.fillStyle = b.flash > 0 ? '#15805d' : blockCol;
@@ -1661,12 +1691,10 @@
       drawRealisticAmer(game.amer.x, game.amer.y, game.amer.w, game.amer.h, game.amer.walkPhase, game.amer.facing);
     }
 
-    // Detailed Haram courtyard, colonnade arches, Hijr Ismail arc, Maqam Ibrahim & Kaaba
     function drawRealisticHaramScene(w, h) {
       const cx = w / 2;
       const cy = h * 0.58;
 
-      // Sky & Haram courtyard
       const sky = gCtx.createLinearGradient(0, 0, 0, h);
       sky.addColorStop(0, '#091824');
       sky.addColorStop(0.55, '#132e3c');
@@ -1674,13 +1702,11 @@
       gCtx.fillStyle = sky;
       gCtx.fillRect(0, 0, w, h);
 
-      // Haram colonnade gallery in background
       gCtx.fillStyle = '#ece3d0';
       gCtx.fillRect(0, h * 0.14, w, h * 0.22);
       gCtx.fillStyle = '#c9b796';
       gCtx.fillRect(0, h * 0.13, w, 8);
 
-      // Arches along the gallery
       const archCount = Math.max(6, Math.floor(w / 95));
       const archSpan = w / archCount;
       for (let i = 0; i < archCount; i++) {
@@ -1695,7 +1721,6 @@
         gCtx.fill();
       }
 
-      // Mataf white marble courtyard
       gCtx.fillStyle = '#ede4d3';
       gCtx.beginPath();
       gCtx.ellipse(cx, cy + 8, Math.min(w * 0.46, 360), Math.min(h * 0.34, 145), 0, 0, Math.PI * 2);
@@ -1704,7 +1729,6 @@
       gCtx.lineWidth = 2;
       gCtx.stroke();
 
-      // Concentric tawaf guide lines
       gCtx.strokeStyle = 'rgba(140, 105, 40, 0.24)';
       gCtx.lineWidth = 1.2;
       for (const [rx, ry] of [
@@ -1717,7 +1741,6 @@
         gCtx.stroke();
       }
 
-      // Top banner
       gCtx.fillStyle = 'rgba(7, 18, 27, 0.82)';
       gCtx.beginPath();
       gCtx.roundRect(cx - 185, 10, 370, 36, 12);
@@ -1732,7 +1755,6 @@
         28
       );
 
-      // Walkers (other pilgrims + Amer) depth-sorted
       const walkers = game.pilgrims.map((p) => ({
         amer: false,
         x: cx + Math.cos(p.angle) * p.rx,
@@ -1753,13 +1775,11 @@
         }
       }
 
-      // Kaaba Al-Musharrafah with 3D-like Kiswah facets, gold Hizam, door & Hijr Ismail marble arc
       const kw = 82;
       const kh = 82;
       const kx = cx - kw / 2;
       const ky = cy - kh + 14;
 
-      // Hijr Ismail (Hatim) semi-circular marble wall on north-west side
       gCtx.save();
       gCtx.strokeStyle = '#f8f5ee';
       gCtx.lineWidth = 7;
@@ -1768,13 +1788,11 @@
       gCtx.stroke();
       gCtx.restore();
 
-      // Kaaba shadow
       gCtx.fillStyle = 'rgba(0, 0, 0, 0.35)';
       gCtx.beginPath();
       gCtx.ellipse(cx, cy + 16, 48, 15, 0, 0, Math.PI * 2);
       gCtx.fill();
 
-      // Main black Kiswah body
       gCtx.fillStyle = '#111418';
       gCtx.strokeStyle = '#e5b84b';
       gCtx.lineWidth = 2;
@@ -1783,7 +1801,6 @@
       gCtx.fill();
       gCtx.stroke();
 
-      // Subtle Kiswah embroidery grid
       gCtx.strokeStyle = 'rgba(229, 184, 75, 0.16)';
       gCtx.lineWidth = 1;
       for (let gx = kx + 14; gx < kx + kw - 8; gx += 14) {
@@ -1793,11 +1810,9 @@
         gCtx.stroke();
       }
 
-      // Gold Hizam band
       gCtx.fillStyle = '#e5b84b';
       gCtx.fillRect(kx + 2, ky + 20, kw - 4, 9);
 
-      // Door of the Kaaba (Bab Al-Kaaba)
       gCtx.fillStyle = '#c89628';
       gCtx.strokeStyle = '#f5d787';
       gCtx.lineWidth = 1.2;
@@ -1845,15 +1860,33 @@
     }
 
     /* =========================================================================
-       QURAN RECITERS & RADIO
+       QURAN RECITERS (ALL WORKING WITH MIRROR FALLBACK) & RADIO
        ========================================================================= */
+    let activeReciterMirrorIdx = 0;
+
     function initQuranUI() {
       document.getElementById('reciterSelect').innerHTML = RECITERS.map((r) => `<option value="${r.id}">${r.name}</option>`).join('');
       document.getElementById('surahSelect').innerHTML = SURAHS.map((s) => `<option value="${s.num}">${s.num} - ${s.name}</option>`).join('');
       updateQuranSelection();
+
+      const mainAudio = document.getElementById('mainAudioPlayer');
+      mainAudio.addEventListener('error', () => {
+        const rec = RECITERS.find((r) => r.id === document.getElementById('reciterSelect').value) || RECITERS[0];
+        const sur = SURAHS.find((s) => s.num === document.getElementById('surahSelect').value) || SURAHS[0];
+        activeReciterMirrorIdx += 1;
+        if (activeReciterMirrorIdx < rec.mirrors.length) {
+          mainAudio.src = `${rec.mirrors[activeReciterMirrorIdx]}${sur.num}.mp3`;
+          mainAudio.play().catch(() => {});
+          document.getElementById('quranPlayerStatus').textContent = `جاري التحويل لخادم بديل: ${rec.name} — سورة ${sur.name}`;
+        } else {
+          playGentleTone(528, 0.25);
+          document.getElementById('quranPlayerStatus').textContent = `تعذر الوصول للملف الصوتي لـ ${rec.name} حالياً`;
+        }
+      });
     }
 
     function updateQuranSelection() {
+      activeReciterMirrorIdx = 0;
       const rId = document.getElementById('reciterSelect').value;
       const sNum = document.getElementById('surahSelect').value;
       const rec = RECITERS.find((r) => r.id === rId) || RECITERS[0];
@@ -1863,6 +1896,7 @@
     }
 
     function playQuranRecitation() {
+      activeReciterMirrorIdx = 0;
       const rId = document.getElementById('reciterSelect').value;
       const sNum = document.getElementById('surahSelect').value;
       const rec = RECITERS.find((r) => r.id === rId) || RECITERS[0];
@@ -1870,23 +1904,26 @@
 
       stopAdhanAudio();
       const audio = document.getElementById('mainAudioPlayer');
-      audio.src = `${rec.baseUrl}${sur.num}.mp3`;
-      audio.play().catch(() => {
-        playGentleTone(528, 0.25);
-        showToast('تعذر الاتصال بالخادم الصوتي حالياً');
-      });
+      audio.src = `${rec.mirrors[0]}${sur.num}.mp3`;
       document.getElementById('quranPlayerStatus').textContent = `جاري التشغيل: ${rec.name} — سورة ${sur.name}`;
+      audio.play().catch(() => {
+        if (rec.mirrors.length > 1) {
+          activeReciterMirrorIdx = 1;
+          audio.src = `${rec.mirrors[1]}${sur.num}.mp3`;
+          audio.play().catch(() => playGentleTone(528, 0.25));
+        }
+      });
     }
 
     function playQuranRadioStream() {
       stopAdhanAudio();
       const audio = document.getElementById('mainAudioPlayer');
       audio.src = 'https://n01.radiojar.com/8s5u5tpdtwzuv';
+      document.getElementById('quranPlayerStatus').textContent = 'جاري بث إذاعة القرآن الكريم';
       audio.play().catch(() => {
         audio.src = 'https://server8.mp3quran.net/afs/001.mp3';
         audio.play().catch(() => playGentleTone(528, 0.25));
       });
-      document.getElementById('quranPlayerStatus').textContent = 'جاري بث إذاعة القرآن الكريم';
     }
 
     function stopAllAudio() {
@@ -1905,13 +1942,13 @@
     }
 
     /* =========================================================================
-       MULTI-APPEARANCE TASBIH
+       DIGITAL BEAD TASBIH (سبحة رقمية بالخرز)
        ========================================================================= */
     const TASBIH_THEMES = {
-      wooden: { label: 'خشبية', beadBg: '#8c5828', beadBorder: '#e5b84b' },
-      emerald: { label: 'زمردية', beadBg: '#126e54', beadBorder: '#6ee7b7' },
-      gold: { label: 'ذهبية', beadBg: '#c5922b', beadBorder: '#fef08a' },
-      minimal: { label: 'هادئة', beadBg: '#475569', beadBorder: '#cbd5e1' }
+      wooden: { label: 'خرز خشبي', beadBg: '#8c5828', beadBorder: '#e5b84b' },
+      emerald: { label: 'خرز زمردي', beadBg: '#126e54', beadBorder: '#6ee7b7' },
+      gold: { label: 'خرز ذهبي', beadBg: '#c5922b', beadBorder: '#fef08a' },
+      minimal: { label: 'خرز هادئ', beadBg: '#475569', beadBorder: '#cbd5e1' }
     };
 
     function initTasbihUI() {
@@ -1947,29 +1984,64 @@
 
     function applyTasbihAppearance() {
       const st = TASBIH_THEMES[appState.tasbihStyle] || TASBIH_THEMES.wooden;
-      const activeBead = appState.tasbihCount % 7;
-      document.getElementById('tasbihBeadsRow').innerHTML = Array.from({ length: 7 }, (_, i) => {
-        const lit = i === activeBead;
-        return `<span class="inline-block rounded-full transition-transform ${lit ? 'scale-125' : 'opacity-75'}" style="width: 18px; height: 18px; background: ${st.beadBg}; border: 2px solid ${st.beadBorder};"></span>`;
+      const badge = document.getElementById('tasbihStyleBadge');
+      if (badge) badge.textContent = `نمط: ${st.label}`;
+
+      const lapSize = 33;
+      const lapNum = Math.floor(appState.tasbihCount / lapSize);
+      const beadInLap = appState.tasbihCount % lapSize;
+      const visibleBeads = 9;
+      const activeSlot = appState.tasbihCount % visibleBeads;
+
+      const lapEl = document.getElementById('tasbihLapText');
+      if (lapEl) lapEl.textContent = `الدورة: ${lapNum} • الخرزة: ${beadInLap} / ${lapSize}`;
+
+      document.getElementById('tasbihBeadsRow').innerHTML = Array.from({ length: visibleBeads }, (_, i) => {
+        const isPassed = i <= activeSlot && appState.tasbihCount > 0;
+        const isCurrent = i === activeSlot;
+        return `<span class="tasbih-bead ${isCurrent ? 'scale-125' : ''}" style="background: ${st.beadBg}; border: 2px solid ${st.beadBorder}; opacity: ${isPassed ? '1' : '0.45'};"></span>`;
       }).join('');
     }
 
     /* =========================================================================
-       PROPHETS STORIES, AMGAD SAMIR VIDEOS & CATEGORIES
+       PROPHETS STORIES WITH VIDEO, AMGAD SAMIR VIDEOS & CATEGORIES
        ========================================================================= */
+    function selectProphetStory(prophetId, shouldPlay = true) {
+      const p = DEFAULT_PROPHETS.find((item) => item.id === prophetId) || DEFAULT_PROPHETS[0];
+      appState.selectedProphetId = p.id;
+      document.getElementById('activeProphetTitle').textContent = p.name;
+      document.getElementById('activeProphetStoryText').textContent = p.summary;
+      document.getElementById('activeProphetLessonText').textContent = `من الدروس المستفادة: ${p.lesson}`;
+
+      const vid = document.getElementById('prophetStoryVideo');
+      if (vid) {
+        vid.src = p.videoUrl;
+        if (shouldPlay) {
+          vid.play().catch(() => {});
+        }
+      }
+      renderProphetsList();
+    }
+
     function renderProphetsList() {
       const q = (document.getElementById('prophetSearchInput')?.value || '').trim();
       const list = DEFAULT_PROPHETS.filter((p) => !q || p.name.includes(q) || p.summary.includes(q));
       document.getElementById('prophetsGrid').innerHTML = list
-        .map(
-          (p) => `
-          <article class="app-surface-strong rounded-2xl p-4 space-y-2">
-            <h3 class="font-quran text-xl font-bold text-accent-gold">${p.name}</h3>
-            <p class="text-xs sm:text-sm text-sub leading-relaxed">${p.summary}</p>
-            <p class="text-xs text-accent-emerald font-bold pt-1">الفائدة: ${p.lesson}</p>
-          </article>
-        `
-        )
+        .map((p) => {
+          const active = p.id === appState.selectedProphetId;
+          return `
+            <article class="rounded-2xl p-4 space-y-2.5 ${active ? 'app-card-gold' : 'app-surface-strong'}">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-quran text-xl font-bold text-accent-gold">${p.name}</h3>
+                <button type="button" onclick="selectProphetStory('${p.id}', true)" class="action-btn rounded-xl px-3 py-1.5 text-xs font-extrabold" style="background: linear-gradient(to left, #d9a438, #f2d382); color: #0b1720;">
+                  ▶ تشغيل الفيديو
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-sub leading-relaxed">${p.summary}</p>
+              <p class="text-xs text-accent-emerald font-bold pt-1">الفائدة: ${p.lesson}</p>
+            </article>
+          `;
+        })
         .join('');
     }
 
@@ -2029,7 +2101,6 @@
         )
         .join('');
 
-      // Category Icons Bar in Footer
       const footerBar = document.getElementById('footerCategoryIconsBar');
       footerBar.innerHTML = '';
       appState.categories.forEach((c) => {
@@ -2057,7 +2128,7 @@
     }
 
     /* =========================================================================
-       NOTIFICATIONS & SUPPORT ("كلم الدعم")
+       NOTIFICATIONS, SUPPORT & ADMIN PANEL
        ========================================================================= */
     function pushNotification(title, body) {
       appState.notifications.unshift({
@@ -2136,9 +2207,6 @@
       if (appState.adminUnlocked) renderAdminPanel();
     }
 
-    /* =========================================================================
-       ADMIN PANEL ACTIONS
-       ========================================================================= */
     function adminSendNotification(e) {
       e.preventDefault();
       const title = document.getElementById('adminNotifTitle').value.trim();
@@ -2224,7 +2292,7 @@
     }
 
     /* =========================================================================
-       SUBTLE WEB AUDIO HELPER, STARS, DATES & INITIALIZATION
+       WEB AUDIO HELPER, STARS, DATES & INITIALIZATION
        ========================================================================= */
     function playGentleTone(freq = 528, duration = 0.2) {
       try {
@@ -2241,9 +2309,7 @@
         gain.connect(ctxA.destination);
         osc.start();
         osc.stop(ctxA.currentTime + duration + 0.02);
-      } catch (_) {
-        // Ignore audio restrictions
-      }
+      } catch (_) {}
     }
 
     function populateStars() {
@@ -2291,6 +2357,7 @@
       initQuranUI();
       initTasbihUI();
       initHaramCrowd();
+      selectProphetStory(DEFAULT_PROPHETS[0].id, false);
       renderProphetsList();
       renderAmgadVideos();
       renderCategoriesAndFooterIcons();
