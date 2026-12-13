@@ -1,1164 +1,1820 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charSet="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <link rel="stylesheet" href="/assets/styles-Da5_Ra8s.css" data-precedence="default"/>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" data-precedence="default"/>
-  <title id="shafePageTitle">الشافع لك — المصحف والأذكار ومواقيت الصلاة</title>
-  <meta name="description" content="المصحف الشريف بأصوات القراء، مواقيت الصلاة والأذان لمحافظات مصر، الأذكار والأدعية، السبحة، التقويم الهجري وركن الأطفال."/>
-  <meta property="og:title" content="الشافع لك"/>
-  <meta property="og:description" content="المصحف الشريف، مواقيت الصلاة، الأذكار، الأدعية، السبحة وركن الأطفال في مكان واحد."/>
-  <meta property="og:type" content="website"/>
-  <meta name="twitter:card" content="summary"/>
-  <link rel="modulepreload" href="/assets/index-By5XkEzf.js"/>
-  <link rel="modulepreload" href="/assets/utils-B0yn7Qz3.js"/>
-  <link rel="modulepreload" href="/assets/link-Bb9c-6BM.js"/>
-  <link rel="modulepreload" href="/assets/useRouter-vT95QXqy.js"/>
-  <link rel="modulepreload" href="/assets/routes-DU574uYl.js"/>
-  <link rel="modulepreload" href="/assets/skeleton-BAoG-PG1.js"/>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشافع لك | مواقيت الصلاة، لعبة عامر وإذاعة القرآن الكريم</title>
+  <meta name="description" content="قرآن، أذكار، أدعية، مواقيت الصلاة لجميع محافظات مصر، لعبة عامر للأذكار ورحلة العمرة والحج، وإذاعة القرآن الكريم" />
+  <meta property="og:title" content="الشافع لك" />
+  <meta property="og:description" content="قرآن، أذكار، أدعية، مواقيت الصلاة لجميع محافظات مصر، لعبة عامر وإذاعة القرآن الكريم" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="الشافع لك" />
+  <meta name="twitter:description" content="قرآن، أذكار، أدعية، مواقيت الصلاة لجميع محافظات مصر، لعبة عامر وإذاعة القرآن الكريم" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
   <script>
-    try {
-      var s = JSON.parse(localStorage.getItem('shafie-settings') || '{}');
-      var c = document.documentElement.classList;
-      if (s.theme === 'dark') c.add('dark');
-      var m = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { month: 'numeric', timeZone: 'Africa/Cairo' }).format(new Date());
-      if (s.ramadanPreview || m === '9') c.add('ramadan');
-    } catch (e) {}
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+            quran: ['Amiri', 'Georgia', 'serif'],
+          },
+          colors: {
+            gold: {
+              DEFAULT: '#e5b84b',
+              soft: '#f5d787',
+              deep: '#b4831e',
+            },
+            night: {
+              950: '#050c12',
+              900: '#091620',
+              850: '#0d202e',
+              800: '#132c3e',
+            },
+            emeraldDeep: '#0c3b32',
+          },
+        },
+      },
+    };
   </script>
+
   <style>
-    .shafe-ext-section {
-      margin-top: 1.25rem;
-      border-radius: 1rem;
-      border: 1px solid var(--border, currentColor);
-      background: var(--card, rgba(255, 255, 255, 0.03));
-      color: var(--card-foreground, inherit);
-      padding: 1rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    }
-    .shafe-ext-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .shafe-ext-title {
-      font-weight: 800;
-      font-size: 1rem;
-      margin: 0;
-    }
-    .shafe-ext-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 9999px;
-      background: var(--accent, rgba(217, 183, 107, 0.16));
-      color: var(--accent-foreground, var(--gold, #d9b76b));
-    }
-    .shafe-ext-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.75rem;
-    }
-    .shafe-ext-tab {
-      border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
-      background: transparent;
-      color: inherit;
-      border-radius: 0.75rem;
-      padding: 0.4rem 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .shafe-ext-tab.active {
-      background: var(--primary, var(--gold, #d9b76b));
-      color: var(--primary-foreground, #071827);
-      border-color: transparent;
-    }
-    .shafe-ext-search,
-    .shafe-ext-input,
-    .shafe-ext-textarea,
-    .shafe-ext-select {
-      width: 100%;
-      border-radius: 0.75rem;
-      border: 1px solid var(--border, rgba(128, 128, 128, 0.35));
-      background: var(--background, transparent);
-      color: inherit;
-      padding: 0.6rem 0.8rem;
-      font-size: 0.85rem;
-      outline: none;
-      margin-bottom: 0.65rem;
-    }
-    .shafe-ext-list {
-      max-height: 26rem;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      padding-left: 0.2rem;
-    }
-    .shafe-ext-card {
-      border-radius: 0.85rem;
-      border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
-      background: rgba(128, 128, 128, 0.05);
-      padding: 0.8rem;
-      line-height: 1.9;
-    }
-    .shafe-ext-card-title {
-      font-weight: 800;
-      font-size: 0.88rem;
-      margin-bottom: 0.25rem;
-      color: var(--gold, #c69b3b);
-    }
-    .shafe-ext-card-body {
-      font-family: 'Amiri', 'Tajawal', serif;
-      font-size: 1.05rem;
-      line-height: 2;
-      margin: 0;
-    }
-    .shafe-ext-source {
-      display: inline-block;
-      margin-top: 0.4rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.15rem 0.55rem;
-      border-radius: 9999px;
-      background: var(--accent, rgba(217, 183, 107, 0.15));
-      color: var(--accent-foreground, inherit);
-    }
-    .shafe-ext-btn {
-      border: 0;
-      border-radius: 0.75rem;
-      background: var(--primary, var(--gold, #d9b76b));
-      color: var(--primary-foreground, #071827);
-      padding: 0.55rem 0.95rem;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .shafe-ext-btn-outline {
-      border: 1px solid var(--border, rgba(128, 128, 128, 0.35));
-      border-radius: 0.75rem;
-      background: transparent;
-      color: inherit;
-      padding: 0.55rem 0.9rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .shafe-ext-status {
-      margin-top: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 700;
+    :root {
+      --gold-soft: #f5d787;
+      --gold-main: #e5b84b;
     }
 
-    /* لعبة عامر على البلوكات */
-    .amer-game-wrap {
-      border-radius: 0.9rem;
-      border: 1px solid var(--border, rgba(217, 183, 107, 0.35));
-      overflow: hidden;
-      background: linear-gradient(180deg, #0b2236 0%, #10324d 58%, #06131f 100%);
-      color: #f4f0e7;
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: #050c12;
+      color: #f8f5ec;
+      overflow-x: hidden;
     }
-    .amer-game-hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.65rem 0.8rem;
-      background: rgba(7, 24, 39, 0.78);
-      border-bottom: 1px solid rgba(217, 183, 107, 0.25);
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      font-weight: 700;
+
+    .font-quran {
+      font-family: 'Amiri', Georgia, serif;
     }
-    .amer-dhikr-banner {
-      padding: 0.65rem 0.85rem;
-      background: rgba(217, 183, 107, 0.14);
-      border-bottom: 1px solid rgba(217, 183, 107, 0.25);
-      text-align: center;
-      font-family: 'Amiri', 'Tajawal', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #f4d99a;
+
+    /* Night sky & Islamic geometric motif */
+    .sky-night {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(229, 184, 75, 0.14), transparent 36%),
+        radial-gradient(circle at 18% 78%, rgba(20, 118, 99, 0.2), transparent 45%),
+        linear-gradient(180deg, #050d14 0%, #091824 55%, #061018 100%);
     }
-    .amer-canvas {
+
+    .islamic-pattern {
+      background-image:
+        radial-gradient(rgba(229, 184, 75, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(229, 184, 75, 0.05) 1px, #050c12 1px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      opacity: 0.65;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+
+    .twinkle {
+      animation: twinkle 3.2s infinite ease-in-out;
+    }
+
+    .glass-card {
+      background: rgba(11, 27, 39, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 184, 75, 0.22);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(145deg, rgba(24, 52, 46, 0.85), rgba(10, 24, 35, 0.92));
+      border: 1px solid rgba(229, 184, 75, 0.38);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Game canvas styling */
+    #amerGameCanvas {
       display: block;
       width: 100%;
-      height: 290px;
-      touch-action: none;
-    }
-    .amer-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.65rem;
-      background: rgba(7, 24, 39, 0.78);
-      flex-wrap: wrap;
+      height: 100%;
+      touch-action: manipulation;
+      cursor: pointer;
     }
 
-    /* بانر الرسائل الجماعية الفورية */
-    .shafe-broadcast-banner {
-      display: none;
-      margin-bottom: 1rem;
-      border-radius: 0.9rem;
-      border: 1.5px solid var(--gold, #d9b76b);
-      background: rgba(217, 183, 107, 0.16);
-      padding: 0.75rem 0.95rem;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-    .shafe-broadcast-banner.show {
-      display: flex;
+    .game-btn {
+      transition: transform 0.14s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
-    /* شبكة إعدادات التفاصيل */
-    .shafe-settings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.65rem;
-    }
-    .shafe-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
-      border-radius: 0.75rem;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+    .game-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(229, 184, 75, 0.24);
     }
 
-    /* فوتر توقيع Develop/AMO */
-    .shafe-amo-footer {
-      margin-top: 1.5rem;
-      margin-bottom: 4.5rem;
-      text-align: center;
-      padding: 0.9rem 1rem;
-      border-top: 1px solid var(--border, rgba(217, 183, 107, 0.25));
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+    .game-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07121b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(229, 184, 75, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(229, 184, 75, 0.55);
     }
   </style>
-  <script defer src="/__l5e/events.1aaeb38f4bee2c20.js" data-artifact-kind="dwl_content_hash" data-artifact-id="2759f346074b8f41bd25abdeb6a354d84bbed98905b195990c2126cfaf22c865" data-commit-sha="c93ffdbdccaa0efb70b059d060d825320dd0318a" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF81azBzNDhzcm1jOWVncncyMGp2OWZjd2hnZCIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiIyNzU5ZjM0NjA3NGI4ZjQxYmQyNWFiZGViNmEzNTRkODRiYmVkOTg5MDViMTk1OTkwYzIxMjZjZmFmMjJjODY1IiwiY29tbWl0X3NoYSI6ImM5M2ZmZGJkY2NhYTBlZmI3MGIwNTlkMDYwZDgyNTMyMGRkMDMxOGEiLCJleHAiOjE3OTk3MTg0MDd9.bKfryaU-UfaKMc9VsUSK7u2vYVyoePUxhokPPatrgR4" data-autocapture="1" data-consent="1"></script>
-  <meta name="twitter:title" content="الشافع لك"/>
-  <meta name="twitter:description" content="المصحف الشريف، مواقيت الصلاة، الأذكار، الأدعية، السبحة وركن الأطفال في مكان واحد."/>
-  <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_5k0s48srmc9egrw20jv9fcwhgd/f2db7c840c7e6f2c21311da6dc753bf8_1797050096539.png"/>
-  <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_5k0s48srmc9egrw20jv9fcwhgd/f2db7c840c7e6f2c21311da6dc753bf8_1797050096539.png"/>
 </head>
-<body>
-  <header class="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md">
-    <div class="mx-auto flex h-14 max-w-2xl items-center justify-between gap-2 px-4">
-      <a class="flex min-w-0 items-center gap-2 active" href="/" data-status="active" aria-current="page">
-        <svg viewBox="0 0 64 64" class="h-8 w-8 shrink-0" aria-hidden="true">
-          <rect width="64" height="64" rx="16" fill="var(--brand)"></rect>
-          <path d="M41 14a20 20 0 1 0 9 30.5A16.5 16.5 0 0 1 41 14Z" fill="var(--gold)"></path>
-          <path d="m44 24 1.8 4.2 4.5.4-3.4 3 1 4.4-3.9-2.3-3.9 2.3 1-4.4-3.4-3 4.5-.4Z" fill="var(--hero-foreground)"></path>
-        </svg>
-        <span id="shafeBrandName" class="truncate text-lg font-extrabold text-foreground">الشافع لك</span>
-      </a>
-      <div class="flex shrink-0 items-center gap-1">
-        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9" aria-label="الوضع الليلي">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon h-5 w-5" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
+<body class="min-h-screen text-[#f8f5ec] selection:bg-gold/30 selection:text-gold-soft">
+  <!-- Ambient Night Sky, Stars, Crescent & Mosque Silhouette -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden sky-night" aria-hidden="true">
+    <div class="islamic-pattern absolute inset-0"></div>
+    <div id="starsContainer" class="absolute inset-0"></div>
+    <!-- Crescent Moon -->
+    <div class="absolute left-[8%] top-20 h-14 w-14 sm:h-16 sm:w-16 rounded-full shadow-[-12px_5px_0_0_#f5d787] opacity-85"></div>
+    <!-- Mosque Silhouette -->
+    <svg class="absolute bottom-0 left-0 w-full h-32 sm:h-44 opacity-80" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
+      <g fill="#040b11">
+        <rect x="140" y="40" width="24" height="180"></rect>
+        <path d="M140 40 L152 2 L164 40 Z"></path>
+        <rect x="1036" y="40" width="24" height="180"></rect>
+        <path d="M1036 40 L1048 2 L1060 40 Z"></path>
+        <rect x="290" y="130" width="620" height="90"></rect>
+        <path d="M415 135 Q600 -18 785 135 Z"></path>
+        <path d="M290 135 Q352 72 415 135 Z"></path>
+        <path d="M785 135 Q848 72 910 135 Z"></path>
+        <rect x="597" y="10" width="6" height="36"></rect>
+        <rect x="0" y="192" width="1200" height="28"></rect>
+      </g>
+      <g fill="rgba(229, 184, 75, 0.35)">
+        <path d="M360 220 V182 Q375 162 390 182 V220 Z"></path>
+        <path d="M460 220 V182 Q475 162 490 182 V220 Z"></path>
+        <path d="M560 220 V182 Q575 162 590 182 V220 Z"></path>
+        <path d="M640 220 V182 Q655 162 670 182 V220 Z"></path>
+        <path d="M740 220 V182 Q755 162 770 182 V220 Z"></path>
+        <path d="M840 220 V182 Q855 162 870 182 V220 Z"></path>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Toast / Status Banner (replaces alert/confirm) -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-gold/20 bg-night-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <!-- Brand Identity -->
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-3 text-right group focus:outline-none">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-gold/25 to-emeraldDeep/60 border border-gold/40 shadow-inner">
+          <svg class="h-6 w-6 text-gold-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3a7.5 7.5 0 0 0 7.5 7.5c0 .4-.03.8-.1 1.18A6 6 0 1 1 10.82 3.1c.38-.07.78-.1 1.18-.1Z" />
+            <path d="M17 5l.6 1.4L19 7l-1.4.6L17 9l-.6-1.4L15 7l1.4-.6L17 5Z" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-quran text-2xl font-bold leading-none text-gold-soft group-hover:text-gold transition-colors">
+            الشافع لك
+          </span>
+          <span class="text-xs text-stone-300/85">
+            مواقيت مصر • لعبة عامر • إذاعة القرآن
+          </span>
+        </div>
+      </button>
+
+      <!-- Navigation Tabs -->
+      <nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-bold transition-all bg-gold text-night-950 shadow">
+          الرئيسية
         </button>
-        <button class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&amp;_svg]:pointer-events-none [&amp;_svg]:size-4 [&amp;_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-9 w-9" aria-label="الإعدادات" type="button" aria-haspopup="dialog" aria-expanded="false" data-state="closed">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings2 lucide-settings-2 h-5 w-5" aria-hidden="true"><path d="M14 17H5"></path><path d="M19 7h-9"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg>
+        <button data-tab="prayers" onclick="switchTab('prayers')" class="nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold transition-all text-stone-200 hover:bg-white/10">
+          مواقيت الصلاة
         </button>
-      </div>
+        <button data-tab="game" onclick="switchTab('game')" class="nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold transition-all text-stone-200 hover:bg-white/10 flex items-center gap-1.5">
+          <span>لعبة عامر</span>
+          <span id="navScoreBadge" class="rounded-full bg-gold/20 border border-gold/40 px-2 py-0.5 text-[11px] font-bold text-gold-soft">0</span>
+        </button>
+        <button data-tab="radio" onclick="switchTab('radio')" class="nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold transition-all text-stone-200 hover:bg-white/10 flex items-center gap-1.5">
+          <span>إذاعة القرآن</span>
+          <span id="radioLiveDot" class="hidden h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+        </button>
+        <button data-tab="adhkar" onclick="switchTab('adhkar')" class="nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold transition-all text-stone-200 hover:bg-white/10">
+          الأذكار والأدعية
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="pb-safe-nav mx-auto min-h-[calc(100vh-3.5rem)] w-full max-w-2xl px-4 pt-5">
-    <div id="shafeBroadcastBanner" class="shafe-broadcast-banner" role="alert">
-      <div>
-        <div style="font-weight:800;font-size:0.85rem">📢 رسالة جماعية للمستخدمين</div>
-        <div id="shafeBroadcastText" style="font-size:0.85rem;margin-top:0.2rem"></div>
+  <!-- Main Application Shell -->
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:py-8 space-y-8">
+    <!-- ==================== TAB 1: HOME OVERVIEW ==================== -->
+    <section id="section-home" class="app-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="glass-card-gold rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 rounded-full bg-gold/15 border border-gold/35 px-3.5 py-1 text-xs font-bold text-gold-soft">
+              <span>🌙</span>
+              <span id="hijriDateBadge">التقويم الهجري والميلادي</span>
+            </div>
+            <h1 class="font-quran text-3xl sm:text-5xl font-bold leading-tight text-white">
+              الشافع لك — رفيقك اليومي للذكر والقرآن ومواقيت الصلاة
+            </h1>
+            <p class="text-sm sm:text-base leading-relaxed text-stone-200/90 max-w-2xl">
+              تابع مواقيت الصلاة في جميع محافظات مصر الـ 27 بدقة، واستمع إلى إذاعة القرآن الكريم، وانطلق في <strong class="text-gold-soft">لعبة عامر</strong> للقفز فوق بلوكات الأذكار والأدعية حتى 1,000 نقطة لتبدأ رحلة العمرة أو الحج حول الكعبة المشرفة.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="switchTab('game')" class="game-btn rounded-2xl bg-gradient-to-l from-gold to-gold-soft px-5 py-3 text-sm font-extrabold text-night-950 shadow-lg">
+                🎮 ابدأ لعبة عامر الآن
+              </button>
+              <button type="button" onclick="switchTab('prayers')" class="game-btn rounded-2xl bg-white/10 hover:bg-white/15 border border-gold/30 px-5 py-3 text-sm font-bold text-gold-soft">
+                🕌 مواقيت محافظات مصر
+              </button>
+              <button type="button" onclick="switchTab('radio')" class="game-btn rounded-2xl bg-emeraldDeep/80 hover:bg-emeraldDeep border border-emerald-400/30 px-5 py-3 text-sm font-bold text-emerald-200">
+                📻 إذاعة القرآن الكريم
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Next Prayer & Quick Radio Card -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-night-950/75 border border-gold/25 p-5 space-y-3">
+              <div class="flex items-center justify-between text-xs text-stone-300">
+                <span>المحافظة المختارة: <strong id="homeGovName" class="text-gold-soft">القاهرة</strong></span>
+                <span id="homeLiveClock" class="font-mono text-gold-soft">--:--:--</span>
+              </div>
+              <div class="flex items-baseline justify-between border-t border-white/10 pt-3">
+                <div>
+                  <span class="text-xs text-stone-400 block">الصلاة القادمة</span>
+                  <span id="homeNextPrayerName" class="text-2xl font-extrabold text-gold-soft">الظهر</span>
+                </div>
+                <div class="text-left">
+                  <span class="text-xs text-stone-400 block">المتبقي</span>
+                  <span id="homeNextPrayerCountdown" class="font-mono text-xl font-bold text-emerald-300">--:--:--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-night-950/75 border border-gold/25 p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[11px] text-emerald-300 font-bold block">إذاعة القرآن الكريم</span>
+                <p id="homeRadioStationName" class="text-sm font-bold text-white truncate">إذاعة القرآن الكريم من القاهرة</p>
+                <p id="homeRadioStatus" class="text-xs text-stone-400">جاهزة للتشغيل</p>
+              </div>
+              <button id="homeQuickRadioBtn" type="button" onclick="toggleRadioPlayback()" class="game-btn shrink-0 rounded-xl bg-gold px-4 py-2.5 text-xs font-extrabold text-night-950">
+                تشغيل ▶
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <button type="button" id="shafeDismissBroadcast" class="shafe-ext-btn-outline" style="padding:0.35rem 0.65rem">إخفاء</button>
-    </div>
 
-    <!--$-->
-    <div class="space-y-5">
-      <section class="bg-hero shadow-soft relative overflow-hidden rounded-3xl p-5 text-hero-foreground">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon-star absolute -left-4 -top-4 h-28 w-28 text-gold opacity-25" aria-hidden="true"><path d="M18 5h4"></path><path d="M20 3v4"></path><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>
-        <p id="shafeHeroGreeting" class="text-sm opacity-90">السلام عليكم ورحمة الله</p>
-        <div id="shafeHeroTitle" class="mt-1 min-h-8 text-2xl font-extrabold"></div>
-        <p id="shafeHeroSubtitle" class="mt-1 min-h-5 text-sm opacity-90"></p>
-        <div class="mt-5 rounded-2xl bg-background/15 p-4 backdrop-blur-sm">
-          <div class="animate-pulse rounded-md h-12 w-full bg-background/20"></div>
-        </div>
-      </section>
-
-      <label class="flex items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm text-card-foreground">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin h-4 w-4 shrink-0 text-primary" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        <span class="sr-only">المحافظة</span>
-        <select aria-label="المحافظة" class="min-w-0 flex-1 bg-transparent font-medium outline-hidden">
-          <option value="cairo" class="bg-card text-card-foreground" selected="">القاهرة</option>
-          <option value="giza" class="bg-card text-card-foreground">الجيزة</option>
-          <option value="alexandria" class="bg-card text-card-foreground">الإسكندرية</option>
-          <option value="qalyubia" class="bg-card text-card-foreground">القليوبية</option>
-          <option value="dakahlia" class="bg-card text-card-foreground">الدقهلية</option>
-          <option value="sharqia" class="bg-card text-card-foreground">الشرقية</option>
-          <option value="gharbia" class="bg-card text-card-foreground">الغربية</option>
-          <option value="monufia" class="bg-card text-card-foreground">المنوفية</option>
-          <option value="beheira" class="bg-card text-card-foreground">البحيرة</option>
-          <option value="kafr-el-sheikh" class="bg-card text-card-foreground">كفر الشيخ</option>
-          <option value="damietta" class="bg-card text-card-foreground">دمياط</option>
-          <option value="port-said" class="bg-card text-card-foreground">بورسعيد</option>
-          <option value="ismailia" class="bg-card text-card-foreground">الإسماعيلية</option>
-          <option value="suez" class="bg-card text-card-foreground">السويس</option>
-          <option value="north-sinai" class="bg-card text-card-foreground">شمال سيناء</option>
-          <option value="south-sinai" class="bg-card text-card-foreground">جنوب سيناء</option>
-          <option value="fayoum" class="bg-card text-card-foreground">الفيوم</option>
-          <option value="beni-suef" class="bg-card text-card-foreground">بني سويف</option>
-          <option value="minya" class="bg-card text-card-foreground">المنيا</option>
-          <option value="assiut" class="bg-card text-card-foreground">أسيوط</option>
-          <option value="sohag" class="bg-card text-card-foreground">سوهاج</option>
-          <option value="qena" class="bg-card text-card-foreground">قنا</option>
-          <option value="luxor" class="bg-card text-card-foreground">الأقصر</option>
-          <option value="aswan" class="bg-card text-card-foreground">أسوان</option>
-          <option value="red-sea" class="bg-card text-card-foreground">البحر الأحمر</option>
-          <option value="new-valley" class="bg-card text-card-foreground">الوادي الجديد</option>
-          <option value="matrouh" class="bg-card text-card-foreground">مطروح</option>
-        </select>
-      </label>
-
-      <section aria-label="الأقسام" class="grid grid-cols-2 gap-3">
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/quran"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open h-5 w-5" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span><p class="mt-3 font-bold">المصحف الشريف</p><p class="text-xs text-muted-foreground">قراءة واستماع</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/prayer"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-5 w-5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><p class="mt-3 font-bold">مواقيت الصلاة</p><p class="text-xs text-muted-foreground">والأذان</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/tasbih"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dot h-5 w-5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><p class="mt-3 font-bold">السبحة</p><p class="text-xs text-muted-foreground">عدّاد التسبيح</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/adhkar"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-5 w-5" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></span><p class="mt-3 font-bold">الأذكار</p><p class="text-xs text-muted-foreground">حصن المسلم</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/duas"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hand-heart h-5 w-5" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"></path><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"></path><path d="m2 15 6 6"></path><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"></path></svg></span><p class="mt-3 font-bold">الأدعية</p><p class="text-xs text-muted-foreground">لكل المواقف</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/videos"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play h-5 w-5" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path><circle cx="12" cy="12" r="10"></circle></svg></span><p class="mt-3 font-bold">الفيديوهات</p><p class="text-xs text-muted-foreground">الشيخ أمجد سمير</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/kids"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-baby h-5 w-5" aria-hidden="true"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"></path><path d="M15 12h.01"></path><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"></path><path d="M9 12h.01"></path></svg></span><p class="mt-3 font-bold">ركن الأطفال</p><p class="text-xs text-muted-foreground">قصص وقرآن</p></a>
-        <a class="group rounded-2xl border bg-card p-4 text-card-foreground transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-soft" href="/calendar"><span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-accent-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days h-5 w-5" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg></span><p class="mt-3 font-bold">التقويم الهجري</p><p class="text-xs text-muted-foreground">والإمساكية</p></a>
-      </section>
-
-      <!-- لعبة عامر لابس الجلابية ينط على البلوكات وتحته مسافة بعيدة -->
-      <section id="shafe-amer-game-box" class="shafe-ext-section" aria-label="لعبة عامر على بلوكات الأذكار">
-        <div class="shafe-ext-header">
-          <h2 class="shafe-ext-title">🎮 لعبة عامر على بلوكات الأذكار</h2>
-          <span class="shafe-ext-badge" id="amerBestScoreBadge">أعلى نتيجة: 0</span>
-        </div>
-        <div class="amer-game-wrap">
-          <div class="amer-game-hud">
-            <span id="amerScoreText">النقاط: 0</span>
-            <span id="amerBlocksText">البلوك: 1</span>
-            <span id="amerStatusText">انط على البلوكات واحذر السقوط!</span>
-          </div>
-          <div class="amer-dhikr-banner" id="amerCurrentDhikr">سبحان الله وبحمده</div>
-          <canvas id="amerGameCanvas" class="amer-canvas" width="600" height="290"></canvas>
-          <div class="amer-controls">
-            <button type="button" id="amerLeftBtn" class="shafe-ext-btn-outline">⬅ يسار</button>
-            <button type="button" id="amerJumpBtn" class="shafe-ext-btn">⬆ نط (Space / W / لمس)</button>
-            <button type="button" id="amerRightBtn" class="shafe-ext-btn-outline">يمين ➡</button>
-            <button type="button" id="amerRestartBtn" class="shafe-ext-btn-outline">🔄 إعادة</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- الأذكار والأدعية والأبواب -->
-      <section id="shafe-adhkar-duas-box" class="shafe-ext-section" aria-label="الأذكار والأدعية والأبواب">
-        <div class="shafe-ext-header">
-          <h2 class="shafe-ext-title">الأذكار والأدعية والأبواب اليومية</h2>
-          <span class="shafe-ext-badge" id="shafeAdhkarCount">50 دعاء</span>
-        </div>
-        <div class="shafe-ext-tabs" id="shafeAdhkarTabs">
-          <button type="button" class="shafe-ext-tab active" data-kind="duas">أدعية مختارة</button>
-          <button type="button" class="shafe-ext-tab" data-kind="morning">أذكار الصباح</button>
-          <button type="button" class="shafe-ext-tab" data-kind="evening">أذكار المساء</button>
-          <button type="button" class="shafe-ext-tab" data-kind="sleep">أذكار النوم</button>
-          <button type="button" class="shafe-ext-tab" data-kind="chapters">أذكار وأبواب متنوعة</button>
-        </div>
-        <input type="text" id="shafeAdhkarSearch" class="shafe-ext-search" placeholder="ابحث في الأذكار أو الأدعية أو الأبواب (مثال: الوضوء، السفر، الكرب، الاستغفار)..."/>
-        <div id="shafeAdhkarList" class="shafe-ext-list"></div>
-      </section>
-
-      <!-- رسائل جماعية لكل المستخدمين في نفس الوقت -->
-      <section id="shafe-broadcast-box" class="shafe-ext-section" aria-label="رسائل جماعية للمستخدمين">
-        <div class="shafe-ext-header">
-          <h2 class="shafe-ext-title">📢 إرسال رسالة جماعية لجميع المستخدمين</h2>
-          <span class="shafe-ext-badge">بث فوري</span>
-        </div>
-        <input type="text" id="shafeBroadcastTitle" class="shafe-ext-input" placeholder="عنوان الرسالة الجماعية (مثال: تنبيه هام أو تذكير اليوم)"/>
-        <textarea id="shafeBroadcastMsg" class="shafe-ext-textarea" rows="2" placeholder="اكتب الرسالة التي ستصل وتظهر لكل المستخدمين في نفس الوقت..."></textarea>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-          <button type="button" id="shafeBroadcastSend" class="shafe-ext-btn">إرسال للجميع الآن</button>
-          <button type="button" id="shafeBroadcastClear" class="shafe-ext-btn-outline">مسح الرسالة الحالية</button>
-        </div>
-        <div id="shafeBroadcastStatus" class="shafe-ext-status"></div>
-        <div id="shafeBroadcastHistory" style="margin-top:0.75rem"></div>
-      </section>
-
-      <!-- تواصل مع الدعم -->
-      <section id="shafe-support-box" class="shafe-ext-section" aria-label="تواصل مع الدعم">
-        <div class="shafe-ext-header">
-          <h2 class="shafe-ext-title">تواصل مع الدعم</h2>
-          <span class="shafe-ext-badge">الدعم الفني</span>
-        </div>
-        <input type="text" id="shafeSupportName" class="shafe-ext-input" placeholder="اسمك (اختياري)"/>
-        <textarea id="shafeSupportMsg" class="shafe-ext-textarea" rows="3" placeholder="اكتب رسالتك أو استفسارك هنا..."></textarea>
-        <button type="button" id="shafeSupportSend" class="shafe-ext-btn">إرسال الرسالة للدعم</button>
-        <div id="shafeSupportStatus" class="shafe-ext-status"></div>
-        <div id="shafeSupportReplies" style="margin-top:0.75rem"></div>
-      </section>
-
-      <!-- تحكم كامل ومفصل في كل تفاصيل التطبيق -->
-      <section id="shafe-full-control-box" class="shafe-ext-section" aria-label="تحكم كامل في تفاصيل التطبيق">
-        <div class="shafe-ext-header">
-          <h2 class="shafe-ext-title">⚙️ تحكم كامل ومفصل في التطبيق</h2>
-          <span class="shafe-ext-badge">تخصيص شامل</span>
+      <!-- Quick Feature Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div onclick="switchTab('prayers')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-gold/50 transition-all space-y-2">
+          <div class="text-2xl">🕌</div>
+          <h2 class="text-lg font-extrabold text-gold-soft">27 محافظة مصرية</h2>
+          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            مواقيت الفجر والشروق والظهر والعصر والمغرب والعشاء لكل محافظات مصر مع إمكانية ضبط التوقيت وحساب الفارق.
+          </p>
         </div>
 
-        <div class="shafe-settings-grid">
+        <div onclick="switchTab('game')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-gold/50 transition-all space-y-2">
+          <div class="text-2xl">🕋</div>
+          <h2 class="text-lg font-extrabold text-gold-soft">لعبة عامر ورحلة الكعبة</h2>
+          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            انطّ بالبطل عامر فوق بلوكات الأذكار والأدعية، واضغط على أي بلوكة لقراءة الذكر، وعند 1,000 نقطة ابدأ العمرة أو الحج وسط الطائفين حول الكعبة.
+          </p>
+        </div>
+
+        <div onclick="switchTab('radio')" class="glass-card rounded-2xl p-5 cursor-pointer hover:border-gold/50 transition-all space-y-2">
+          <div class="text-2xl">📻</div>
+          <h2 class="text-lg font-extrabold text-gold-soft">إذاعة القرآن الكريم</h2>
+          <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+            استمع إلى تلاوات عطرة ومحطات القرآن الكريم المباشرة مع تحكم كامل في الصوت والتبديل السلس بين القراء والإذاعات.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: EGYPT PRAYER TIMES ==================== -->
+    <section id="section-prayers" class="app-section hidden space-y-6">
+      <div class="glass-card-gold rounded-3xl p-6 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.2rem">اسم التطبيق</label>
-            <input type="text" id="ctrlAppName" class="shafe-ext-input" placeholder="الشافع لك"/>
+            <h2 class="font-quran text-2xl sm:text-3xl font-bold text-gold-soft">
+              مواقيت الصلاة في جميع محافظات مصر
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1">
+              اختر المحافظة من القائمة (جميع المحافظات الـ 27 متوفرة) لعرض المواقيت والعد التنازلي للصلاة القادمة.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="governorateSelect" class="sr-only">اختر المحافظة</label>
+            <select id="governorateSelect" onchange="handleGovernorateChange(this.value)" class="rounded-xl bg-night-950 border border-gold/40 px-4 py-2.5 text-sm font-bold text-gold-soft focus:outline-none focus:ring-2 focus:ring-gold">
+              <!-- Populated dynamically with all 27 governorates -->
+            </select>
+
+            <button type="button" onclick="adjustOffsetMinutes(-1)" class="game-btn rounded-xl bg-white/10 hover:bg-white/15 border border-gold/25 px-3 py-2.5 text-xs font-bold text-stone-200" title="تقديم دقيقة">
+              -1 د
+            </button>
+            <button type="button" onclick="adjustOffsetMinutes(1)" class="game-btn rounded-xl bg-white/10 hover:bg-white/15 border border-gold/25 px-3 py-2.5 text-xs font-bold text-stone-200" title="تأخير دقيقة">
+              +1 د
+            </button>
+            <button type="button" onclick="resetPrayerOffset()" class="game-btn rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/30 px-3 py-2.5 text-xs font-bold text-gold-soft">
+              إعادة الضبط
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Governorate Summary Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl bg-night-950/75 border border-gold/20 p-4">
+          <div>
+            <span class="text-xs text-stone-400 block">المحافظة</span>
+            <span id="prayerSelectedGovLabel" class="text-lg font-extrabold text-white">القاهرة</span>
+            <span id="prayerGovRegion" class="text-xs text-gold-soft block">إقليم القاهرة الكبرى • فارق التوقيت عن القاهرة: 0 د</span>
           </div>
           <div>
-            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.2rem">لون التمييز (Hex)</label>
-            <input type="color" id="ctrlGoldColor" class="shafe-ext-input" style="height:40px;padding:0.2rem" value="#d9b76b"/>
+            <span class="text-xs text-stone-400 block">الصلاة القادمة</span>
+            <span id="prayerNextName" class="text-lg font-extrabold text-gold-soft">--</span>
+            <span id="prayerNextTimeLabel" class="text-xs text-stone-300 block">الساعة --:--</span>
+          </div>
+          <div>
+            <span class="text-xs text-stone-400 block">الوقت المتبقي</span>
+            <span id="prayerCountdown" class="font-mono text-2xl font-extrabold text-emerald-300">--:--:--</span>
+            <span id="prayerAdjustmentNote" class="text-xs text-stone-400 block">تعديل يدوي: 0 دقيقة</span>
           </div>
         </div>
 
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.2rem">عنوان الهيرو الرئيسي</label>
-        <input type="text" id="ctrlHeroTitle" class="shafe-ext-input" placeholder="اجعل يومك عامرًا بذكر الله"/>
+        <!-- 6 Prayer Cards Grid -->
+        <div id="prayerCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
 
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:0.2rem">وصف الهيرو الفرعي</label>
-        <input type="text" id="ctrlHeroSubtitle" class="shafe-ext-input" placeholder="رفيق يومك إلى الطاعة والسكينة"/>
+      <!-- Quick Reference Table for All 27 Governorates -->
+      <div class="glass-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="text-lg font-extrabold text-gold-soft">جدول شامل لمحافظات مصر الـ 27</h3>
+          <input id="govSearchInput" type="search" oninput="renderAllGovernoratesTable()" placeholder="ابحث عن محافظة..." class="w-full sm:w-64 rounded-xl bg-night-950/90 border border-gold/30 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-stone-400 focus:outline-none focus:border-gold" />
+        </div>
+        <div class="overflow-x-auto rounded-2xl border border-white/10">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-night-950/95 text-gold-soft border-b border-gold/20">
+              <tr>
+                <th class="py-3 px-3">المحافظة</th>
+                <th class="py-3 px-3">الفجر</th>
+                <th class="py-3 px-3">الشروق</th>
+                <th class="py-3 px-3">الظهر</th>
+                <th class="py-3 px-3">العصر</th>
+                <th class="py-3 px-3">المغرب</th>
+                <th class="py-3 px-3">العشاء</th>
+                <th class="py-3 px-3">اختيار</th>
+              </tr>
+            </thead>
+            <tbody id="allGovernoratesTbody" class="divide-y divide-white/10 bg-night-950/50">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-        <div style="margin-top:0.4rem">
-          <div class="shafe-toggle-row">
-            <span>إظهار لعبة عامر على بلوكات الأذكار</span>
-            <input type="checkbox" id="ctrlShowGame" checked/>
+    <!-- ==================== TAB 3: AMER GAME + UMRAH/HAJJ KAABA ==================== -->
+    <section id="section-game" class="app-section hidden space-y-6">
+      <div class="glass-card-gold rounded-3xl p-4 sm:p-6 space-y-5">
+        <!-- Header & HUD Stats -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 rounded-full bg-gold/15 border border-gold/35 px-3 py-1 text-xs font-bold text-gold-soft mb-1">
+              <span>🎮</span>
+              <span>لعبة عامر للأذكار ورحلة العمرة والحج</span>
+            </div>
+            <h2 class="font-quran text-2xl sm:text-3xl font-bold text-white">
+              انطّ بالبطل <span class="text-gold-soft">عامر</span> فوق بلوكات الأذكار واجمع 1,000 نقطة
+            </h2>
           </div>
-          <div class="shafe-toggle-row">
-            <span>إظهار قسم الأذكار والأدعية والأبواب</span>
-            <input type="checkbox" id="ctrlShowAdhkar" checked/>
-          </div>
-          <div class="shafe-toggle-row">
-            <span>إظهار قسم الرسائل الجماعية</span>
-            <input type="checkbox" id="ctrlShowBroadcast" checked/>
-          </div>
-          <div class="shafe-toggle-row">
-            <span>إظهار قسم تواصل مع الدعم</span>
-            <input type="checkbox" id="ctrlShowSupport" checked/>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+            <div class="rounded-2xl bg-night-950/85 border border-gold/30 px-3 py-2">
+              <span class="text-[11px] text-stone-400 block">النقاط</span>
+              <span id="gameScoreDisplay" class="font-mono text-xl sm:text-2xl font-extrabold text-gold-soft">0</span>
+            </div>
+            <div class="rounded-2xl bg-night-950/85 border border-emerald-400/30 px-3 py-2">
+              <span class="text-[11px] text-stone-400 block">هدف العمرة/الحج</span>
+              <span class="font-mono text-xl sm:text-2xl font-extrabold text-emerald-300">1000</span>
+            </div>
+            <div class="rounded-2xl bg-night-950/85 border border-white/15 px-3 py-2">
+              <span class="text-[11px] text-stone-400 block">المرحلة</span>
+              <span id="gameStageDisplay" class="text-xs sm:text-sm font-extrabold text-white block mt-1">بلوكات الذكر</span>
+            </div>
           </div>
         </div>
 
-        <div style="border-top:1px solid var(--border, rgba(128,128,128,0.25));padding-top:0.75rem;margin-top:0.6rem">
-          <div style="font-weight:800;font-size:0.88rem;margin-bottom:0.45rem">➕ إضافة ذكر أو دعاء جديد مخصص</div>
-          <select id="ctrlNewItemKind" class="shafe-ext-select">
-            <option value="duas">أدعية مختارة</option>
-            <option value="morning">أذكار الصباح</option>
-            <option value="evening">أذكار المساء</option>
-            <option value="sleep">أذكار النوم</option>
-            <option value="chapters">أذكار وأبواب متنوعة</option>
-          </select>
-          <input type="text" id="ctrlNewItemTitle" class="shafe-ext-input" placeholder="عنوان الذكر أو الدعاء الجديد"/>
-          <textarea id="ctrlNewItemBody" class="shafe-ext-textarea" rows="2" placeholder="نص الذكر أو الدعاء..."></textarea>
-          <input type="text" id="ctrlNewItemSource" class="shafe-ext-input" placeholder="المصدر أو الفضل (اختياري)"/>
-          <button type="button" id="ctrlAddCustomItem" class="shafe-ext-btn-outline" style="margin-bottom:0.75rem">إضافة للقائمة</button>
+        <!-- 1,000 Points Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs text-stone-300">
+            <span id="gameProgressText">تقدم عامر نحو رحلة الكعبة المشرفة: 0 / 1000 نقطة</span>
+            <span id="gameProgressPercent" class="font-mono font-bold text-gold-soft">0%</span>
+          </div>
+          <div class="h-3.5 w-full rounded-full bg-night-950 border border-gold/25 overflow-hidden p-0.5">
+            <div id="gameProgressBar" class="h-full rounded-full bg-gradient-to-l from-gold via-gold-soft to-emerald-400 transition-all duration-300" style="width: 0%;"></div>
+          </div>
         </div>
 
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-          <button type="button" id="ctrlSaveAll" class="shafe-ext-btn">حفظ وتطبيق كل التعديلات</button>
-          <button type="button" id="ctrlResetAll" class="shafe-ext-btn-outline">استعادة الإعدادات الافتراضية</button>
+        <!-- Canvas Container -->
+        <div class="relative w-full h-[410px] sm:h-[460px] rounded-2xl overflow-hidden border-2 border-gold/35 bg-night-950 shadow-2xl">
+          <canvas id="amerGameCanvas"></canvas>
+
+          <!-- Milestone Choice Overlay when reaching 1000 points -->
+          <div id="kaabaChoiceModal" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-night-950/85 backdrop-blur-md p-4">
+            <div class="max-w-lg w-full rounded-3xl bg-gradient-to-b from-emeraldDeep/95 to-night-950 border-2 border-gold/60 p-6 text-center space-y-4 shadow-2xl">
+              <div class="text-4xl">🕋✨</div>
+              <h3 class="font-quran text-2xl sm:text-3xl font-bold text-gold-soft">
+                مبارك! بلغ عامر 1,000 نقطة من الذكر والدعاء
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-200 leading-relaxed">
+                الآن يستعد البطل <strong class="text-gold-soft">عامر</strong> للتوجه إلى بيت الله الحرام والطواف حول <strong class="text-gold-soft">الكعبة المشرفة</strong> وسط جموع الطائفين. اختر وجهتك المباركة:
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <button type="button" onclick="startKaabaJourney('umrah')" class="game-btn rounded-2xl bg-gradient-to-l from-gold to-gold-soft px-4 py-3.5 text-sm font-extrabold text-night-950 shadow-lg">
+                  🌙 أداء العمرة (لبيك اللهم عمرة)
+                </button>
+                <button type="button" onclick="startKaabaJourney('hajj')" class="game-btn rounded-2xl bg-emerald-500 hover:bg-emerald-400 px-4 py-3.5 text-sm font-extrabold text-night-950 shadow-lg">
+                  🕋 أداء الحج (لبيك اللهم حجاً)
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div id="ctrlStatus" class="shafe-ext-status"></div>
-      </section>
 
-      <footer class="shafe-amo-footer">
-        Develop/AMO — الشافع لك
-      </footer>
-    </div>
+        <!-- Controls Outside Canvas (Bottom Center) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+          <button type="button" onclick="moveAmerStep(-1)" class="game-btn rounded-2xl bg-white/10 hover:bg-white/20 border border-gold/30 px-4 py-2.5 text-sm font-extrabold text-gold-soft">
+            ⬅️ يسار
+          </button>
+          <button type="button" onclick="triggerAmerJump()" class="game-btn rounded-2xl bg-gradient-to-l from-gold to-gold-soft px-6 py-2.5 text-sm font-extrabold text-night-950 shadow-md">
+            ⬆️ نط يا عامر (مسافة / W)
+          </button>
+          <button type="button" onclick="moveAmerStep(1)" class="game-btn rounded-2xl bg-white/10 hover:bg-white/20 border border-gold/30 px-4 py-2.5 text-sm font-extrabold text-gold-soft">
+            يمين ➡️
+          </button>
+          <button type="button" onclick="boostPointsForTesting()" class="game-btn rounded-2xl bg-emeraldDeep/85 hover:bg-emeraldDeep border border-emerald-400/35 px-4 py-2.5 text-xs sm:text-sm font-bold text-emerald-200">
+            ✨ +250 نقطة ذكر
+          </button>
+          <button type="button" onclick="resetAmerGame()" class="game-btn rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 px-4 py-2.5 text-xs sm:text-sm font-bold text-rose-200">
+            🔄 إعادة اللعبة
+          </button>
+        </div>
 
-    <script>(function(a,f){let l;try{l=JSON.parse(sessionStorage.getItem(a)||"{}")}catch{return}const n=l?.[f||history.state?.__TSR_key];let c=!1;for(const t in n){const e=n[t],o=e?.scrollX,s=e?.scrollY;if(Number.isFinite(o)&&Number.isFinite(s)){if(t==="window")scrollTo(o,s),c=!0;else if(t)try{const r=document.querySelector(t);r&&(r.scrollLeft=o,r.scrollTop=s)}catch{}}}if(c)return;const i=location.hash.slice(1);if(i){const t=history.state?.__hashScrollIntoViewOptions??!0;if(t){const e=document.getElementById(i);e&&e.scrollIntoView(t)}return}scrollTo(0,0)})("tsr-scroll-restoration-v1_3");document.currentScript.remove()</script>
-    <!--/$-->
+        <!-- Clicked / Active Block Dhikr & Dua Detail Box -->
+        <div id="activeBlockCard" class="rounded-2xl bg-night-950/85 border border-gold/35 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span id="activeBlockTypeBadge" class="rounded-full bg-gold/20 border border-gold/40 px-2.5 py-0.5 text-[11px] font-bold text-gold-soft">
+                ذكر مبارك
+              </span>
+              <span class="text-xs text-stone-400">اضغط على أي بلوكة داخل اللعبة لإظهار الذكر أو الدعاء هنا</span>
+            </div>
+            <p id="activeBlockText" class="font-quran text-2xl sm:text-3xl font-bold text-white leading-relaxed">
+              سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ
+            </p>
+            <p id="activeBlockFadl" class="text-xs sm:text-sm text-emerald-300">
+              الفضل: من قالها حين يصبح وحين يمسي غُفرت ذنوبه وإن كانت مثل زبد البحر، وتُغرس له نخلة في الجنة.
+            </p>
+          </div>
+          <button type="button" onclick="speakDhikrChime(document.getElementById('activeBlockText').textContent)" class="game-btn shrink-0 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 px-4 py-2.5 text-xs font-extrabold text-gold-soft">
+            🔔 نغمة تسبيح وتذكير
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: HOLY QURAN RADIO ==================== -->
+    <section id="section-radio" class="app-section hidden space-y-6">
+      <div class="glass-card-gold rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gold/20 pb-5">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-400/35 px-3 py-1 text-xs font-bold text-emerald-300 mb-2">
+              <span>📻</span>
+              <span>بث مباشر وتلاوات مختارة</span>
+            </span>
+            <h2 class="font-quran text-2xl sm:text-4xl font-bold text-gold-soft">
+              إذاعة القرآن الكريم
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-300 mt-1">
+              استمع إلى محطات القرآن الكريم وتلاوات أشهر القراء مع إمكانية التبديل الفوري والتحكم في مستوى الصوت.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="radioMainPlayBtn" type="button" onclick="toggleRadioPlayback()" class="game-btn rounded-2xl bg-gradient-to-l from-gold to-gold-soft px-6 py-3 text-sm font-extrabold text-night-950 shadow-lg">
+              تشغيل الإذاعة ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Station Player Card -->
+        <div class="rounded-2xl bg-night-950/85 border border-gold/30 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs text-stone-400 block">المحطة الحالية</span>
+              <h3 id="radioCurrentTitle" class="text-xl font-extrabold text-white">إذاعة القرآن الكريم من القاهرة</h3>
+              <p id="radioCurrentSubtitle" class="text-xs text-gold-soft mt-0.5">تلاوات مختارة وبث مستمر على مدار الساعة</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="radioStatusBadge" class="rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-stone-300">
+                متوقف
+              </span>
+            </div>
+          </div>
+
+          <!-- Volume & Fallback Note -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/10">
+            <div class="flex items-center gap-3 w-full sm:w-72">
+              <span class="text-xs font-bold text-stone-300 shrink-0">الصوت:</span>
+              <input id="radioVolumeSlider" type="range" min="0" max="100" value="80" oninput="updateRadioVolume(this.value)" class="w-full accent-[#e5b84b] cursor-pointer" />
+              <span id="radioVolumeLabel" class="font-mono text-xs text-gold-soft w-10 text-left">80%</span>
+            </div>
+            <p id="radioErrorHint" class="text-xs text-amber-300/90">
+              إذا تعذر البث المباشر بسبب الشبكة، يتم الانتقال تلقائياً إلى تلاوة صوتية متاحة.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stations Selector Grid -->
+        <div id="radioStationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ADHKAR & DUA LIBRARY ==================== -->
+    <section id="section-adhkar" class="app-section hidden space-y-6">
+      <div class="glass-card-gold rounded-3xl p-6 space-y-5">
+        <div>
+          <h2 class="font-quran text-2xl sm:text-3xl font-bold text-gold-soft">
+            الأذكار والأدعية المختارة
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-300 mt-1">
+            نفس الأذكار والأدعية الموجودة في بلوكات لعبة عامر مع عداد تسبيح تفاعلي لكل ذكر.
+          </p>
+        </div>
+
+        <div id="adhkarCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
   </main>
 
-  <nav aria-label="أقسام الموقع" class="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md">
-    <ul class="mx-auto flex max-w-2xl items-stretch px-1">
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary active" href="/" data-status="active" aria-current="page"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-4 w-4" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">الرئيسية</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/quran"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open h-4 w-4" aria-hidden="true"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">المصحف</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/prayer"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">الصلاة</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/tasbih"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-dot h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">السبحة</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/adhkar"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles h-4 w-4" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">الأذكار</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/duas"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hand-heart h-4 w-4" aria-hidden="true"><path d="M11 14h2a2 2 0 0 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"></path><path d="m14.45 13.39 5.05-4.694C20.196 8 21 6.85 21 5.75a2.75 2.75 0 0 0-4.797-1.837.276.276 0 0 1-.406 0A2.75 2.75 0 0 0 11 5.75c0 1.2.802 2.248 1.5 2.946L16 11.95"></path><path d="m2 15 6 6"></path><path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a1 1 0 0 0-2.75-2.91"></path></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">الأدعية</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/videos"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play h-4 w-4" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"></path><circle cx="12" cy="12" r="10"></circle></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">الفيديوهات</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/kids"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-baby h-4 w-4" aria-hidden="true"><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"></path><path d="M15 12h.01"></path><path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"></path><path d="M9 12h.01"></path></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">الأطفال</span></a></li>
-      <li class="min-w-0 flex-1"><a class="group flex h-14 flex-col items-center justify-center gap-1 rounded-lg text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary" href="/calendar"><span class="flex h-6 w-9 items-center justify-center rounded-full transition-colors group-data-[status=active]:bg-accent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days h-4 w-4" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg></span><span class="w-full truncate text-center text-[9px] font-medium leading-none sm:text-[11px]">التقويم</span></a></li>
-    </ul>
-  </nav>
+  <!-- Footer -->
+  <footer class="border-t border-gold/15 bg-night-950/90 mt-12">
+    <div class="mx-auto max-w-7xl px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
+      <p class="font-quran text-base text-gold-soft">الشافع لك — نسأل الله القبول والبركة والسكينة</p>
+      <p>مواقيت جميع محافظات مصر • لعبة عامر • إذاعة القرآن الكريم</p>
+    </div>
+  </footer>
 
-  <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section>
-
-  <script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-By5XkEzf.js","/assets/utils-B0yn7Qz3.js","/assets/link-Bb9c-6BM.js","/assets/useRouter-vT95QXqy.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-By5XkEzf.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-DU574uYl.js","/assets/skeleton-BAoG-PG1.js"]}}},matches:$R[10]=[$R[11]={i:"__root__#",u:1797126407655,s:"success",ssr:!0},$R[12]={i:"##",u:1797126407655,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script>
-  <script type="module" async="" src="/assets/index-By5XkEzf.js"></script>
-  <script>document.currentScript.remove();/*$tsr-stream-boundary*/</script>
+  <!-- Hidden HTML5 Audio Element for Quran Radio & Recitations -->
+  <audio id="quranAudioPlayer" preload="none"></audio>
 
   <script>
-  (function () {
-    const CONFIG_KEY = "shafe_amo_full_config_v1";
-    const BROADCAST_KEY = "shafe_amo_broadcasts_v1";
-    const SUPPORT_KEY = "shafe_support_msgs";
-
-    const defaultState = {
-      appName: "الشافع لك",
-      goldColor: "#d9b76b",
-      heroTitle: "اجعل يومك عامرًا بذكر الله",
-      heroSubtitle: "المصحف الشريف، مواقيت الصلاة، الأذكار، الأدعية، السبحة وركن الأطفال في مكان واحد.",
-      showGame: true,
-      showAdhkar: true,
-      showBroadcast: true,
-      showSupport: true,
-      customItems: {
-        duas: [],
-        morning: [],
-        evening: [],
-        sleep: [],
-        chapters: []
+    /**
+     * =========================================================================
+     * 1. SHARED DATA: ADHKAR & DUA BLOCKS (Used by Amer's Game & Adhkar Tab)
+     * =========================================================================
+     */
+    const DHIKR_BLOCKS = [
+      {
+        id: 'subhanallah',
+        shortLabel: 'سبحان الله',
+        type: 'ذكر',
+        arabic: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',
+        fadl: 'من قالها مائة مرة حين يصبح وحين يمسي لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه.',
+        points: 100
+      },
+      {
+        id: 'alhamdulillah',
+        shortLabel: 'الحمد لله',
+        type: 'ذكر',
+        arabic: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ حَمْدًا كَثِيرًا طَيِّبًا مُبَارَكًا فِيهِ',
+        fadl: 'الحمد لله تملأ الميزان وتزيد النعم وتشرح الصدر.',
+        points: 100
+      },
+      {
+        id: 'lailahaillallah',
+        shortLabel: 'لا إله إلا الله',
+        type: 'تهليل',
+        arabic: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+        fadl: 'أفضل الذكر لا إله إلا الله، وهي حرز وطمأنينة للقلب.',
+        points: 125
+      },
+      {
+        id: 'allahuakbar',
+        shortLabel: 'الله أكبر',
+        type: 'تكبير',
+        arabic: 'اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلًا',
+        fadl: 'تعظيم الله في كل حال يزيل الهم ويقوي اليقين.',
+        points: 100
+      },
+      {
+        id: 'astaghfirullah',
+        shortLabel: 'أستغفر الله',
+        type: 'استغفار',
+        arabic: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ',
+        fadl: 'من لزم الاستغفار جعل الله له من كل هم فرجاً ومن كل ضيق مخرجاً.',
+        points: 125
+      },
+      {
+        id: 'hawqala',
+        shortLabel: 'لا حول ولا قوة إلا بالله',
+        type: 'كنز الجنة',
+        arabic: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ',
+        fadl: 'كنز من كنوز الجنة وعون على الطاعات وتيسير الأمور.',
+        points: 150
+      },
+      {
+        id: 'salawat',
+        shortLabel: 'اللهم صل على نبينا محمد',
+        type: 'صلاة على النبي',
+        arabic: 'اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ أَجْمَعِينَ',
+        fadl: 'من صلى على النبي ﷺ صلاة واحدة صلى الله عليه بها عشراً.',
+        points: 150
+      },
+      {
+        id: 'rabbana',
+        shortLabel: 'ربنا آتنا في الدنيا حسنة',
+        type: 'دعاء جامع',
+        arabic: 'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',
+        fadl: 'من أكثر الدعاء الجامع الذي كان يكثر منه النبي ﷺ.',
+        points: 150
       }
-    };
-
-    const shafeData = {
-      duas: [
-        ["دعاء 1", "اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك خاصمت، وبك حاكمت، فاغفر لي ما قدمت وما أخرت، وأسررت وأعلنت، وما أنت أعلم به مني، لا إله إلا أنت.", "متفق عليه"],
-        ["دعاء 2", "اللهم ربنا لك الحمد، ملء السماوات وملء الأرض، وملء ما شئت من شيء بعد أهل الثناء والمجد، لا مانع لما أعطيت، ولا معطي لما منعت ولا ينفع ذا الجد منك الجد.", "أخرجه مسلم"],
-        ["دعاء 3", "سبحانك اللهم ربنا وبحمدك، اللهم اغفر لي.", "متفق عليه"],
-        ["دعاء 4", "اللهم صل على محمد وعلى آل محمد، كما صليت على إبراهيم، وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارك على محمد وعلى آل محمد، كما باركت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد.", "متفق عليه"],
-        ["دعاء 5", "اللهم إني ظلمت نفسي ظلما كثيرا ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرة من عندك وارحمني، إنك أنت الغفور الرحيم.", "متفق عليه"],
-        ["دعاء 6", "اللهم إني أعوذ بك من العجز والكسل، والجبن والهرم والبخل، وأعوذ بك من عذاب القبر ومن فتنة المحيا والممات.", "متفق عليه"],
-        ["دعاء 7", "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين، وغلبة الرجال.", "أخرجه البخاري"],
-        ["دعاء 8", "اللهم إني أعوذ بك من العجز والكسل، والجبن والبخل، والهرم وعذاب القبر، اللهم آت نفسي تقواها، وزكها أنت خير من زكاها، أنت وليها ومولاها اللهم إني أعوذ بك من علم لا ينفع ومن قلب لا يخشع، ومن نفس لا تشبع، ومن دعوة لا يستجاب لها.", "أخرجه مسلم"],
-        ["دعاء 9", "اللهم إني أعوذ بك من الكسل والهرم، والمغرم والمأثم، اللهم إني أعوذ بك من عذاب النار وفتنة النار، وفتنة القبر وعذاب القبر، وشر فتنة الغنى، وشر فتنة الفقر، ومن شر فتنة المسيح الدجال، اللهم اغسل خطاياي بماء الثلج والبرد، ونق قلبي من الخطايا، كما ينقى الثوب الأبيض من الدنس، وباعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب.", "متفق عليه"],
-        ["دعاء 10", "اللهم إني أعوذ بك من الجبن، وأعوذ بك من البخل، وأعوذ بك من أن أرد إلى أرذل العمر، وأعوذ بك من فتنة الدنيا، وعذاب القبر.", "أخرجه البخاري"],
-        ["دعاء 11", "اللهم إني أعوذ بك من شر ما عملت، ومن شر ما لم أعمل.", "أخرجه مسلم"],
-        ["دعاء 12", "اللهم إني أعوذ بك من فتنة النار ومن عذاب النار، وأعوذ بك من فتنة القبر، وأعوذ بك من عذاب القبر، وأعوذ بك من فتنة الغنى، وأعوذ بك من فتنة الفقر، وأعوذ بك من فتنة المسيح الدجال.", "متفق عليه"],
-        ["دعاء 13", "اللهم إني أعوذ بك من زوال نعمتك، وتحول عافيتك وفجاءة نقمتك، وجميع سخطك.", "أخرجه مسلم"],
-        ["دعاء 14", "اللهم إني أعوذ بك من البرص والجنون والجذام ومن سيئ الأسقام.", "أخرجه أبو داود والنسائي"],
-        ["دعاء 15", "اللهم إني أعوذ بك من منكرات الأخلاق والأعمال والأهواء.", "أخرجه الترمذي"],
-        ["دعاء 16", "اللهم إني أعوذ بك من شر سمعي ومن شر بصري ومن شر لساني ومن شر قلبي ومن شر منيي.", "أخرجه الترمذي والنسائي"],
-        ["دعاء 17", "اللهم إني أعوذ بك من الفقر والقلة والذلة وأعوذ بك من أن أظلم أو أظلم.", "أخرجه أبو داود والنسائي"],
-        ["دعاء 18", "اللهم إني أعوذ بعظمتك أن أغتال من تحتي.", "أخرجه أبو داود والنسائي"],
-        ["دعاء 19", "اللهم إني أعوذ بك من الهدم وأعوذ بك من التردي وأعوذ بك من الغرق والحرق والهرم وأعوذ بك أن يتخبطني الشيطان عند الموت وأعوذ بك أن أموت في سبيلك مدبرا وأعوذ بك أن أموت لديغا.", "أخرجه أبو داود والنسائي"],
-        ["دعاء 20", "اللهم إني أسألك من الخير كله عاجله وآجله ما علمت منه وما لم أعلم وأعوذ بك من الشر كله عاجله وآجله ما علمت منه وما لم أعلم اللهم إني أسألك من خير ما سألك عبدك ونبيك وأعوذ بك من شر ما عاذ به عبدك ونبيك اللهم إني أسألك الجنة وما قرب إليها من قول أو عمل وأعوذ بك من النار وما قرب إليها من قول أو عمل وأسألك أن تجعل كل قضاء قضيته لي خيرا.", "أخرجه أحمد وابن ماجه"],
-        ["دعاء 21", "اللهم إني أسألك يا الله بأنك الواحد الأحد الصمد الذي لم يلد ولم يولد ولم يكن له كفوا أحد أن تغفر لي ذنوبي إنك أنت الغفور الرحيم.", "أخرجه أبو داود والنسائي"],
-        ["دعاء 22", "اللهم إني أسألك بأن لك الحمد لا إله إلا أنت المنان بديع السماوات والأرض يا ذا الجلال والإكرام يا حي يا قيوم إني أسألك.", "أخرجه أبو داود والنسائي"],
-        ["دعاء 23", "اللهم إني أسألك بأني أشهد أنك أنت الله لا إله إلا أنت الأحد الصمد الذي لم يلد ولم يولد ولم يكن له كفوا أحد.", "أخرجه الترمذي وابن ماجه"],
-        ["دعاء 24", "اللهم إني أسألك فعل الخيرات وترك المنكرات وحب المساكين وإذا أردت بعبادك فتنة فاقبضني إليك غير مفتون.", "أخرجه الترمذي"],
-        ["دعاء 25", "اللهم إني أسألك الهدى والتقى والعفاف والغنى.", "أخرجه مسلم"],
-        ["دعاء 26", "اللهم أعني على ذكرك وشكرك وحسن عبادتك.", "أخرجه البخاري وأبو داود"],
-        ["دعاء 27", "اللهم اجعل في قلبي نورا، وفي بصري نورا، وفي سمعي نورا، وعن يميني نورا، وعن يساري نورا، وفوقي نورا، وتحتي نورا، وأمامي نورا، وخلفي نورا، وعظم لي نورا.", "أخرجه مسلم"],
-        ["دعاء 28", "اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير، واجعل الموت راحة لي من كل شر.", "أخرجه مسلم"],
-        ["دعاء 29", "اللهم اغفر لي خطيئتي، وجهلي وإسرافي، في أمري وما أنت أعلم به مني، اللهم اغفر لي جدي وهزلي وخطئي وعمدي وكل ذلك عندي، اللهم اغفر لي ما قدمت وما أخرت وما أسررت وما أعلنت وما أنت أعلم به مني أنت المقدم وأنت المؤخر، وأنت على كل شيء قدير.", "متفق عليه"],
-        ["دعاء 30", "اللهم حبب إلينا الإيمان وزينه في قلوبنا، وكره إلينا الكفر والفسوق والعصيان، واجعلنا من الراشدين، اللهم توفنا مسلمين وأحينا مسلمين وألحقنا بالصالحين غير خزايا ولا مفتونين.", "أخرجه أحمد والبخاري"],
-        ["دعاء 31", "اللهم اغفر لي وارحمني واهدني وارزقني.", "أخرجه مسلم"],
-        ["دعاء 32", "اللهم اغفر لي ذنبي كله، دقه وجله، وأوله وآخره، وعلانيته وسره.", "أخرجه مسلم"],
-        ["دعاء 33", "اللهم اغفر لي ما قدمت وما أخرت، وما أسررت وما أعلنت، وما أسرفت، وما أنت أعلم به مني، أنت المقدم وأنت المؤخر، لا إله إلا أنت.", "أخرجه مسلم"],
-        ["دعاء 34", "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي وأبوء لك بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.", "أخرجه البخاري"],
-        ["دعاء 35", "اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت وقني شر ما قضيت، إنك تقضي ولا يقضى عليك، وإنه لا يذل من واليت ولا يعز من عاديت تباركت ربنا وتعاليت.", "أخرجه أبو داود والترمذي"],
-        ["دعاء 36", "اللهم اهدني وسددني.", "أخرجه مسلم"],
-        ["دعاء 37", "اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك أنبت وبك خاصمت اللهم إني أعوذ بعزتك لا إله إلا أنت أن تضلني، أنت الحي الذي لا يموت، والجن والإنس يموتون.", "متفق عليه"],
-        ["دعاء 38", "اللهم ربنا آتنا في الدنيا حسنة، وفي الآخرة حسنة، وقنا عذاب النار.", "متفق عليه"],
-        ["دعاء 39", "اللهم مصرف القلوب صرف قلوبنا على طاعتك.", "أخرجه مسلم"],
-        ["دعاء 40", "يا مقلب القلوب ثبت قلبي على دينك.", "أخرجه أحمد والترمذي"],
-        ["دعاء 41", "اللهم إني عبدك، وابن عبدك، وابن أمتك، ناصيتي بيدك، ماض في حكمك، عدل في قضاؤك، أسألك بكل اسم هو لك سميت به نفسك، أو أنزلته في كتابك، أو علمته أحدا من خلقك، أو استأثرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذهاب همي.", "أخرجه أحمد"],
-        ["دعاء 42", "اللهم بعلمك الغيب وقدرتك على الخلق أحيني ما علمت الحياة خيرا لي وتوفني إذا علمت الوفاة خيرا لي اللهم وأسألك خشيتك في الغيب والشهادة وأسألك كلمة الحق في الرضا والغضب وأسألك القصد في الفقر والغنى وأسألك نعيما لا ينفد وأسألك قرة عين لا تنقطع وأسألك الرضاء بعد القضاء وأسألك برد العيش بعد الموت وأسألك لذة النظر إلى وجهك والشوق إلى لقائك في غير ضراء مضرة ولا فتنة مضلة اللهم زينا بزينة الإيمان واجعلنا هداة مهتدين.", "أخرجه النسائي"],
-        ["دعاء 43", "اللهم إنك عفو كريم تحب العفو فاعف عني.", "أخرجه الترمذي وابن ماجه"],
-        ["دعاء 44", "اللهم رب جبرائيل وميكائيل وإسرافيل، فاطر السماوات والأرض، عالم الغيب والشهادة، أنت تحكم بين عبادك فيما كانوا فيه يختلفون، اهدني لما اختلف فيه من الحق بإذنك إنك تهدي من تشاء إلى صراط مستقيم.", "أخرجه مسلم"],
-        ["دعاء 45", "اللهم أحسنت خلقي فأحسن خلقي.", "أخرجه أحمد"],
-        ["دعاء 46", "رب اغفر لي وتب علي إنك أنت التواب الغفور.", "أخرجه أحمد والترمذي"],
-        ["دعاء 47", "اللهم أعوذ برضاك من سخطك، وبمعافاتك من عقوبتك، وأعوذ بك منك، لا أحصي ثناء عليك، أنت كما أثنيت على نفسك.", "أخرجه مسلم"],
-        ["دعاء 48", "دعوة ذي النون، إذ دعا في بطن الحوت، قال: لا إله إلا أنت، سبحانك إني كنت من الظالمين : ما دعا بها أحد قط إلا استجيب له.", "رواه أحمد"],
-        ["دعاء 49", "اللهم ضع في أرضنا بركتها وزينتها وسكنها.", "رواه الطبراني في الأوسط"],
-        ["دعاء 50", "رب أعني، ولا تعن علي، وانصرني ولا تنصر علي، وامكر لي ولا تمكر علي، واهدني ويسر الهدى لي، وانصرني على من بغى علي، رب اجعلني لك شاكراً، لك ذاكراً، لك راهباً، لك مطواعاً، لك مخبتاً، إليك أواهاً منيباً، رب تقبل توبتي، واغسل حوبتي، وأجب دعواتي، وثبت حجتي، وسدد لساني، واهد قلبي، واسلل سخيمة صدري.", "رواه أبو داود"]
-      ],
-      morning: [
-        ["1 - سيد الاستغفار", "اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت.", "رواه البخاري"],
-        ["2 - ذكر الصباح", "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.", "صحيح؛ رواه الترمذي"],
-        ["3 - فطرة الإسلام وكلمة الإخلاص", "أصبحنا على فِطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد -صلى الله عليه وسلم- ومِلة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين.", "صحيح؛ رواه أحمد"],
-        ["4 - سؤال العافية والحفظ", "اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي، وأهلي ومالي، اللهم استُر عوراتي، وآمِن رَوعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي.", "صحيح؛ رواه أبو داود"],
-        ["5 - العافية والاستعاذة (ثلاث مرات)", "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت (3 مرات). اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت (3 مرات).", "حسن؛ رواه أحمد"],
-        ["6 - أصبحنا وأصبح الملك لله", "أصبحنا وأصبح المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم، وخير ما بعده، وأعوذ بك من شرِّ ما في هذا اليوم، وشر ما بعده.", "رواه مسلم"],
-        ["7 - آية الكرسي والمعوذات", "قراءة آية الكرسي وسور الإخلاص والفلق والناس (3 مرات).", "صحيح؛ رواه الحاكم وأبو داود"],
-        ["8 - بسم الله الذي لا يضر (ثلاث مرات)", "بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (ثلاث مرات).", "صحيح؛ رواه الترمذي"],
-        ["9 - سبحان الله وبحمده (مائة مرة)", "سبحان الله وبحمده (مائة مرة).", "رواه مسلم"]
-      ],
-      evening: [
-        ["1 - سيد الاستغفار (مساءً)", "اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت.", "رواه البخاري"],
-        ["2 - ذكر المساء", "اللهم بك أمسينا، وبك أصبَحنا، وبك نحيا، وبك نموت، وإليك المصير.", "صحيح؛ رواه الترمذي"],
-        ["3 - أمسينا على فطرة الإسلام", "أمسينا على فِطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد -صلى الله عليه وسلم- ومِلة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين.", "صحيح؛ رواه أحمد"],
-        ["4 - العافية والحفظ مساءً", "اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي، وأهلي ومالي.", "صحيح؛ رواه أبو داود"],
-        ["5 - أمسينا وأمسى الملك لله", "أمسينا وأمسى المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، ربِّ أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شرِّ ما في هذه الليلة، وشر ما بعدها.", "رواه مسلم"],
-        ["6 - بسم الله الذي لا يضر مساءً (ثلاث مرات)", "بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم (ثلاث مرات).", "صحيح؛ رواه الترمذي"],
-        ["7 - سبحان الله وبحمده مساءً (مائة مرة)", "سبحان الله وبحمده (مائة مرة).", "رواه مسلم"]
-      ],
-      sleep: [
-        ["باسمك اللهم أموت وأحيا", "باسمك اللهم أموت وأحيا.", "متفق عليه"],
-        ["آية الكرسي قبل النوم", "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ…", "رواه البخاري"],
-        ["اللهم قني عذابك", "اللهم قني عذابك يوم تبعث عبادك (ثلاث مرات).", "رواه أبو داود والترمذي"]
-      ],
-      chapters: [
-        ["باب ما يقول إذا استيقَظ من منامه", "«الحمد لله الذي أحيانًا بعد ما أماتنا وإليه النشور».", "أذكار الاستيقاظ"],
-        ["باب الوضوء والفراغ منه", "«أشهد أنْ لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله».", "الوضوء"],
-        ["باب الخروج والدخول من المنزل", "«بسم الله، توكَّلت على الله، ولا حول ولا قوة إلا بالله».", "المنزل والصلاة"],
-        ["باب دعاء الاستخارة والصيام", "«اللهم إني أستخيرك بعلمك…» و«ذهب الظمأ وابتلَّت العروق، وثبت الأجر - إن شاء الله».", "الاستخارة والصيام"],
-        ["باب السفر والكرب والهم", "«سبحان الذي سخر لنا هذا وما كنا له مقرنين» و«لا إله إلا أنت سبحانك إني كنت من الظالمين».", "السفر والفرج"]
-      ]
-    };
-
-    const gameBlocksDhikr = [
-      "سبحان الله وبحمده",
-      "الحمد لله رب العالمين",
-      "لا إله إلا الله وحده لا شريك له",
-      "الله أكبر كبيرًا",
-      "أستغفر الله العظيم وأتوب إليه",
-      "اللهم صل وسلم على نبينا محمد ﷺ",
-      "لا حول ولا قوة إلا بالله العلي العظيم",
-      "سبحان الله وبحمده سبحان الله العظيم"
     ];
 
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
-        return {
-          ...defaultState,
-          ...raw,
-          customItems: { ...defaultState.customItems, ...(raw.customItems || {}) }
-        };
-      } catch (e) {
-        return { ...defaultState };
-      }
-    }
+    /**
+     * =========================================================================
+     * 2. ALL 27 GOVERNORATES OF EGYPT (مواقيت محافظات مصر)
+     * Offset in minutes relative to Cairo (positive = later, negative = earlier)
+     * =========================================================================
+     */
+    const EGYPT_GOVERNORATES = [
+      { id: 'cairo', name: 'القاهرة', region: 'القاهرة الكبرى', offsetMin: 0 },
+      { id: 'giza', name: 'الجيزة', region: 'القاهرة الكبرى', offsetMin: 1 },
+      { id: 'alexandria', name: 'الإسكندرية', region: 'الساحل الشمالي والدلتا', offsetMin: 5 },
+      { id: 'dakahlia', name: 'الدقهلية', region: 'دلتا النيل', offsetMin: -2 },
+      { id: 'red_sea', name: 'البحر الأحمر', region: 'البحر الأحمر', offsetMin: -9 },
+      { id: 'beheira', name: 'البحيرة', region: 'دلتا النيل', offsetMin: 3 },
+      { id: 'faiyum', name: 'الفيوم', region: 'شمال الصعيد', offsetMin: 2 },
+      { id: 'gharbia', name: 'الغربية', region: 'دلتا النيل', offsetMin: 1 },
+      { id: 'ismailia', name: 'الإسماعيلية', region: 'إقليم القناة', offsetMin: -4 },
+      { id: 'monufia', name: 'المنوفية', region: 'دلتا النيل', offsetMin: 1 },
+      { id: 'minya', name: 'المنيا', region: 'مصر الوسطى', offsetMin: 3 },
+      { id: 'qalyubia', name: 'القليوبية', region: 'القاهرة الكبرى', offsetMin: 0 },
+      { id: 'new_valley', name: 'الوادي الجديد', region: 'الصحراء الغربية', offsetMin: 14 },
+      { id: 'suez', name: 'السويس', region: 'إقليم القناة', offsetMin: -4 },
+      { id: 'sharqia', name: 'الشرقية', region: 'دلتا النيل', offsetMin: -2 },
+      { id: 'aswan', name: 'أسوان', region: 'أقصى جنوب الصعيد', offsetMin: -3 },
+      { id: 'asyut', name: 'أسيوط', region: 'مصر الوسطى', offsetMin: 1 },
+      { id: 'beni_suef', name: 'بني سويف', region: 'شمال الصعيد', offsetMin: 2 },
+      { id: 'port_said', name: 'بورسعيد', region: 'إقليم القناة', offsetMin: -4 },
+      { id: 'damietta', name: 'دمياط', region: 'دلتا النيل', offsetMin: -2 },
+      { id: 'south_sinai', name: 'جنوب سيناء', region: 'شبه جزيرة سيناء', offsetMin: -7 },
+      { id: 'kafr_el_sheikh', name: 'كفر الشيخ', region: 'دلتا النيل', offsetMin: 1 },
+      { id: 'matrouh', name: 'مطروح', region: 'الساحل الشمالي الغربي', offsetMin: 16 },
+      { id: 'luxor', name: 'الأقصر', region: 'جنوب الصعيد', offsetMin: -3 },
+      { id: 'qena', name: 'قنا', region: 'جنوب الصعيد', offsetMin: -4 },
+      { id: 'north_sinai', name: 'شمال سيناء', region: 'شبه جزيرة سيناء', offsetMin: -6 },
+      { id: 'sohag', name: 'سوهاج', region: 'جنوب الصعيد', offsetMin: 0 }
+    ];
 
-    function saveState(st) {
-      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(st)); } catch (e) {}
-    }
+    let selectedGovId = 'cairo';
+    let manualOffsetMinutes = 0;
 
-    let state = loadState();
-    let currentKind = "duas";
+    /**
+     * Computes realistic seasonal Cairo prayer minutes from midnight for a given Date,
+     * then applies governorate offset + manual fine-tuning.
+     */
+    function getPrayerTimesForGovernorate(gov, dateObj = new Date()) {
+      const startOfYear = new Date(dateObj.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((dateObj - startOfYear) / 86400000);
+      // Seasonal solar variation wave across the year
+      const seasonalWave = Math.cos(((dayOfYear - 172) / 365) * Math.PI * 2);
 
-    function applyFullConfig() {
-      document.documentElement.style.setProperty("--gold", state.goldColor || "#d9b76b");
-      const brandEl = document.getElementById("shafeBrandName");
-      const pageTitleEl = document.getElementById("shafePageTitle");
-      const heroTitleEl = document.getElementById("shafeHeroTitle");
-      const heroSubEl = document.getElementById("shafeHeroSubtitle");
+      // Base Cairo minutes from 00:00
+      const baseFajr = Math.round(308 - seasonalWave * 52);     // ~04:24 - 06:00
+      const baseSunrise = Math.round(396 - seasonalWave * 45);  // ~05:51 - 07:21
+      const baseDhuhr = Math.round(714 + seasonalWave * 9);     // ~11:45 - 12:03
+      const baseAsr = Math.round(905 - seasonalWave * 38);      // ~14:27 - 15:43
+      const baseMaghrib = Math.round(1078 + seasonalWave * 48); // ~17:10 - 18:46
+      const baseIsha = Math.round(1196 + seasonalWave * 42);    // ~19:14 - 20:38
 
-      if (brandEl) brandEl.textContent = state.appName || "الشافع لك";
-      if (pageTitleEl) pageTitleEl.textContent = `${state.appName || "الشافع لك"} — المصحف والأذكار ومواقيت الصلاة`;
-      if (heroTitleEl && state.heroTitle) heroTitleEl.textContent = state.heroTitle;
-      if (heroSubEl && state.heroSubtitle) heroSubEl.textContent = state.heroSubtitle;
+      const totalShift = (gov.offsetMin || 0) + manualOffsetMinutes;
 
-      const gameBox = document.getElementById("shafe-amer-game-box");
-      const adhkarBox = document.getElementById("shafe-adhkar-duas-box");
-      const broadcastBox = document.getElementById("shafe-broadcast-box");
-      const supportBox = document.getElementById("shafe-support-box");
-
-      if (gameBox) gameBox.style.display = state.showGame ? "" : "none";
-      if (adhkarBox) adhkarBox.style.display = state.showAdhkar ? "" : "none";
-      if (broadcastBox) broadcastBox.style.display = state.showBroadcast ? "" : "none";
-      if (supportBox) supportBox.style.display = state.showSupport ? "" : "none";
-
-      if (document.getElementById("ctrlAppName")) document.getElementById("ctrlAppName").value = state.appName || "";
-      if (document.getElementById("ctrlGoldColor")) document.getElementById("ctrlGoldColor").value = state.goldColor || "#d9b76b";
-      if (document.getElementById("ctrlHeroTitle")) document.getElementById("ctrlHeroTitle").value = state.heroTitle || "";
-      if (document.getElementById("ctrlHeroSubtitle")) document.getElementById("ctrlHeroSubtitle").value = state.heroSubtitle || "";
-      if (document.getElementById("ctrlShowGame")) document.getElementById("ctrlShowGame").checked = Boolean(state.showGame);
-      if (document.getElementById("ctrlShowAdhkar")) document.getElementById("ctrlShowAdhkar").checked = Boolean(state.showAdhkar);
-      if (document.getElementById("ctrlShowBroadcast")) document.getElementById("ctrlShowBroadcast").checked = Boolean(state.showBroadcast);
-      if (document.getElementById("ctrlShowSupport")) document.getElementById("ctrlShowSupport").checked = Boolean(state.showSupport);
-    }
-
-    function renderAdhkarList() {
-      const listEl = document.getElementById("shafeAdhkarList");
-      const countEl = document.getElementById("shafeAdhkarCount");
-      const searchVal = (document.getElementById("shafeAdhkarSearch")?.value || "").trim();
-      if (!listEl) return;
-
-      const merged = [
-        ...(shafeData[currentKind] || []),
-        ...((state.customItems && state.customItems[currentKind]) || [])
+      return [
+        { key: 'fajr', name: 'الفجر', minutes: baseFajr + totalShift },
+        { key: 'sunrise', name: 'الشروق', minutes: baseSunrise + totalShift },
+        { key: 'dhuhr', name: 'الظهر', minutes: baseDhuhr + totalShift },
+        { key: 'asr', name: 'العصر', minutes: baseAsr + totalShift },
+        { key: 'maghrib', name: 'المغرب', minutes: baseMaghrib + totalShift },
+        { key: 'isha', name: 'العشاء', minutes: baseIsha + totalShift }
       ];
+    }
 
-      const filtered = merged.filter(([title, body, src]) => {
-        if (!searchVal) return true;
-        return title.includes(searchVal) || body.includes(searchVal) || (src || "").includes(searchVal);
+    function formatMinutesTo12Or24(totalMinutes) {
+      const normalized = ((Math.round(totalMinutes) % 1440) + 1440) % 1440;
+      const h24 = Math.floor(normalized / 60);
+      const mins = normalized % 60;
+      const period = h24 >= 12 ? 'م' : 'ص';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      const hh = String(h12).padStart(2, '0');
+      const mm = String(mins).padStart(2, '0');
+      return `${hh}:${mm} ${period}`;
+    }
+
+    function formatDurationHMS(secondsTotal) {
+      const sec = Math.max(0, Math.floor(secondsTotal));
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function initPrayerSection() {
+      const selectEl = document.getElementById('governorateSelect');
+      selectEl.innerHTML = EGYPT_GOVERNORATES.map(
+        (g) => `<option value="${g.id}" ${g.id === selectedGovId ? 'selected' : ''}>${g.name} (${g.region})</option>`
+      ).join('');
+
+      renderPrayerUI();
+      renderAllGovernoratesTable();
+    }
+
+    function handleGovernorateChange(govId) {
+      selectedGovId = govId;
+      document.getElementById('governorateSelect').value = govId;
+      renderPrayerUI();
+      renderAllGovernoratesTable();
+    }
+
+    function adjustOffsetMinutes(delta) {
+      manualOffsetMinutes += delta;
+      renderPrayerUI();
+      renderAllGovernoratesTable();
+      showToast(`تم تحديث التعديل اليدوي إلى ${manualOffsetMinutes > 0 ? '+' : ''}${manualOffsetMinutes} دقيقة`);
+    }
+
+    function resetPrayerOffset() {
+      manualOffsetMinutes = 0;
+      renderPrayerUI();
+      renderAllGovernoratesTable();
+      showToast('تمت إعادة ضبط التوقيت إلى الوضع الافتراضي');
+    }
+
+    function renderPrayerUI() {
+      const now = new Date();
+      const gov = EGYPT_GOVERNORATES.find((g) => g.id === selectedGovId) || EGYPT_GOVERNORATES[0];
+      const prayers = getPrayerTimesForGovernorate(gov, now);
+
+      const nowSecondsOfDay = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+      // Find next upcoming prayer today, or Fajr tomorrow
+      let nextPrayer = null;
+      let nextPrayerSeconds = null;
+
+      for (const p of prayers) {
+        const pSec = (((p.minutes * 60) % 86400) + 86400) % 86400;
+        if (pSec > nowSecondsOfDay) {
+          nextPrayer = p;
+          nextPrayerSeconds = pSec;
+          break;
+        }
+      }
+
+      if (!nextPrayer) {
+        const fajrTomorrow = prayers[0];
+        const fajrSec = (((fajrTomorrow.minutes * 60) % 86400) + 86400) % 86400;
+        nextPrayer = { ...fajrTomorrow, name: 'الفجر (غداً)' };
+        nextPrayerSeconds = fajrSec + 86400;
+      }
+
+      const remainingSec = nextPrayerSeconds - nowSecondsOfDay;
+      const countdownFormatted = formatDurationHMS(remainingSec);
+      const nextTimeFormatted = formatMinutesTo12Or24(nextPrayer.minutes);
+
+      // Update Prayers Tab Summary
+      document.getElementById('prayerSelectedGovLabel').textContent = gov.name;
+      document.getElementById('prayerGovRegion').textContent = `${gov.region} • فارق عن القاهرة: ${gov.offsetMin >= 0 ? '+' : ''}${gov.offsetMin} د`;
+      document.getElementById('prayerNextName').textContent = nextPrayer.name;
+      document.getElementById('prayerNextTimeLabel').textContent = `الساعة ${nextTimeFormatted}`;
+      document.getElementById('prayerCountdown').textContent = countdownFormatted;
+      document.getElementById('prayerAdjustmentNote').textContent = `تعديل يدوي: ${manualOffsetMinutes >= 0 ? '+' : ''}${manualOffsetMinutes} دقيقة`;
+
+      // Update Home Tab Summary
+      document.getElementById('homeGovName').textContent = gov.name;
+      document.getElementById('homeNextPrayerName').textContent = nextPrayer.name;
+      document.getElementById('homeNextPrayerCountdown').textContent = countdownFormatted;
+      document.getElementById('homeLiveClock').textContent = now.toLocaleTimeString('ar-EG', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
       });
 
-      if (countEl) countEl.textContent = `${filtered.length} عنصر`;
-
-      listEl.innerHTML = filtered.length
-        ? filtered.map(([title, body, src]) => `
-            <div class="shafe-ext-card">
-              <div class="shafe-ext-card-title">${title}</div>
-              <p class="shafe-ext-card-body">${body}</p>
-              ${src ? `<span class="shafe-ext-source">${src}</span>` : ""}
-            </div>
-          `).join("")
-        : `<div class="shafe-ext-card"><p class="shafe-ext-card-body">لا توجد نتائج مطابقة لبحثك.</p></div>`;
-    }
-
-    function getBroadcasts() {
-      try { return JSON.parse(localStorage.getItem(BROADCAST_KEY) || "[]"); } catch (e) { return []; }
-    }
-
-    function renderBroadcastUI() {
-      const list = getBroadcasts();
-      const banner = document.getElementById("shafeBroadcastBanner");
-      const bannerText = document.getElementById("shafeBroadcastText");
-      const histEl = document.getElementById("shafeBroadcastHistory");
-
-      if (list.length > 0 && banner && bannerText) {
-        const latest = list[0];
-        bannerText.textContent = `${latest.title ? latest.title + " — " : ""}${latest.text}`;
-        banner.classList.add("show");
-      } else if (banner) {
-        banner.classList.remove("show");
-      }
-
-      if (histEl) {
-        histEl.innerHTML = list.slice(0, 5).map(item => `
-          <div class="shafe-ext-card">
-            <div class="shafe-ext-card-title">${item.title || "رسالة جماعية"} — ${item.time}</div>
-            <p class="shafe-ext-card-body" style="font-family:inherit;font-size:0.85rem;line-height:1.7">${item.text}</p>
-          </div>
-        `).join("");
-      }
-    }
-
-    function renderSupportReplies() {
-      const repliesEl = document.getElementById("shafeSupportReplies");
-      if (!repliesEl) return;
-      let msgs = [];
-      try { msgs = JSON.parse(localStorage.getItem(SUPPORT_KEY) || "[]"); } catch (e) {}
-      repliesEl.innerHTML = msgs.slice(0, 5).map(m => `
-        <div class="shafe-ext-card">
-          <div class="shafe-ext-card-title">${m.sender || "مستخدم"} — ${m.time || ""}</div>
-          <p class="shafe-ext-card-body" style="font-family:inherit;font-size:0.85rem;line-height:1.7">${m.text}</p>
-          ${m.reply ? `<div class="shafe-ext-source">رد الدعم: ${m.reply}</div>` : `<span class="shafe-ext-source">تم الإرسال</span>`}
-        </div>
-      `).join("");
-    }
-
-    // لعبة عامر لابس الجلابية يقفز على بلوكات الأذكار وتحته هاوية بعيدة
-    function initAmerGame() {
-      const canvas = document.getElementById("amerGameCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-
-      let bestScore = Number(localStorage.getItem("shafe_amer_best_v1") || 0);
-      const bestBadge = document.getElementById("amerBestScoreBadge");
-      if (bestBadge) bestBadge.textContent = `أعلى نتيجة: ${bestScore}`;
-
-      let score = 0;
-      let passedCount = 0;
-      let gameOver = false;
-      let moveDir = 0;
-
-      const amer = {
-        x: 90,
-        y: 120,
-        w: 32,
-        h: 44,
-        vx: 0,
-        vy: 0,
-        grounded: false
+      // Render 6 Prayer Cards
+      const gridEl = document.getElementById('prayerCardsGrid');
+      const icons = {
+        fajr: '🌅',
+        sunrise: '☀️',
+        dhuhr: '🌞',
+        asr: '🌤️',
+        maghrib: '🌇',
+        isha: '🌙'
       };
 
-      const gravity = 0.55;
-      const jumpPower = -11.5;
+      gridEl.innerHTML = prayers
+        .map((p) => {
+          const isNext = nextPrayer.name.startsWith(p.name);
+          return `
+            <div class="rounded-2xl p-4 border transition-all ${
+              isNext
+                ? 'bg-gradient-to-b from-gold/25 to-night-950 border-gold shadow-lg scale-[1.01]'
+                : 'bg-night-950/75 border-white/10 hover:border-gold/30'
+            }">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xl">${icons[p.key] || '🕌'}</span>
+                ${isNext ? '<span class="rounded-full bg-gold text-night-950 px-2 py-0.5 text-[10px] font-extrabold">القادمة</span>' : ''}
+              </div>
+              <div class="text-sm font-bold text-stone-200">${p.name}</div>
+              <div class="font-mono text-lg sm:text-xl font-extrabold text-gold-soft mt-1">${formatMinutesTo12Or24(p.minutes)}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
 
-      function createBlocks() {
-        const arr = [];
-        for (let i = 0; i < 6; i++) {
-          arr.push({
-            x: 50 + i * 165,
-            y: 175 - ((i % 2) * 24),
-            w: 125,
-            h: 22,
-            dhikr: gameBlocksDhikr[i % gameBlocksDhikr.length],
-            visited: i === 0
-          });
-        }
-        return arr;
+    function renderAllGovernoratesTable() {
+      const tbody = document.getElementById('allGovernoratesTbody');
+      const query = (document.getElementById('govSearchInput')?.value || '').trim();
+      const now = new Date();
+
+      const filtered = EGYPT_GOVERNORATES.filter(
+        (g) => !query || g.name.includes(query) || g.region.includes(query)
+      );
+
+      tbody.innerHTML = filtered
+        .map((g) => {
+          const times = getPrayerTimesForGovernorate(g, now);
+          const isSelected = g.id === selectedGovId;
+          return `
+            <tr class="${isSelected ? 'bg-gold/15' : 'hover:bg-white/5'}">
+              <td class="py-2.5 px-3 font-bold text-white whitespace-nowrap">
+                ${g.name}
+                <span class="block text-[11px] font-normal text-stone-400">${g.region}</span>
+              </td>
+              ${times
+                .map(
+                  (t) =>
+                    `<td class="py-2.5 px-3 font-mono text-xs text-stone-200 whitespace-nowrap">${formatMinutesTo12Or24(t.minutes)}</td>`
+                )
+                .join('')}
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <button type="button" onclick="handleGovernorateChange('${g.id}')" class="rounded-lg px-2.5 py-1 text-xs font-bold ${
+                  isSelected ? 'bg-gold text-night-950' : 'bg-white/10 text-gold-soft hover:bg-white/20'
+                }">
+                  ${isSelected ? 'محددة ✓' : 'اختيار'}
+                </button>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * =========================================================================
+     * 3. AMER'S DHIKR & DUA PLATFORMER + 1000 PTS UMRAH/HAJJ KAABA TAWAF
+     * =========================================================================
+     */
+    const MILESTONE_POINTS = 1000;
+    const gameState = {
+      score: 0,
+      mode: 'platforms', // 'platforms' | 'choice' | 'kaaba'
+      journeyType: 'umrah', // 'umrah' | 'hajj'
+      milestoneTriggered: false,
+      amer: {
+        x: 120,
+        y: 250,
+        vx: 0,
+        vy: 0,
+        w: 36,
+        h: 48,
+        onGround: false
+      },
+      blocks: [],
+      particles: [],
+      keys: { left: false, right: false },
+      tawafAngle: 0,
+      pilgrims: [],
+      lastTime: performance.now()
+    };
+
+    const canvas = document.getElementById('amerGameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeGameCanvas() {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = parent.clientWidth;
+      const height = parent.clientHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      generateDhikrBlocks(width, height);
+    }
+
+    function generateDhikrBlocks(width = 800, height = 440) {
+      const safeW = Math.max(340, width);
+      const safeH = Math.max(340, height);
+      const groundY = safeH - 54;
+
+      const layouts = [
+        { xRatio: 0.14, yOffset: 85 },
+        { xRatio: 0.36, yOffset: 145 },
+        { xRatio: 0.58, yOffset: 105 },
+        { xRatio: 0.78, yOffset: 175 },
+        { xRatio: 0.24, yOffset: 225 },
+        { xRatio: 0.50, yOffset: 245 },
+        { xRatio: 0.72, yOffset: 270 }
+      ];
+
+      gameState.blocks = layouts.map((pos, idx) => {
+        const dhikr = DHIKR_BLOCKS[idx % DHIKR_BLOCKS.length];
+        const bw = Math.min(168, Math.max(122, safeW * 0.2));
+        return {
+          id: `${dhikr.id}-${idx}`,
+          dhikr,
+          x: Math.min(safeW - bw - 16, Math.max(16, safeW * pos.xRatio - bw / 2)),
+          y: Math.max(70, groundY - pos.yOffset),
+          w: bw,
+          h: 34,
+          pulse: 0,
+          landedCooldown: 0
+        };
+      });
+
+      gameState.amer.x = Math.min(safeW - 60, Math.max(30, gameState.amer.x));
+      gameState.amer.y = Math.min(groundY - gameState.amer.h, gameState.amer.y);
+    }
+
+    function initPilgrims() {
+      gameState.pilgrims = Array.from({ length: 12 }, (_, i) => ({
+        radiusX: 95 + (i % 3) * 28,
+        radiusY: 54 + (i % 3) * 15,
+        angle: (i / 12) * Math.PI * 2,
+        speed: (i % 2 === 0 ? 0.55 : 0.45) + (i % 3) * 0.08,
+        robeColor: i % 3 === 0 ? '#f8fafc' : i % 3 === 1 ? '#e5b84b' : '#cbd5e1'
+      }));
+    }
+
+    function addGamePoints(pts, sourceLabel = '') {
+      if (gameState.mode === 'kaaba') return;
+      gameState.score += pts;
+      updateGameHUD();
+
+      if (gameState.score >= MILESTONE_POINTS && !gameState.milestoneTriggered) {
+        gameState.milestoneTriggered = true;
+        gameState.mode = 'choice';
+        document.getElementById('kaabaChoiceModal').classList.remove('hidden');
+        speakDhikrChime('مبارك! بلغ عامر ألف نقطة، اختر العمرة أو الحج');
+      } else if (sourceLabel) {
+        showToast(`${sourceLabel} (+${pts} نقطة)`);
+      }
+    }
+
+    function boostPointsForTesting() {
+      if (gameState.mode === 'kaaba') {
+        gameState.tawafAngle += 0.6;
+        showToast('عامر يواصل الطواف بخشوع حول الكعبة المشرفة 🕋');
+        return;
+      }
+      addGamePoints(250, 'إضافة نقاط ذكر وتلاوة');
+    }
+
+    function updateGameHUD() {
+      const score = gameState.score;
+      document.getElementById('gameScoreDisplay').textContent = score;
+      document.getElementById('navScoreBadge').textContent = score;
+
+      const pct = Math.min(100, Math.round((score / MILESTONE_POINTS) * 100));
+      document.getElementById('gameProgressBar').style.width = `${pct}%`;
+      document.getElementById('gameProgressPercent').textContent = `${pct}%`;
+
+      if (gameState.mode === 'kaaba') {
+        const label = gameState.journeyType === 'hajj' ? 'رحلة الحج حول الكعبة' : 'رحلة العمرة حول الكعبة';
+        document.getElementById('gameStageDisplay').textContent = label;
+        document.getElementById('gameProgressText').textContent = `عامر يؤدي ${gameState.journeyType === 'hajj' ? 'الحج' : 'العمرة'} الآن وسط الطائفين`;
+      } else {
+        document.getElementById('gameStageDisplay').textContent = 'بلوكات الذكر';
+        document.getElementById('gameProgressText').textContent = `تقدم عامر نحو رحلة الكعبة المشرفة: ${Math.min(score, MILESTONE_POINTS)} / ${MILESTONE_POINTS} نقطة`;
+      }
+    }
+
+    function startKaabaJourney(type) {
+      gameState.journeyType = type;
+      gameState.mode = 'kaaba';
+      gameState.tawafAngle = 0;
+      document.getElementById('kaabaChoiceModal').classList.add('hidden');
+      updateGameHUD();
+
+      const msg =
+        type === 'hajj'
+          ? 'لبيك اللهم حجاً — وصل عامر إلى المسجد الحرام ويطوف حول الكعبة مع الحجاج!'
+          : 'لبيك اللهم عمرة — وصل عامر إلى المسجد الحرام ويطوف حول الكعبة مع المعتمرين!';
+      showToast(msg);
+      speakDhikrChime(type === 'hajj' ? 'لبيك اللهم حجاً' : 'لبيك اللهم عمرة');
+    }
+
+    function resetAmerGame() {
+      gameState.score = 0;
+      gameState.mode = 'platforms';
+      gameState.milestoneTriggered = false;
+      gameState.tawafAngle = 0;
+      gameState.amer.vx = 0;
+      gameState.amer.vy = 0;
+      gameState.amer.onGround = false;
+      document.getElementById('kaabaChoiceModal').classList.add('hidden');
+      const parent = canvas.parentElement;
+      if (parent) {
+        gameState.amer.x = parent.clientWidth * 0.5;
+        gameState.amer.y = parent.clientHeight - 130;
+      }
+      updateGameHUD();
+      showToast('تم بدء جولة جديدة للبطل عامر');
+    }
+
+    function triggerAmerJump() {
+      if (gameState.mode !== 'platforms') return;
+      if (gameState.amer.onGround || Math.abs(gameState.amer.vy) < 1.2) {
+        gameState.amer.vy = -540;
+        gameState.amer.onGround = false;
+        spawnParticles(gameState.amer.x + gameState.amer.w / 2, gameState.amer.y + gameState.amer.h, '#f5d787', 8);
+      }
+    }
+
+    function moveAmerStep(dir) {
+      if (gameState.mode !== 'platforms') return;
+      gameState.amer.vx = dir * 240;
+    }
+
+    function selectBlockDhikr(block) {
+      block.pulse = 1;
+      document.getElementById('activeBlockTypeBadge').textContent = `${block.dhikr.type} • ${block.dhikr.shortLabel}`;
+      document.getElementById('activeBlockText').textContent = block.dhikr.arabic;
+      document.getElementById('activeBlockFadl').textContent = `الفضل: ${block.dhikr.fadl}`;
+      spawnParticles(block.x + block.w / 2, block.y + block.h / 2, '#34d399', 10);
+      speakDhikrChime(block.dhikr.arabic);
+    }
+
+    function spawnParticles(x, y, color, count = 10) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 40 + Math.random() * 90;
+        gameState.particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 30,
+          life: 0.55 + Math.random() * 0.25,
+          maxLife: 0.8,
+          color,
+          r: 2.5 + Math.random() * 2.5
+        });
+      }
+    }
+
+    // Canvas click/tap detection on blocks
+    canvas.addEventListener('click', (e) => {
+      if (gameState.mode === 'kaaba') {
+        gameState.tawafAngle += 0.35;
+        spawnParticles(canvas.clientWidth / 2, canvas.clientHeight / 2 + 12, '#f5d787', 12);
+        return;
+      }
+      if (gameState.mode !== 'platforms') return;
+
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      const clickedBlock = gameState.blocks.find(
+        (b) => px >= b.x - 6 && px <= b.x + b.w + 6 && py >= b.y - 6 && py <= b.y + b.h + 6
+      );
+
+      if (clickedBlock) {
+        selectBlockDhikr(clickedBlock);
+      } else {
+        // Clicking open sky/ground makes Amer jump toward tap X
+        if (px < gameState.amer.x) gameState.amer.vx = -210;
+        else if (px > gameState.amer.x + gameState.amer.w) gameState.amer.vx = 210;
+        triggerAmerJump();
+      }
+    });
+
+    // Keyboard controls for game
+    window.addEventListener('keydown', (e) => {
+      if (document.getElementById('section-game').classList.contains('hidden')) return;
+      if (e.code === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        gameState.keys.left = true;
+      } else if (e.code === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        gameState.keys.right = true;
+      } else if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        e.preventDefault();
+        triggerAmerJump();
+      }
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        gameState.keys.left = false;
+      } else if (e.code === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        gameState.keys.right = false;
+      }
+    });
+
+    function updateGamePhysics(dt) {
+      const w = canvas.clientWidth || 800;
+      const h = canvas.clientHeight || 440;
+      const groundY = h - 54;
+
+      // Update particles
+      for (let i = gameState.particles.length - 1; i >= 0; i--) {
+        const pt = gameState.particles[i];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vy += 180 * dt;
+        pt.life -= dt;
+        if (pt.life <= 0) gameState.particles.splice(i, 1);
       }
 
-      let blocks = createBlocks();
-      let activeDhikr = blocks[0].dhikr;
-
-      function updateHud() {
-        const scoreEl = document.getElementById("amerScoreText");
-        const blocksEl = document.getElementById("amerBlocksText");
-        const statusEl = document.getElementById("amerStatusText");
-        const dhikrEl = document.getElementById("amerCurrentDhikr");
-
-        if (scoreEl) scoreEl.textContent = `النقاط: ${score}`;
-        if (blocksEl) blocksEl.textContent = `البلوك: ${passedCount + 1}`;
-        if (dhikrEl) dhikrEl.textContent = activeDhikr;
-        if (statusEl) {
-          statusEl.textContent = gameOver
-            ? "سقط عامر في الهاوية! اضغط إعادة للبدء"
-            : "عامر يقفز بين البلوكات والهاوية بعيدة بالأسفل";
+      if (gameState.mode === 'kaaba') {
+        gameState.tawafAngle += dt * 0.65;
+        for (const p of gameState.pilgrims) {
+          p.angle += p.speed * dt;
         }
-        if (score > bestScore) {
-          bestScore = score;
-          try { localStorage.setItem("shafe_amer_best_v1", String(bestScore)); } catch (e) {}
-          if (bestBadge) bestBadge.textContent = `أعلى نتيجة: ${bestScore}`;
+        return;
+      }
+
+      if (gameState.mode !== 'platforms') return;
+
+      const amer = gameState.amer;
+      const prevBottom = amer.y + amer.h;
+
+      // Horizontal movement
+      if (gameState.keys.left) {
+        amer.vx = -250;
+      } else if (gameState.keys.right) {
+        amer.vx = 250;
+      } else {
+        amer.vx *= Math.pow(0.001, dt);
+      }
+
+      amer.x += amer.vx * dt;
+      if (amer.x < 10) amer.x = 10;
+      if (amer.x + amer.w > w - 10) amer.x = w - 10 - amer.w;
+
+      // Vertical gravity
+      amer.vy += 1280 * dt;
+      amer.y += amer.vy * dt;
+      amer.onGround = false;
+
+      // Block collisions (landing on top of Dhikr/Dua blocks)
+      for (const b of gameState.blocks) {
+        if (b.pulse > 0) b.pulse = Math.max(0, b.pulse - dt * 2.5);
+        if (b.landedCooldown > 0) b.landedCooldown = Math.max(0, b.landedCooldown - dt);
+
+        const withinX = amer.x + amer.w - 6 > b.x && amer.x + 6 < b.x + b.w;
+        const newBottom = amer.y + amer.h;
+
+        if (withinX && amer.vy >= 0 && prevBottom <= b.y + 12 && newBottom >= b.y) {
+          amer.y = b.y - amer.h;
+          amer.vy = 0;
+          amer.onGround = true;
+
+          if (b.landedCooldown <= 0) {
+            b.landedCooldown = 1.1;
+            b.pulse = 1;
+            addGamePoints(b.dhikr.points, `ذكر: ${b.dhikr.shortLabel}`);
+            spawnParticles(b.x + b.w / 2, b.y, '#e5b84b', 8);
+          }
         }
       }
 
-      function jumpAmer() {
-        if (gameOver) {
-          resetGame();
-          return;
-        }
-        if (amer.grounded) {
-          amer.vy = jumpPower;
-          amer.grounded = false;
-        }
-      }
-
-      function resetGame() {
-        score = 0;
-        passedCount = 0;
-        gameOver = false;
-        moveDir = 0;
-        amer.x = 90;
-        amer.y = 110;
-        amer.vx = 0;
+      // Ground collision
+      if (amer.y + amer.h >= groundY) {
+        amer.y = groundY - amer.h;
         amer.vy = 0;
-        amer.grounded = false;
-        blocks = createBlocks();
-        activeDhikr = blocks[0].dhikr;
-        updateHud();
+        amer.onGround = true;
       }
+    }
 
-      function drawAmerCharacter(x, y) {
-        // رأس عامر + عمامة/طربوش
-        ctx.fillStyle = "#f2c6a0";
-        ctx.beginPath();
-        ctx.arc(x + 16, y + 10, 8, 0, Math.PI * 2);
-        ctx.fill();
+    function drawAmerCharacter(x, y, w, h, label = 'عامر') {
+      ctx.save();
+      // White / gold thobe & ghutra style for Amer
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath();
+      ctx.roundRect(x + 6, y + 18, w - 12, h - 18, 7);
+      ctx.fill();
 
-        // عمامة/غطاء رأس أبيض/ذهبي
-        ctx.fillStyle = "#f8f5ee";
-        ctx.fillRect(x + 7, y + 1, 18, 5);
-        ctx.fillStyle = state.goldColor || "#d9b76b";
-        ctx.fillRect(x + 7, y + 5, 18, 2);
+      // Gold trim belt
+      ctx.fillStyle = '#e5b84b';
+      ctx.fillRect(x + 7, y + h - 14, w - 14, 4);
 
-        // الجلابية (ثوب فضفاض طويل)
-        ctx.fillStyle = "#e8e2d5";
-        ctx.beginPath();
-        ctx.moveTo(x + 9, y + 18);
-        ctx.lineTo(x + 23, y + 18);
-        ctx.lineTo(x + 27, y + 42);
-        ctx.lineTo(x + 5, y + 42);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = "#b8ae9c";
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
+      // Head
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + 11, 9.5, 0, Math.PI * 2);
+      ctx.fill();
 
-        // حزام بسيط على الجلابية
-        ctx.fillStyle = state.goldColor || "#d9b76b";
-        ctx.fillRect(x + 8, y + 28, 16, 3);
+      // Ghutra / cap
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(x + w / 2, y + 9, 10, Math.PI, Math.PI * 2);
+      ctx.fill();
 
-        // القدمان
-        ctx.fillStyle = "#3b2818";
-        ctx.fillRect(x + 8, y + 41, 6, 3);
-        ctx.fillRect(x + 18, y + 41, 6, 3);
-      }
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(x + w / 2 - 4, y + 10, 2.2, 2.5);
+      ctx.fillRect(x + w / 2 + 2, y + 10, 2.2, 2.5);
 
-      function drawAbyss() {
-        // مسافة بعيدة بالأسفل تمثل الهاوية العميقة
-        const abyssY = canvas.height - 26;
+      // Name pill above Amer
+      ctx.font = 'bold 11px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f5d787';
+      ctx.fillText(label, x + w / 2, y - 5);
+      ctx.restore();
+    }
+
+    function drawPlatformsScene(w, h) {
+      const groundY = h - 54;
+
+      // Sky gradient inside canvas
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#071522');
+      grad.addColorStop(1, '#0d2536');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Ground strip
+      ctx.fillStyle = '#11332c';
+      ctx.fillRect(0, groundY, w, h - groundY);
+      ctx.fillStyle = '#e5b84b';
+      ctx.fillRect(0, groundY, w, 3);
+
+      // Dhikr & Dua blocks
+      for (const b of gameState.blocks) {
+        const glow = b.pulse > 0;
         ctx.save();
-        ctx.setLineDash([8, 6]);
-        ctx.strokeStyle = "rgba(244, 217, 154, 0.35)";
-        ctx.beginPath();
-        ctx.moveTo(0, abyssY);
-        ctx.lineTo(canvas.width, abyssY);
-        ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.fillStyle = glow ? '#1c5c4c' : '#122c3d';
+        ctx.strokeStyle = glow ? '#f5d787' : 'rgba(229, 184, 75, 0.55)';
+        ctx.lineWidth = glow ? 2.5 : 1.5;
 
-        ctx.fillStyle = "rgba(244, 217, 154, 0.55)";
-        ctx.font = "bold 12px Tajawal, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("⬇ هاوية بعيدة بالأسفل — احذر السقوط ⬇", canvas.width / 2, canvas.height - 8);
+        ctx.beginPath();
+        ctx.roundRect(b.x, b.y, b.w, b.h, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8f5ec';
+        ctx.font = 'bold 12px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(b.dhikr.shortLabel, b.x + b.w / 2, b.y + b.h / 2 + 1);
         ctx.restore();
       }
 
-      function tick() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Draw Amer
+      drawAmerCharacter(gameState.amer.x, gameState.amer.y, gameState.amer.w, gameState.amer.h, 'عامر');
+    }
 
-        if (!gameOver) {
-          amer.vx = moveDir * 3.6;
-          amer.x += amer.vx;
-          if (amer.x < 10) amer.x = 10;
-          if (amer.x + amer.w > canvas.width - 10) amer.x = canvas.width - 10 - amer.w;
+    function drawKaabaTawafScene(w, h) {
+      const cx = w / 2;
+      const cy = h * 0.56;
 
-          amer.vy += gravity;
-          amer.y += amer.vy;
-          amer.grounded = false;
+      // Haram courtyard gradient
+      const bg = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.7);
+      bg.addColorStop(0, '#1a362f');
+      bg.addColorStop(0.65, '#091822');
+      bg.addColorStop(1, '#050c12');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
 
-          for (const b of blocks) {
-            const withinX = amer.x + amer.w - 4 > b.x && amer.x + 4 < b.x + b.w;
-            const landing = amer.vy >= 0 && amer.y + amer.h >= b.y && amer.y + amer.h <= b.y + b.h + 10;
-            if (withinX && landing) {
-              amer.y = b.y - amer.h;
-              amer.vy = 0;
-              amer.grounded = true;
-              activeDhikr = b.dhikr;
-              if (!b.visited) {
-                b.visited = true;
-                score += 10;
-                passedCount += 1;
-              }
-              updateHud();
-            }
-          }
+      // Tawaf marble concentric rings
+      ctx.save();
+      ctx.strokeStyle = 'rgba(229, 184, 75, 0.22)';
+      ctx.lineWidth = 1.5;
+      for (const [rx, ry] of [
+        [95, 54],
+        [123, 69],
+        [151, 84]
+      ]) {
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
 
-          // تحريك العالم للأمام عندما يتقدم عامر
-          if (amer.x > canvas.width * 0.48) {
-            const shift = amer.x - canvas.width * 0.48;
-            amer.x = canvas.width * 0.48;
-            for (const b of blocks) b.x -= shift;
-          }
+      // Top banner for Umrah / Hajj
+      ctx.save();
+      ctx.fillStyle = 'rgba(5, 12, 18, 0.78)';
+      ctx.beginPath();
+      ctx.roundRect(cx - 175, 16, 350, 42, 14);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(229, 184, 75, 0.5)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
 
-          // إعادة تدوير البلوكات الخلفية وإضافة بلوك جديد بذكر جديد
-          if (blocks.length && blocks[0].x + blocks[0].w < -30) {
-            const lastB = blocks[blocks.length - 1];
-            blocks.shift();
-            const nextIdx = (passedCount + blocks.length) % gameBlocksDhikr.length;
-            blocks.push({
-              x: lastB.x + 165,
-              y: 160 + ((nextIdx % 3) * 14),
-              w: 125,
-              h: 22,
-              dhikr: gameBlocksDhikr[nextIdx],
-              visited: false
-            });
-          }
+      ctx.fillStyle = '#f5d787';
+      ctx.font = 'bold 15px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const bannerText =
+        gameState.journeyType === 'hajj'
+          ? '🕋 لبيك اللهم حجاً — عامر يطوف حول الكعبة المشرفة'
+          : '🌙 لبيك اللهم عمرة — عامر يطوف حول الكعبة المشرفة';
+      ctx.fillText(bannerText, cx, 37);
+      ctx.restore();
 
-          if (amer.y + amer.h >= canvas.height - 14) {
-            gameOver = true;
-            updateHud();
-          }
+      // Draw pilgrims & Amer sorted by vertical Y for natural depth
+      const walkers = gameState.pilgrims.map((p) => ({
+        isAmer: false,
+        x: cx + Math.cos(p.angle) * p.radiusX,
+        y: cy + Math.sin(p.angle) * p.radiusY,
+        color: p.robeColor
+      }));
+
+      const amerRadiusX = 116;
+      const amerRadiusY = 65;
+      walkers.push({
+        isAmer: true,
+        x: cx + Math.cos(gameState.tawafAngle) * amerRadiusX,
+        y: cy + Math.sin(gameState.tawafAngle) * amerRadiusY
+      });
+
+      walkers.sort((a, b) => a.y - b.y);
+
+      // Draw back half of walkers (behind Kaaba)
+      for (const wk of walkers) {
+        if (wk.y < cy) {
+          if (wk.isAmer) drawAmerCharacter(wk.x - 16, wk.y - 42, 32, 42, 'عامر');
+          else drawPilgrim(wk.x, wk.y, wk.color);
         }
-
-        // رسم البلوكات وعليها الذكر
-        for (const b of blocks) {
-          ctx.fillStyle = b.visited ? "rgba(217, 183, 107, 0.25)" : "rgba(255, 255, 255, 0.14)";
-          ctx.strokeStyle = state.goldColor || "#d9b76b";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.roundRect(b.x, b.y, b.w, b.h, 6);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = "#f4d99a";
-          ctx.font = "bold 11px Tajawal, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(b.dhikr, b.x + b.w / 2, b.y + 15);
-        }
-
-        drawAbyss();
-        drawAmerCharacter(amer.x, amer.y);
-
-        requestAnimationFrame(tick);
       }
 
-      document.getElementById("amerLeftBtn")?.addEventListener("pointerdown", () => { moveDir = -1; });
-      document.getElementById("amerLeftBtn")?.addEventListener("pointerup", () => { moveDir = 0; });
-      document.getElementById("amerLeftBtn")?.addEventListener("pointerleave", () => { moveDir = 0; });
+      // Draw Al-Kaaba Al-Musharrafah at center
+      const kw = 76;
+      const kh = 76;
+      const kx = cx - kw / 2;
+      const ky = cy - kh + 10;
 
-      document.getElementById("amerRightBtn")?.addEventListener("pointerdown", () => { moveDir = 1; });
-      document.getElementById("amerRightBtn")?.addEventListener("pointerup", () => { moveDir = 0; });
-      document.getElementById("amerRightBtn")?.addEventListener("pointerleave", () => { moveDir = 0; });
+      ctx.save();
+      // Kaaba shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 12, 46, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
 
-      document.getElementById("amerJumpBtn")?.addEventListener("click", jumpAmer);
-      document.getElementById("amerRestartBtn")?.addEventListener("click", resetGame);
-      canvas.addEventListener("click", jumpAmer);
+      // Kiswah (black cube with gold band)
+      ctx.fillStyle = '#0c1015';
+      ctx.strokeStyle = '#e5b84b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(kx, ky, kw, kh, 6);
+      ctx.fill();
+      ctx.stroke();
 
-      window.addEventListener("keydown", (e) => {
-        if (e.code === "Space" || e.code === "ArrowUp" || e.key === "w" || e.key === "W") {
-          if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-          e.preventDefault();
-          jumpAmer();
-        } else if (e.code === "ArrowLeft" || e.key === "a" || e.key === "A") {
-          moveDir = -1;
-        } else if (e.code === "ArrowRight" || e.key === "d" || e.key === "D") {
-          moveDir = 1;
+      // Gold Hizam band
+      ctx.fillStyle = '#e5b84b';
+      ctx.fillRect(kx + 2, ky + 18, kw - 4, 8);
+
+      // Kaaba door accent
+      ctx.fillStyle = '#d4a024';
+      ctx.fillRect(kx + kw - 24, ky + 34, 12, 34);
+
+      ctx.fillStyle = '#f5d787';
+      ctx.font = 'bold 11px Cairo, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('الكعبة المشرفة', cx, ky - 8);
+      ctx.restore();
+
+      // Draw front half of walkers (in front of Kaaba)
+      for (const wk of walkers) {
+        if (wk.y >= cy) {
+          if (wk.isAmer) drawAmerCharacter(wk.x - 16, wk.y - 42, 32, 42, 'عامر');
+          else drawPilgrim(wk.x, wk.y, wk.color);
         }
-      });
-      window.addEventListener("keyup", (e) => {
-        if (["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(e.key) || ["ArrowLeft", "ArrowRight"].includes(e.code)) {
-          moveDir = 0;
-        }
-      });
-
-      updateHud();
-      tick();
+      }
     }
 
-    function initAll() {
-      applyFullConfig();
-      renderAdhkarList();
-      renderBroadcastUI();
-      renderSupportReplies();
-      initAmerGame();
+    function drawPilgrim(x, y, robeColor) {
+      ctx.save();
+      ctx.fillStyle = robeColor;
+      ctx.beginPath();
+      ctx.roundRect(x - 6, y - 22, 12, 20, 4);
+      ctx.fill();
 
-      document.querySelectorAll("#shafeAdhkarTabs .shafe-ext-tab").forEach(btn => {
-        btn.onclick = () => {
-          document.querySelectorAll("#shafeAdhkarTabs .shafe-ext-tab").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentKind = btn.dataset.kind;
-          renderAdhkarList();
-        };
-      });
-
-      document.getElementById("shafeAdhkarSearch")?.addEventListener("input", renderAdhkarList);
-
-      // إرسال رسالة جماعية للمستخدمين في نفس الوقت
-      document.getElementById("shafeBroadcastSend")?.addEventListener("click", () => {
-        const titleInput = document.getElementById("shafeBroadcastTitle");
-        const msgInput = document.getElementById("shafeBroadcastMsg");
-        const statusEl = document.getElementById("shafeBroadcastStatus");
-        const text = (msgInput?.value || "").trim();
-        const title = (titleInput?.value || "").trim();
-        if (!text) {
-          if (statusEl) statusEl.textContent = "اكتب نص الرسالة الجماعية أولًا.";
-          return;
-        }
-        const list = getBroadcasts();
-        list.unshift({
-          title: title || "تنبيه للمستخدمين",
-          text,
-          time: new Date().toLocaleString("ar-EG")
-        });
-        try { localStorage.setItem(BROADCAST_KEY, JSON.stringify(list)); } catch (e) {}
-        if (msgInput) msgInput.value = "";
-        if (titleInput) titleInput.value = "";
-        if (statusEl) statusEl.textContent = "✅ تم إرسال الرسالة الجماعية وظهورها للجميع فورًا.";
-        renderBroadcastUI();
-      });
-
-      document.getElementById("shafeBroadcastClear")?.addEventListener("click", () => {
-        try { localStorage.removeItem(BROADCAST_KEY); } catch (e) {}
-        renderBroadcastUI();
-        const statusEl = document.getElementById("shafeBroadcastStatus");
-        if (statusEl) statusEl.textContent = "تم مسح الرسائل الجماعية.";
-      });
-
-      document.getElementById("shafeDismissBroadcast")?.addEventListener("click", () => {
-        document.getElementById("shafeBroadcastBanner")?.classList.remove("show");
-      });
-
-      // تواصل مع الدعم
-      document.getElementById("shafeSupportSend")?.addEventListener("click", () => {
-        const msgInput = document.getElementById("shafeSupportMsg");
-        const nameInput = document.getElementById("shafeSupportName");
-        const statusEl = document.getElementById("shafeSupportStatus");
-        const text = (msgInput?.value || "").trim();
-        if (!text) {
-          if (statusEl) statusEl.textContent = "من فضلك اكتب رسالتك أولًا.";
-          return;
-        }
-        let msgs = [];
-        try { msgs = JSON.parse(localStorage.getItem(SUPPORT_KEY) || "[]"); } catch (e) {}
-        msgs.unshift({
-          sender: (nameInput?.value || "").trim() || "مستخدم",
-          text,
-          reply: "",
-          time: new Date().toLocaleString("ar-EG")
-        });
-        try { localStorage.setItem(SUPPORT_KEY, JSON.stringify(msgs)); } catch (e) {}
-        if (msgInput) msgInput.value = "";
-        if (statusEl) statusEl.textContent = "تم إرسال رسالتك إلى الدعم بنجاح.";
-        renderSupportReplies();
-      });
-
-      // إضافة ذكر أو دعاء مخصص
-      document.getElementById("ctrlAddCustomItem")?.addEventListener("click", () => {
-        const kind = document.getElementById("ctrlNewItemKind")?.value || "duas";
-        const title = (document.getElementById("ctrlNewItemTitle")?.value || "").trim();
-        const body = (document.getElementById("ctrlNewItemBody")?.value || "").trim();
-        const source = (document.getElementById("ctrlNewItemSource")?.value || "").trim();
-        const statusEl = document.getElementById("ctrlStatus");
-        if (!title || !body) {
-          if (statusEl) statusEl.textContent = "أدخل العنوان والنص أولًا.";
-          return;
-        }
-        state.customItems[kind] = state.customItems[kind] || [];
-        state.customItems[kind].unshift([title, body, source || "إضافة مخصصة"]);
-        saveState(state);
-        document.getElementById("ctrlNewItemTitle").value = "";
-        document.getElementById("ctrlNewItemBody").value = "";
-        document.getElementById("ctrlNewItemSource").value = "";
-        currentKind = kind;
-        document.querySelectorAll("#shafeAdhkarTabs .shafe-ext-tab").forEach(b => {
-          b.classList.toggle("active", b.dataset.kind === kind);
-        });
-        renderAdhkarList();
-        if (statusEl) statusEl.textContent = "✅ تم إضافة العنصر الجديد وحفظه.";
-      });
-
-      // حفظ وتطبيق كل التعديلات التفصيلية
-      document.getElementById("ctrlSaveAll")?.addEventListener("click", () => {
-        state.appName = (document.getElementById("ctrlAppName")?.value || "").trim() || "الشافع لك";
-        state.goldColor = document.getElementById("ctrlGoldColor")?.value || "#d9b76b";
-        state.heroTitle = (document.getElementById("ctrlHeroTitle")?.value || "").trim() || defaultState.heroTitle;
-        state.heroSubtitle = (document.getElementById("ctrlHeroSubtitle")?.value || "").trim() || defaultState.heroSubtitle;
-        state.showGame = Boolean(document.getElementById("ctrlShowGame")?.checked);
-        state.showAdhkar = Boolean(document.getElementById("ctrlShowAdhkar")?.checked);
-        state.showBroadcast = Boolean(document.getElementById("ctrlShowBroadcast")?.checked);
-        state.showSupport = Boolean(document.getElementById("ctrlShowSupport")?.checked);
-        saveState(state);
-        applyFullConfig();
-        const statusEl = document.getElementById("ctrlStatus");
-        if (statusEl) statusEl.textContent = "✅ تم حفظ وتطبيق كل التعديلات بنجاح.";
-      });
-
-      document.getElementById("ctrlResetAll")?.addEventListener("click", () => {
-        state = { ...defaultState, customItems: { duas: [], morning: [], evening: [], sleep: [], chapters: [] } };
-        saveState(state);
-        applyFullConfig();
-        renderAdhkarList();
-        const statusEl = document.getElementById("ctrlStatus");
-        if (statusEl) statusEl.textContent = "تمت استعادة الإعدادات الافتراضية.";
-      });
-
-      window.addEventListener("storage", (e) => {
-        if (e.key === BROADCAST_KEY) renderBroadcastUI();
-        if (e.key === SUPPORT_KEY) renderSupportReplies();
-        if (e.key === CONFIG_KEY) {
-          state = loadState();
-          applyFullConfig();
-          renderAdhkarList();
-        }
-      });
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.arc(x, y - 27, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", initAll);
-    } else {
-      initAll();
+    function renderGameFrame(now) {
+      const dt = Math.min(0.05, (now - gameState.lastTime) / 1000);
+      gameState.lastTime = now;
+
+      updateGamePhysics(dt);
+
+      const w = canvas.clientWidth || 800;
+      const h = canvas.clientHeight || 440;
+      ctx.clearRect(0, 0, w, h);
+
+      if (gameState.mode === 'kaaba') {
+        drawKaabaTawafScene(w, h);
+      } else {
+        drawPlatformsScene(w, h);
+      }
+
+      // Draw particles
+      for (const pt of gameState.particles) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderGameFrame);
     }
-  })();
+
+    /**
+     * =========================================================================
+     * 4. HOLY QURAN RADIO (إذاعة القرآن الكريم)
+     * =========================================================================
+     */
+    const RADIO_STATIONS = [
+      {
+        id: 'cairo_quran',
+        title: 'إذاعة القرآن الكريم من القاهرة',
+        subtitle: 'تلاوات مختارة وبث مستمر',
+        streamUrl: 'https://n01.radiojar.com/8s5u5tpdtwzuv',
+        fallbackUrl: 'https://server8.mp3quran.net/afs/001.mp3'
+      },
+      {
+        id: 'mishary_alafasy',
+        title: 'الشيخ مشاري راشد العفاسي',
+        subtitle: 'تلاوة عطرة — سورة الفاتحة / مختارات',
+        streamUrl: 'https://server8.mp3quran.net/afs/001.mp3',
+        fallbackUrl: 'https://server8.mp3quran.net/afs/112.mp3'
+      },
+      {
+        id: 'maher_almuaiqly',
+        title: 'الشيخ ماهر المعيقلي',
+        subtitle: 'تلاوات خاشعة من المسجد الحرام',
+        streamUrl: 'https://server12.mp3quran.net/maher/001.mp3',
+        fallbackUrl: 'https://server8.mp3quran.net/afs/001.mp3'
+      },
+      {
+        id: 'minshawi',
+        title: 'الشيخ محمد صديق المنشاوي',
+        subtitle: 'القرآن المجود المرتل',
+        streamUrl: 'https://server10.mp3quran.net/minsh/001.mp3',
+        fallbackUrl: 'https://server8.mp3quran.net/afs/001.mp3'
+      },
+      {
+        id: 'husary',
+        title: 'الشيخ محمود خليل الحصري',
+        subtitle: 'تلاوة تعليمية متقنة',
+        streamUrl: 'https://server13.mp3quran.net/husr/001.mp3',
+        fallbackUrl: 'https://server8.mp3quran.net/afs/001.mp3'
+      },
+      {
+        id: 'abdulbasit',
+        title: 'الشيخ عبد الباسط عبد الصمد',
+        subtitle: 'روائع التلاوة المصرية الأصيلة',
+        streamUrl: 'https://server7.mp3quran.net/basit/001.mp3',
+        fallbackUrl: 'https://server8.mp3quran.net/afs/001.mp3'
+      }
+    ];
+
+    let currentStationId = RADIO_STATIONS[0].id;
+    let isRadioPlaying = false;
+    const audioEl = document.getElementById('quranAudioPlayer');
+    audioEl.volume = 0.8;
+
+    function initRadioSection() {
+      const grid = document.getElementById('radioStationsGrid');
+      grid.innerHTML = RADIO_STATIONS.map(
+        (st) => `
+          <button type="button" id="station-card-${st.id}" onclick="selectAndPlayStation('${st.id}')" class="text-right rounded-2xl p-4 border transition-all ${
+            st.id === currentStationId
+              ? 'bg-gold/15 border-gold shadow-md'
+              : 'bg-night-950/75 border-white/10 hover:border-gold/35'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-lg">📻</span>
+              <span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-gold-soft">تشغيل</span>
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-white mt-2">${st.title}</h4>
+            <p class="text-xs text-stone-300 mt-1">${st.subtitle}</p>
+          </button>
+        `
+      ).join('');
+      updateRadioUI();
+    }
+
+    function updateRadioUI() {
+      const station = RADIO_STATIONS.find((s) => s.id === currentStationId) || RADIO_STATIONS[0];
+      document.getElementById('radioCurrentTitle').textContent = station.title;
+      document.getElementById('radioCurrentSubtitle').textContent = station.subtitle;
+      document.getElementById('homeRadioStationName').textContent = station.title;
+
+      const statusText = isRadioPlaying ? 'جاري البث الآن...' : 'متوقف';
+      document.getElementById('radioStatusBadge').textContent = statusText;
+      document.getElementById('radioStatusBadge').className = isRadioPlaying
+        ? 'rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-bold text-emerald-300'
+        : 'rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-stone-300';
+
+      document.getElementById('homeRadioStatus').textContent = statusText;
+      document.getElementById('radioMainPlayBtn').textContent = isRadioPlaying ? 'إيقاف مؤقت ⏸' : 'تشغيل الإذاعة ▶';
+      document.getElementById('homeQuickRadioBtn').textContent = isRadioPlaying ? 'إيقاف ⏸' : 'تشغيل ▶';
+      document.getElementById('radioLiveDot').classList.toggle('hidden', !isRadioPlaying);
+
+      for (const st of RADIO_STATIONS) {
+        const card = document.getElementById(`station-card-${st.id}`);
+        if (!card) continue;
+        const active = st.id === currentStationId;
+        card.className = `text-right rounded-2xl p-4 border transition-all ${
+          active
+            ? 'bg-gold/20 border-gold shadow-md'
+            : 'bg-night-950/75 border-white/10 hover:border-gold/35'
+        }`;
+      }
+    }
+
+    async function playStationUrl(url, fallbackUrl) {
+      try {
+        audioEl.src = url;
+        audioEl.load();
+        await audioEl.play();
+        isRadioPlaying = true;
+        updateRadioUI();
+      } catch (err) {
+        if (fallbackUrl && url !== fallbackUrl) {
+          try {
+            audioEl.src = fallbackUrl;
+            audioEl.load();
+            await audioEl.play();
+            isRadioPlaying = true;
+            updateRadioUI();
+            return;
+          } catch (_) {
+            // Fall through to gentle chime notification
+          }
+        }
+        isRadioPlaying = false;
+        updateRadioUI();
+        speakDhikrChime('بسم الله الرحمن الرحيم');
+        showToast('تعذر تشغيل البث الخارجي حالياً؛ تم تشغيل نغمة تنبيه صوتية');
+      }
+    }
+
+    function selectAndPlayStation(stationId) {
+      currentStationId = stationId;
+      const station = RADIO_STATIONS.find((s) => s.id === stationId) || RADIO_STATIONS[0];
+      updateRadioUI();
+      playStationUrl(station.streamUrl, station.fallbackUrl);
+    }
+
+    function toggleRadioPlayback() {
+      if (isRadioPlaying) {
+        audioEl.pause();
+        isRadioPlaying = false;
+        updateRadioUI();
+      } else {
+        const station = RADIO_STATIONS.find((s) => s.id === currentStationId) || RADIO_STATIONS[0];
+        playStationUrl(station.streamUrl, station.fallbackUrl);
+      }
+    }
+
+    function updateRadioVolume(val) {
+      const num = Math.max(0, Math.min(100, Number(val)));
+      audioEl.volume = num / 100;
+      document.getElementById('radioVolumeLabel').textContent = `${num}%`;
+    }
+
+    audioEl.addEventListener('ended', () => {
+      // Automatically loop next surah/track if a single recitation ends
+      const idx = RADIO_STATIONS.findIndex((s) => s.id === currentStationId);
+      const nextStation = RADIO_STATIONS[(idx + 1) % RADIO_STATIONS.length];
+      if (isRadioPlaying && nextStation) {
+        currentStationId = nextStation.id;
+        playStationUrl(nextStation.streamUrl, nextStation.fallbackUrl);
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 5. ADHKAR LIBRARY + WEB AUDIO CHIME (No external sound URLs needed)
+     * =========================================================================
+     */
+    const tasbihCounts = {};
+
+    function initAdhkarSection() {
+      const grid = document.getElementById('adhkarCardsGrid');
+      grid.innerHTML = DHIKR_BLOCKS.map((item) => {
+        tasbihCounts[item.id] = 0;
+        return `
+          <div class="rounded-2xl bg-night-950/80 border border-gold/25 p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="rounded-full bg-gold/15 border border-gold/30 px-2.5 py-0.5 text-xs font-bold text-gold-soft">${item.type}</span>
+                <span class="text-xs text-emerald-300 font-bold">+${item.points} نقطة في اللعبة</span>
+              </div>
+              <p class="font-quran text-xl sm:text-2xl font-bold text-white leading-relaxed">${item.arabic}</p>
+              <p class="text-xs text-stone-300 leading-relaxed">${item.fadl}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <button type="button" onclick="incrementTasbih('${item.id}')" class="game-btn rounded-xl bg-gold px-4 py-2 text-xs font-extrabold text-night-950">
+                سبّح الآن (+1)
+              </button>
+              <span id="tasbih-count-${item.id}" class="font-mono text-sm font-bold text-gold-soft">العدد: 0</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function incrementTasbih(id) {
+      tasbihCounts[id] = (tasbihCounts[id] || 0) + 1;
+      const el = document.getElementById(`tasbih-count-${id}`);
+      if (el) el.textContent = `العدد: ${tasbihCounts[id]}`;
+      speakDhikrChime('');
+    }
+
+    function speakDhikrChime(text) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctxAudio = new AudioCtx();
+          const osc = ctxAudio.createOscillator();
+          const gain = ctxAudio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(528, ctxAudio.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(784, ctxAudio.currentTime + 0.16);
+          gain.gain.setValueAtTime(0.08, ctxAudio.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctxAudio.currentTime + 0.28);
+          osc.connect(gain);
+          gain.connect(ctxAudio.destination);
+          osc.start();
+          osc.stop(ctxAudio.currentTime + 0.29);
+        }
+      } catch (_) {
+        // Ignore audio context restrictions
+      }
+
+      if (text && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ar-SA';
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          // Ignore speech synthesis errors
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. NAVIGATION, STARS, DATES & NON-BLOCKING TOASTS
+     * =========================================================================
+     */
+    function switchTab(tabName) {
+      document.querySelectorAll('.app-section').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `section-${tabName}`);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-bold transition-all bg-gold text-night-950 shadow flex items-center gap-1.5'
+          : 'nav-tab rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold transition-all text-stone-200 hover:bg-white/10 flex items-center gap-1.5';
+      });
+
+      if (tabName === 'game') {
+        resizeGameCanvas();
+      }
+      if (tabName === 'prayers') {
+        renderPrayerUI();
+        renderAllGovernoratesTable();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className =
+        'rounded-2xl bg-night-950/95 border border-gold/50 px-4 py-3 text-xs sm:text-sm font-bold text-gold-soft shadow-2xl text-center transition-all duration-300';
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function populateStars() {
+      const starsEl = document.getElementById('starsContainer');
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 42; i++) {
+        const dot = document.createElement('span');
+        const size = (i % 3) + 1;
+        dot.className = 'twinkle absolute rounded-full bg-gold-soft';
+        dot.style.left = `${(i * 19) % 100}%`;
+        dot.style.top = `${(i * 13) % 62}%`;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.animationDelay = `${(i % 6) * 0.45}s`;
+        frag.appendChild(dot);
+      }
+      starsEl.appendChild(frag);
+    }
+
+    function updateDatesBadge() {
+      const now = new Date();
+      const gregorian = now.toLocaleDateString('ar-EG', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      let hijri = '';
+      try {
+        hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(now);
+      } catch (_) {
+        hijri = '';
+      }
+      document.getElementById('hijriDateBadge').textContent = hijri ? `${hijri} • ${gregorian}` : gregorian;
+    }
+
+    // Bootstrapping
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('section-game').classList.contains('hidden')) {
+        resizeGameCanvas();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      populateStars();
+      updateDatesBadge();
+      initPrayerSection();
+      initRadioSection();
+      initAdhkarSection();
+      initPilgrims();
+      resizeGameCanvas();
+      updateGameHUD();
+
+      // Live clock & countdown ticker every second
+      setInterval(() => {
+        renderPrayerUI();
+      }, 1000);
+
+      requestAnimationFrame(renderGameFrame);
+    });
   </script>
 </body>
 </html>
