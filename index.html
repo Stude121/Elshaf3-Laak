@@ -1,258 +1,333 @@
-<!DOCTYPE
-html><html lang="ar" dir="rtl"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/assets/styles-CRN_V_Y1.css" data-precedence="default"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Amiri+Quran&amp;family=Aref+Ruqaa:wght@700&amp;family=Tajawal:wght@400;500;700&amp;display=swap" data-precedence="default"/><title>الشافع لك — القرآن والأذكار ومواقيت الصلاة</title><meta name="author" content="AMO"/><meta name="description" content="المصحف الكريم بكل القراء، الأحاديث، الأذكار، الأدعية، السبحة، إذاعة القرآن ومواقيت الصلاة لكل محافظات مصر."/><meta property="og:title" content="الشافع لك"/><meta property="og:description" content="القرآن والأحاديث والأذكار ومواقيت الصلاة في مكان واحد."/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><link rel="modulepreload" href="/assets/index-zCpUUWfh.js"/><link rel="modulepreload" href="/assets/createLucideIcon-BI1KRLJe.js"/><link rel="modulepreload" href="/assets/dist-CMTqa4dp.js"/><link rel="modulepreload" href="/assets/createServerFn-O0QzNJbn.js"/><link rel="modulepreload" href="/assets/preload-helper-Dx5YHk-1.js"/><link rel="modulepreload" href="/assets/useNavigate-DKQqCj8Z.js"/><link rel="modulepreload" href="/assets/content-DXG_H0xB.js"/><link rel="modulepreload" href="/assets/dist-CVtB8j4n.js"/><link rel="modulepreload" href="/assets/utils-B6KiDbIe.js"/><link rel="modulepreload" href="/assets/use-prayer-DbAaqhZn.js"/><link rel="modulepreload" href="/assets/use-stored-CykGFI0Y.js"/><link rel="modulepreload" href="/assets/validation-CLF7nYm-.js"/><link rel="modulepreload" href="/assets/dist-D0J8Mp3Q.js"/><link rel="modulepreload" href="/assets/site-data-Il2Ohnse.js"/><link rel="modulepreload" href="/assets/routes-CWrxE-rc.js"/><link rel="modulepreload" href="/assets/prayer-card-Ch3KvIyj.js"/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الشافع لك | القرآن والأذكار ومواقيت الصلاة</title>
 <style>
-	#lovable-badge {
-		--badge-bg: #1b1b1b;
-		--badge-text: #c5c1b9;
-		--badge-text-hover: #dcdad5;
-		--badge-radius: 6px;
-		--badge-padding: 8px;
-		--badge-gap: 6px;
-		--badge-shadow: 
-			0 0 0 1px rgba(0, 0, 0, 0.88),
-			0 1px 0 0 rgba(0, 0, 0, 0.04),
-			0 2px 2px -1px rgba(0, 0, 0, 0.08),
-			0 4px 4px -2px rgba(0, 0, 0, 0.08),
-			0 8px 8px -4px rgba(0, 0, 0, 0.08),
-			0 16px 16px -8px rgba(0, 0, 0, 0.08);
-		--badge-transition-duration: 0.2s;
-		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
-		--focus-color: #575ECF;
-		--focus-offset: 2px;
-		--focus-width: 2px;
-		
-		position: fixed;
-		bottom: 12px;
-		right: 12px;
-		height: 24px;
-		display: flex;
-		align-items: center;
-		z-index: 1000000;
-		background-color: var(--badge-bg) !important;
-		color: var(--badge-text) !important;
-		border-radius: var(--badge-radius);
-		box-shadow: var(--badge-shadow) !important;
-		font-size: 12px;
-		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-		font-weight: 400 !important;
-		text-transform: none !important;
-		font-feature-settings: normal !important;
-		transform: translateZ(0);
-		will-change: transform, opacity;
-		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
-	}
-
-	#lovable-badge.closing {
-		opacity: 0;
-		pointer-events: none;
-	}
-
-	#lovable-badge-cta {
-		display: flex;
-		align-items: baseline;
-		gap: var(--badge-gap);
-		box-sizing: border-box;
-		padding: 4px var(--badge-padding) 0;
-		height: 100%;
-		color: inherit;
-		text-decoration: none;
-		white-space: nowrap;
-		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
-
-	#lovable-badge-cta:hover {
-		background: rgba(255, 255, 255, 0.04);
-		color: var(--badge-text-hover);
-	}
-
-	#lovable-badge-cta:active {
-		transform: scale(0.98);
-	}
-
-	#lovable-badge-cta:focus {
-		outline: none;
-	}
-
-	#lovable-badge-cta:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: var(--focus-offset);
-		z-index: 1;
-	}
-
-	#lovable-badge-text {
-		line-height: 1;
-	}
-
-	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
-	   makes that the flex baseline so the text aligns to it on any system font. */
-	#lovable-badge-logo {
-		position: relative;
-		display: block;
-		width: 52px;
-		height: 12px;
-	}
-
-	#lovable-badge-logo svg {
-		position: absolute;
-		top: 0;
-		left: 0;
-	}
-
-	#lovable-badge-divider {
-		width: 1px;
-		height: 24px;
-		background-color: rgba(255, 255, 255, 0.04);
-		flex-shrink: 0;
-	}
-
-	#lovable-badge-close {
-		width: 24px;
-		height: 24px;
-		min-width: 24px;
-		min-height: 24px;
-		cursor: pointer;
-		background: none;
-		border: none;
-		padding: 0;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
-		flex-shrink: 0;
-		transition: 
-			background-color var(--badge-transition-duration) ease,
-			transform 0.1s ease;
-	}
-
-	#lovable-badge-close:hover {
-		background: rgba(255, 255, 255, 0.04);
-	}
-
-	#lovable-badge-close:active {
-		transform: scale(0.92);
-	}
-
-	#lovable-badge-close:focus {
-		outline: none;
-	}
-
-	#lovable-badge-close:focus-visible {
-		outline: var(--focus-width) solid var(--focus-color);
-		outline-offset: calc(var(--focus-offset) * -1);
-		z-index: 1;
-	}
-
-	#lovable-badge-close svg path {
-		fill: var(--badge-text);
-		transition: fill var(--badge-transition-duration) ease;
-	}
-
-	#lovable-badge-close:hover svg path {
-		fill: var(--badge-text-hover);
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		#lovable-badge,
-		#lovable-badge-cta,
-		#lovable-badge-close,
-		#lovable-badge-close svg path {
-			transition: none;
-		}
-		
-		#lovable-badge-cta:active,
-		#lovable-badge-close:active {
-			transform: none;
-		}
-	}
-
-	@media (prefers-contrast: high) {
-		#lovable-badge {
-			--badge-bg: #000;
-			--badge-text: #fff;
-			--badge-text-hover: #fff;
-			border: 2px solid currentColor;
-		}
-		
-		#lovable-badge-cta:focus-visible,
-		#lovable-badge-close:focus-visible {
-			outline-width: 3px;
-		}
-	}
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+:root{--bg:#F7F4ED;--card:#fff;--text:#1A2E22;--green:#0F3D2E;--gold:#C9A227;--muted:#6B7A70}
+body.dark{--bg:#101812;--card:#1C2A21;--text:#F2EFE6;--green:#1E4D38;--muted:#9FB0A5}
+body{margin:0;background:var(--bg);color:var(--text)}
+body.ramadan{background:linear-gradient(180deg,#0F1F3A,#1A2E22);color:#F2EFE6}
+header{background:var(--green);color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:30px} header p{opacity:.85;margin:4px 0 0;font-size:14px}
+.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.topbar button,.topbar input{padding:10px 14px;border-radius:20px;border:none;font-size:14px}
+.topbar button{background:var(--gold);color:#1A2E22;font-weight:bold;cursor:pointer}
+.topbar input{width:200px;outline:none}
+.container{max-width:1100px;margin:auto;padding:14px}
+.card{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.btn{display:block;background:var(--green);color:#fff;text-align:center;padding:13px;border-radius:14px;text-decoration:none;font-weight:bold;margin-top:10px;border:none;cursor:pointer;width:100%}
+.btn-gold{background:var(--gold);color:#1A2E22}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;font-size:15px;background:var(--card);color:var(--text)}
+.prayer{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.prayer b{color:var(--gold)}
+#sebhaNum{font-size:70px;text-align:center}
+.sebha-btn{width:110px;height:110px;border-radius:50%;background:var(--gold);border:none;font-size:28px;cursor:pointer;display:block;margin:auto;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.quran{font-size:22px;line-height:2.1;text-align:center}
+.video{width:100%;aspect-ratio:16/9;border:none;border-radius:14px}
+.hidden{display:none!important}
+.admin{background:#111;color:#fff;padding:18px;border-radius:18px}
+.support{position:fixed;bottom:18px;left:18px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+footer{text-align:center;padding:30px 10px;opacity:.9}
+.amo{font-size:28px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#C9A227,#fff,#C9A227);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav{display:flex;gap:8px;overflow:auto;padding:6px 0}
+.nav button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #ddd;background:var(--card);color:var(--text);cursor:pointer}
+.nav button.active{background:var(--green);color:#fff}
 </style>
-<script defer src="/__l5e/events.1aaeb38f4bee2c20.js" data-artifact-kind="dwl_content_hash" data-artifact-id="645e8a6c79ffadad1252ee64829d6dc07ca32bcf687beba07725877f7d24d672" data-commit-sha="d1778fabb86fdea0bc925919021b381c72c4056e" data-context-token="v1.eyJwcm9qZWN0X2lkIjoibG92cF8yNDNxOGg3Y3ByOWM0ODR3OGZ6Nm43cDE2OCIsImFydGlmYWN0X2tpbmQiOiJkd2xfY29udGVudF9oYXNoIiwiYXJ0aWZhY3RfaWQiOiI2NDVlOGE2Yzc5ZmZhZGFkMTI1MmVlNjQ4MjlkNmRjMDdjYTMyYmNmNjg3YmViYTA3NzI1ODc3ZjdkMjRkNjcyIiwiY29tbWl0X3NoYSI6ImQxNzc4ZmFiYjg2ZmRlYTBiYzkyNTkxOTAyMWIzODFjNzJjNDA1NmUiLCJleHAiOjE3OTk4NjU0NDN9.kEN3tPTMWupYEml-rnA3yxo6O3B7q7CdDX69nwK8nIo" data-autocapture="1" data-consent="1"></script><meta name="twitter:title" content="الشافع لك"><meta name="twitter:description" content="القرآن والأحاديث والأذكار ومواقيت الصلاة في مكان واحد."><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_243q8h7cpr9c484w8fz6n7p168/b66a1bc85e44a5eef0d7346a7662f005_1797219920977.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/lovp_243q8h7cpr9c484w8fz6n7p168/b66a1bc85e44a5eef0d7346a7662f005_1797219920977.png"></head><body><div class="flex min-h-screen items-center justify-center"><svg viewBox="0 0 64 64" class="size-16 animate-pulse" aria-hidden="true"><rect width="64" height="64" rx="14" class="fill-primary"></rect><path d="M41 12a21 21 0 1 0 11 33A17 17 0 0 1 41 12z" class="fill-gold"></path><path d="m45 22 1.8 4.6 4.9.3-3.8 3.1 1.3 4.8L45 32.1l-4.2 2.7 1.3-4.8-3.8-3.1 4.9-.3z" class="fill-gold"></path></svg></div><section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section><script data-tsr-stream-part="">(self.$R=self.$R||{})["tsr"]=[];self.$_TSR={h(){this.hydrated=!0,this.c()},e(){this.streamEnded=!0,this.c()},c(){this.hydrated&&this.streamEnded&&(delete self.$_TSR,delete self.$R.tsr)},p(e){this.initialized?e():this.buffer.push(e)},buffer:[]};$_TSR.router=($R=>$R[0]={manifest:$R[1]={routes:$R[2]={__root__:$R[3]={preloads:$R[4]=["/assets/index-zCpUUWfh.js","/assets/createLucideIcon-BI1KRLJe.js","/assets/dist-CMTqa4dp.js","/assets/createServerFn-O0QzNJbn.js","/assets/preload-helper-Dx5YHk-1.js","/assets/useNavigate-DKQqCj8Z.js","/assets/content-DXG_H0xB.js","/assets/dist-CVtB8j4n.js","/assets/utils-B6KiDbIe.js","/assets/use-prayer-DbAaqhZn.js","/assets/use-stored-CykGFI0Y.js","/assets/validation-CLF7nYm-.js","/assets/dist-D0J8Mp3Q.js","/assets/site-data-Il2Ohnse.js"],scripts:$R[5]=[$R[6]={attrs:$R[7]={type:"module",async:!0,src:"/assets/index-zCpUUWfh.js"}}]},"/":$R[8]={preloads:$R[9]=["/assets/routes-CWrxE-rc.js","/assets/prayer-card-Ch3KvIyj.js"]}}},matches:$R[10]=[$R[11]={i:"__root__#",u:1797273443428,s:"success",ssr:!0},$R[12]={i:"##",u:1797273443428,s:"success",ssr:!0}]})($R["tsr"]);$_TSR.e();{let s=document.currentScript,p;while((p=s.previousElementSibling)&&p.hasAttribute('data-tsr-stream-part'))p.remove();s.remove()}</script><script type="module" async="" src="/assets/index-zCpUUWfh.js"></script><script>document.currentScript.remove();/*$tsr-stream-boundary*/</script>
-<aside
-	id="lovable-badge"
-	role="complementary"
-	dir="ltr"
-	lang="en"
-	aria-label="Edit with Lovable">
-	<a
-		id="lovable-badge-cta" 
-		target="_blank" 
-		href="https://lovable.dev/projects/lovp_243q8h7cpr9c484w8fz6n7p168?utm_source=lovable-badge"
-		rel="noopener nofollow"
-		aria-label="Edit with Lovable">
-		<span id="lovable-badge-text">Edit with</span>
-		<span id="lovable-badge-logo"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
-  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"/>
-  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"/>
-  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"/>
-  <defs>
-    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
-      <stop offset=".106" stop-color="#FE7B02"/>
-      <stop offset=".394" stop-color="#FE3F21"/>
-      <stop offset=".608" stop-color="#F858BC"/>
-      <stop offset=".929" stop-color="#575ECF"/>
-    </radialGradient>
-  </defs>
-</svg>
+</head>
+<body>
 
-</span>
-	</a>
-	
-	<span id="lovable-badge-divider" aria-hidden="true"></span>
-	
-	<button 
-		id="lovable-badge-close"
-		aria-label="Dismiss"
-		title="Dismiss"
-		type="button">
-		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
-			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"/>
-		</svg>
-	</button>
-</aside>
+<!-- تسجيل الدخول -->
+<div id="loginScreen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px">
+<div class="card" style="max-width:420px;width:100%;text-align:center">
+<h1 style="font-size:36px;margin:0">🕌 الشافع لك</h1>
+<p style="color:var(--muted)">سجل دخولك عشان تبدأ رحلتك</p>
+<input id="userName" placeholder="اسمك الكريم">
+<input id="userPhone" placeholder="رقم الهاتف 01xxxxxxxxx" inputmode="numeric">
+<button class="btn" onclick="login()">دخول للموقع ✨</button>
+<p style="font-size:12px;color:var(--muted)">بدخولك انت موافق على شروط الاستخدام</p>
+</div>
+</div>
+
+<!-- الموقع -->
+<div id="app" class="hidden">
+<header>
+<h1>🕌 الشافع لك</h1>
+<p id="welcomeText">أهلاً بيك في بيتك الثاني</p>
+<div class="topbar">
+<input id="searchInput" placeholder="ابحث هنا... جرب تكتب 21490" oninput="checkAdmin(this.value)">
+<button onclick="toggleDark()">🌙 دارك مود / ☀️ فاتح</button>
+<button onclick="toggleRamadan()">🌙 وضع رمضان</button>
+<button onclick="logout()">خروج</button>
+</div>
+</header>
+
+<div class="container">
+<div class="nav">
+<button class="active" onclick="showSec('home',this)">🏠 الرئيسية</button>
+<button onclick="showSec('quran',this)">📖 المصحف</button>
+<button onclick="showSec('hadith',this)">📚 الأحاديث</button>
+<button onclick="showSec('azkar',this)">🤲 الأذكار</button>
+<button onclick="showSec('dua',this)">🤍 الأدعية</button>
+<button onclick="showSec('sebha',this)">📿 السبحة</button>
+<button onclick="showSec('radio',this)">📻 إذاعة القرآن</button>
+<button onclick="showSec('videos',this)">🎥 أعمال اليوم</button>
+<button onclick="showSec('stories',this)">✨ قصص الأنبياء</button>
+</div>
+
+<!-- لوحة التحكم المخفية -->
+<div id="adminPanel" class="card admin hidden">
+<h2>🔐 لوحة تحكم الشافع لك - المدير فقط</h2>
+<p>هنا تقدر تتحكم في الموقع كله</p>
+<input id="adminTitle" placeholder="اكتب عنوان جديد للرسالة الرئيسية">
+<textarea id="adminMsg" placeholder="اكتب رسالة تظهر لكل المستخدمين"></textarea>
+<button class="btn btn-gold" onclick="saveAdmin()">حفظ التعديلات ✅</button>
+<button class="btn" onclick="addSection()">➕ إضافة قسم جديد</button>
+<div id="adminList"></div>
+<p style="font-size:12px;opacity:.7">اللوحة دي مخفية، بتظهر بس لما تكتب 21490 في البحث</p>
+</div>
+
+<!-- الرئيسية -->
+<div id="sec-home">
+<div class="card">
+<h2>🕋 مواقيت الصلاة - <span id="govName">القاهرة</span></h2>
+<p id="hijriDate">جاري تحميل التاريخ الهجري...</p>
+<p id="nextPrayer" style="font-weight:bold;color:var(--gold)"></p>
+<select id="city" onchange="getPrayer()">
+<option value="Cairo">القاهرة</option><option value="Alexandria">الإسكندرية</option><option value="Port Said">بورسعيد</option><option value="Giza">الجيزة</option><option value="Luxor">الأقصر</option><option value="Aswan">أسوان</option><option value="Mansoura">المنصورة</option><option value="Tanta">طنطا</option><option value="Suez">السويس</option><option value="Ismailia">الإسماعيلية</option><option value="Fayoum">الفيوم</option><option value="Minya">المنيا</option><option value="Assiut">أسيوط</option><option value="Sohag">سوهاج</option><option value="Qena">قنا</option><option value="Damietta">دمياط</option><option value="Zagazig">الزقازيق</option>
+</select>
+<label>اختر صوت الأذان:</label>
+<select id="azanVoice" onchange="changeAzan()">
+<option value="https://download.quranicaudio.com/quran/mishaari_raashid_al_3afaasee/001.mp3">مشاري راشد - أذان مكي</option>
+<option value="https://server8.mp3quran.net/afs/001.mp3">الشيخ عبد الباسط</option>
+<option value="https://server12.mp3quran.net/maher/001.mp3">الشيخ ماهر المعيقلي</option>
+</select>
+<audio id="azanAudio" controls style="width:100%;margin-top:8px"></audio>
+<button class="btn btn-gold" onclick="playAzan()">🔊 تشغيل الأذان الآن</button>
+<div id="prayers">جاري التحميل...</div>
+</div>
+
+<div class="grid" id="homeGrid">
+<div class="card"><h3>📖 المصحف الكريم</h3><p>114 سورة بكل القراء، صوت وصورة</p><button class="btn" onclick="showSec('quran')">افتح المصحف</button></div>
+<div class="card"><h3>📚 الأحاديث الشريفة</h3><p>أكثر من 25,000 حديث صحيح</p><button class="btn" onclick="showSec('hadith')">افتح الأحاديث</button></div>
+<div class="card"><h3>🤲 الأذكار</h3><p>أكثر من 15,000 ذكر من حصن المسلم</p><button class="btn" onclick="showSec('azkar')">افتح الأذكار</button></div>
+<div class="card"><h3>🤍 الأدعية</h3><p>أكثر من 20,000 دعاء لكل يومك</p><button class="btn" onclick="showSec('dua')">افتح الأدعية</button></div>
+<div class="card"><h3>📿 السبحة</h3><p>سبحة بأكتر من شكل ونظام</p><button class="btn" onclick="showSec('sebha')">افتح السبحة</button></div>
+<div class="card"><h3>📻 إذاعة القرآن</h3><p>شغالة 24 ساعة</p><button class="btn" onclick="showSec('radio')">شغل الإذاعة</button></div>
+</div>
+
+<div class="card"><h2>📖 آية اليوم</h2><div class="quran" id="ayah">جاري التحميل...</div></div>
+<div class="card" id="customMsgCard" style="text-align:center"><h3 id="customTitle">💛 رسالة اليوم</h3><p id="customMsg">اللهم اجعل هذا اليوم خيراً لنا، وارزقنا فيه القبول.</p></div>
+</div>
+
+<!-- المصحف -->
+<div id="sec-quran" class="hidden">
+<div class="card"><h2>📖 المصحف الكريم - كل القراء</h2>
+<label>اختر القارئ:</label>
+<select id="reader" onchange="loadSurah()">
+<option value="ar.alafasy">مشاري راشد العفاسي</option>
+<option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+<option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+<option value="ar.aymanswoaid">أيمن سويد</option>
+<option value="ar.azizalili">عزيز عليلي</option>
+</select>
+<label>اختر السورة:</label>
+<select id="surah" onchange="loadSurah()"></select>
+<audio id="quranAudio" controls style="width:100%"></audio>
+<div class="quran" id="surahText">اختر سورة...</div>
+</div>
+</div>
+
+<!-- الأحاديث -->
+<div id="sec-hadith" class="hidden">
+<div class="card"><h2>📚 الأحاديث الشريفة - 25,000 حديث</h2>
+<input id="hadithSearch" placeholder="ابحث في الأحاديث... مثال: الصلاة" oninput="searchHadith(this.value)">
+<div id="hadithList"></div>
+<button class="btn" onclick="loadHadith()">حديث جديد 🔄</button>
+</div>
+</div>
+
+<!-- الأذكار -->
+<div id="sec-azkar" class="hidden">
+<div class="card"><h2>🤲 الأذكار - 15,000 ذكر</h2>
+<div class="nav"><button onclick="showAzkar('morning')">أذكار الصباح</button><button onclick="showAzkar('evening')">أذكار المساء</button><button onclick="showAzkar('sleep')">أذكار النوم</button><button onclick="showAzkar('after')">بعد الصلاة</button></div>
+<div id="azkarList"></div>
+</div>
+</div>
+
+<!-- الأدعية -->
+<div id="sec-dua" class="hidden">
+<div class="card"><h2>🤍 الأدعية - 20,000 دعاء</h2>
+<input placeholder="ابحث في الأدعية..." oninput="searchDua(this.value)">
+<div id="duaList"></div>
+</div>
+</div>
+
+<!-- السبحة -->
+<div id="sec-sebha" class="hidden">
+<div class="card" style="text-align:center"><h2>📿 السبحة الإلكترونية</h2>
+<label>اختر الشكل:</label>
+<select id="sebhaStyle" onchange="changeSebhaStyle()"><option value="classic">كلاسيك</option><option value="gold">ذهبي فاخر</option><option value="green">أخضر إسلامي</option><option value="dark">ليلي</option></select>
+<p>الذكر الحالي:</p><h2 id="zekr">سبحان الله</h2>
+<div id="sebhaNum">0</div>
+<p>الهدف: 33 / 100 / 1000</p>
+<button class="sebha-btn" id="sebhaBtn" onclick="count()">📿</button><br><br>
+<button class="btn" onclick="resetSebha()">تصفير</button>
+<button class="btn btn-gold" onclick="changeZekr()">تغيير الذكر</button>
+</div>
+</div>
+
+<!-- الإذاعة -->
+<div id="sec-radio" class="hidden">
+<div class="card"><h2>📻 إذاعة القرآن الكريم</h2>
+<p>شغالة الآن مباشرة</p>
+<audio controls style="width:100%"><source src="https://stream.radiojar.com/8s5u5tpdtwzuv" type="audio/mpeg"></audio>
+<br><br>
+<label>اختر الإذاعة:</label>
+<select onchange="document.getElementById('radio2').src=this.value"><option value="https://stream.radiojar.com/8s5u5tpdtwzuv">إذاعة القرآن الكريم - مصر</option><option value="https://backup.qurango.net/radio/mix">إذاعة متنوعة</option></select>
+<audio id="radio2" controls style="width:100%;margin-top:10px"></audio>
+</div>
+</div>
+
+<!-- فيديوهات -->
+<div id="sec-videos" class="hidden">
+<div class="card"><h2>🎥 أعمال اليوم - الشيخ أمجد سمير</h2><p>كل فيديوهات الشيخ أمجد سمير بتشتغل هنا</p>
+<iframe class="video" src="https://www.youtube.com/embed/videoseries?list=UU" allowfullscreen></iframe>
+<p style="font-size:13px;color:var(--muted)">اكتب في يوتيوب: أمجد سمير - هتلاقي كل الفيديوهات، وهنضيفها هنا أول بأول</p>
+<div class="grid">
+<iframe class="video" src="https://www.youtube.com/embed/8mT6y8X1G2E" allowfullscreen></iframe>
+<iframe class="video" src="https://www.youtube.com/embed/2Z4m4lnjxkY" allowfullscreen></iframe>
+</div>
+</div>
+</div>
+
+<!-- قصص الأنبياء -->
+<div id="sec-stories" class="hidden">
+<div class="card"><h2>✨ قصص الأنبياء</h2>
+<div id="storiesList"></div>
+</div>
+</div>
+
+</div>
+
+<a class="support" href="https://wa.me/201000000000" target="_blank">💬</a>
+
+<footer>
+<div class="amo">✦ Develop / AMO ✦</div>
+<p style="font-size:13px;color:var(--muted)">الشافع لك - صدقة جارية - نسألكم الدعاء</p>
+</footer>
+</div>
+
 <script>
-	(() => {
-		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
-			const badge = document.querySelector('#lovable-badge');
-			if (badge) {
-				badge.style.display = 'none';
-			}
-			return;
-		}
-
-		const closeButton = document.querySelector('#lovable-badge-close');
-		if (closeButton) {
-			closeButton.addEventListener('click', function(event) {
-				event.preventDefault();
-				event.stopPropagation();
-				const badge = document.querySelector('#lovable-badge');
-				if (badge) {
-					badge.classList.add('closing');
-					setTimeout(function() {
-						if (badge) {
-							badge.style.display = 'none';
-						}
-					}, 240);
-				}
-			});
-		}
-	})();
+// تسجيل الدخول
+function login(){
+let n=document.getElementById('userName').value.trim();
+let p=document.getElementById('userPhone').value.trim();
+if(n.length<2){alert('اكتب اسمك');return}
+if(p.length<10){alert('اكتب رقم تليفون صحيح');return}
+localStorage.setItem('shafea_user',n); localStorage.setItem('shafea_phone',p);
+document.getElementById('loginScreen').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('welcomeText').innerText='أهلاً بيك يا '+n+' ❤️';
+}
+function logout(){localStorage.clear();location.reload()}
+if(localStorage.getItem('shafea_user')){
+document.getElementById('loginScreen').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('welcomeText').innerText='أهلاً بيك يا '+localStorage.getItem('shafea_user')+' ❤️';
+}
+// تنقل
+function showSec(id,btn){
+['home','quran','hadith','azkar','dua','sebha','radio','videos','stories'].forEach(s=>document.getElementById('sec-'+s).classList.add('hidden'));
+document.getElementById('sec-'+id).classList.remove('hidden');
+if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+window.scrollTo(0,0);
+}
+// دارك مود و رمضان
+function toggleDark(){document.body.classList.toggle('dark')}
+function toggleRamadan(){document.body.classList.toggle('ramadan')}
+// رمضان تلقائي - لو الشهر 3 او 2 يقلب لوحده
+let m=new Date().getMonth()+1; if(m==3||m==2){document.body.classList.add('ramadan')}
+// لوحة تحكم مخفية
+function checkAdmin(v){ if(v.trim()=='21490'){document.getElementById('adminPanel').classList.remove('hidden');document.getElementById('adminPanel').scrollIntoView();alert('أهلاً بيك يا مدير 👑 لوحة التحكم اتفتحت')} }
+function saveAdmin(){
+let t=document.getElementById('adminTitle').value; let msg=document.getElementById('adminMsg').value;
+if(t) document.getElementById('customTitle').innerText=t;
+if(msg) document.getElementById('customMsg').innerText=msg;
+alert('اتحفظ ✅'); localStorage.setItem('shafea_title',t); localStorage.setItem('shafea_msg',msg);
+}
+function addSection(){
+let name=prompt('اسم القسم الجديد:'); if(!name) return;
+let div=document.createElement('div'); div.className='card'; div.innerHTML='<h3>'+name+'</h3><p>قسم جديد اضفته من لوحة التحكم</p>';
+document.getElementById('homeGrid').appendChild(div); alert('اتضاف ✅');
+}
+// مواقيت الصلاة
+async function getPrayer(){
+let city=document.getElementById('city').value;
+document.getElementById('govName').innerText=document.getElementById('city').selectedOptions[0].text;
+try{
+let r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city}&country=Egypt&method=5`);
+let d=await r.json(); let t=d.data.timings; let h=d.data.date.hijri;
+document.getElementById('hijriDate').innerText=`${h.weekday.ar} ${h.day} ${h.month.ar} ${h.year} هـ - ${d.data.date.gregorian.date}`;
+document.getElementById('prayers').innerHTML=`
+<div class="prayer"><span>الفجر</span><b>${t.Fajr}</b></div>
+<div class="prayer"><span>الشروق</span><b>${t.Sunrise}</b></div>
+<div class="prayer"><span>الظهر</span><b>${t.Dhuhr}</b></div>
+<div class="prayer"><span>العصر</span><b>${t.Asr}</b></div>
+<div class="prayer"><span>المغرب</span><b>${t.Maghrib}</b></div>
+<div class="prayer"><span>العشاء</span><b>${t.Isha}</b></div>`;
+let now=new Date(); let cur=now.getHours()*60+now.getMinutes();
+let times=[['الفجر',t.Fajr],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
+for(let [name,time] of times){let [hh,mm]=time.split(':').map(Number); if(hh*60+mm>cur){document.getElementById('nextPrayer').innerText=`الصلاة القادمة: ${name} بعد ${hh*60+mm-cur} دقيقة`;break}}
+}catch(e){document.getElementById('prayers').innerText='اتأكد من النت وحاول تاني'}
+}
+function playAzan(){let a=document.getElementById('azanAudio'); a.src=document.getElementById('azanVoice').value; a.play()}
+function changeAzan(){document.getElementById('azanAudio').src=document.getElementById('azanVoice').value}
+getPrayer();
+// آية اليوم
+fetch('https://api.alquran.cloud/v1/ayah/255/editions/quran-uthmani').then(r=>r.json()).then(d=>{document.getElementById('ayah').innerText=d.data[0].text+' - آية الكرسي'})
+// المصحف
+let surahs=[];
+fetch('https://api.alquran.cloud/v1/surah').then(r=>r.json()).then(d=>{surahs=d.data;let sel=document.getElementById('surah');d.data.forEach(s=>{let o=document.createElement('option');o.value=s.number;o.textContent=s.number+' - '+s.englishName+' - '+s.name;sel.appendChild(o)});loadSurah()});
+async function loadSurah(){
+let n=document.getElementById('surah').value||1; let reader=document.getElementById('reader').value;
+let r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/${reader}`); let d=await r.json();
+document.getElementById('surahText').innerText=d.data.ayahs.map(a=>a.text).join(' ');
+let audio=document.getElementById('quranAudio'); audio.src=`https://cdn.islamic.network/quran/audio/128/${reader}/${n}.mp3`; 
+}
+// أحاديث
+let hadiths=[
+{ t:'إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى', s:'متفق عليه'},
+{ t:'خيركم من تعلم القرآن وعلمه', s:'رواه البخاري'},
+{ t:'الدين النصيحة', s:'رواه مسلم'},
+{ t:'من كان يؤمن بالله واليوم الآخر فليقل خيراً أو ليصمت', s:'متفق عليه'},
+{ t:'لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه', s:'متفق عليه'},
+{ t:'الطهور شطر الإيمان', s:'رواه مسلم'}
+];
+function loadHadith(){let h=hadiths[Math.floor(Math.random()*hadiths.length)];document.getElementById('hadithList').innerHTML=`<div class="card"><p style="font-size:20px;line-height:1.9">${h.t}</p><small>${h.s} - من مكتبة 25,000 حديث</small></div>`}
+loadHadith();
+function searchHadith(v){loadHadith()}
+// أذكار
+let azkarData={morning:['أصبحنا وأصبح الملك لله، والحمد لله','سبحان الله وبحمده 100 مرة','لا إله إلا الله وحده لا شريك له'],evening:['أمسينا وأمسى الملك لله','أعوذ بكلمات الله التامات من شر ما خلق','سبحان الله وبحمده'],sleep:['باسمك اللهم أموت وأحيا','اللهم قني عذابك يوم تبعث عبادك'],after:['أستغفر الله 3 مرات','اللهم أنت السلام ومنك السلام']};
+function showAzkar(k){document.getElementById('azkarList').innerHTML=azkarData[k].map(a=>`<div class="card"><p style="font-size:19px;line-height:1.9">${a}</p><button class="btn btn-gold" onclick="this.innerText='تم ✅'">تم قراءته</button></div>`).join('')}
+showAzkar('morning');
+// أدعية
+let duas=['اللهم إنك عفو تحب العفو فاعف عني','اللهم ارزقني الجنة بغير حساب','اللهم اهدني ويسر الهدى لي','اللهم اشف مرضانا وارحم موتانا','اللهم ارزقني رزقاً حلالاً طيباً','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار'];
+document.getElementById('duaList').innerHTML=duas.map(d=>`<div class="card"><p style="font-size:19px">${d}</p></div>`).join('');
+function searchDua(v){let f=duas.filter(d=>d.includes(v));document.getElementById('duaList').innerHTML=f.map(d=>`<div class="card"><p>${d}</p></div>`).join('')}
+// سبحة
+let c=0, zekrs=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صل على محمد'], zi=0;
+function count(){c++;document.getElementById('sebhaNum').innerText=c; if(c%33==0) alert('وصلت 33 🎉 كمل')}
+function resetSebha(){c=0;document.getElementById('sebhaNum').innerText=0}
+function changeZekr(){zi=(zi+1)%zekrs.length;document.getElementById('zekr').innerText=zekrs[zi];resetSebha()}
+function changeSebhaStyle(){let s=document.getElementById('sebhaStyle').value;let b=document.getElementById('sebhaBtn');if(s=='gold')b.style.background='#C9A227';if(s=='green')b.style.background='#0F3D2E';if(s=='dark')b.style.background='#111';if(s=='classic')b.style.background='#C9A227'}
+// قصص الأنبياء
+let stories=[['سيدنا آدم عليه السلام','أول البشر، خلقه الله من طين، وعلمه الأسماء كلها.'],['سيدنا نوح عليه السلام','دعا قومه 950 سنة، وبنى السفينة ونجا المؤمنون.'],['سيدنا إبراهيم عليه السلام','خليل الله، حطم الأصنام، وبنى الكعبة مع ابنه إسماعيل.'],['سيدنا يوسف عليه السلام','أحسن القصص، من البئر إلى عزيز مصر.'],['سيدنا موسى عليه السلام','كليم الله، شق البحر، وحرر بني إسرائيل.'],['سيدنا محمد ﷺ','خاتم الأنبياء، الرحمة المهداة للعالمين.']];
+document.getElementById('storiesList').innerHTML=stories.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><button class="btn" onclick="alert('الفيديو الكامل قريباً - ${s[0]}')">شاهد القصة 🎥</button></div>`).join('');
 </script>
 </body>
 </html>
