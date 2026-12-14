@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الموسوعة الشاملة للأذكار والأحاديث والقرآن والقصص</title>
+  <title>ديوان الأذكار والأحاديث ومواقيت الصلاة والأذان</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,12 +11,9 @@
   <style>
     :root {
       --bg-main: #060b12;
-      --bg-card: #0c1622;
-      --bg-card-2: #122030;
       --gold: #eab308;
-      --gold-light: #fde047;
       --teal: #2dd4bf;
-      --border-gold: rgba(234, 179, 8, 0.22);
+      --border-gold: rgba(234, 179, 8, 0.24);
     }
     * {
       box-sizing: border-box;
@@ -24,8 +21,8 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 15% 5%, rgba(234, 179, 8, 0.11), transparent 35%),
-        radial-gradient(circle at 85% 12%, rgba(45, 212, 191, 0.09), transparent 38%),
+        radial-gradient(circle at 12% 4%, rgba(234, 179, 8, 0.13), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.11), transparent 40%),
         var(--bg-main);
       color: #f8fafc;
       min-height: 100vh;
@@ -34,20 +31,27 @@
       font-family: 'Amiri', serif;
     }
     .panel {
-      background: linear-gradient(155deg, rgba(18, 32, 48, 0.92), rgba(11, 20, 31, 0.96));
+      background: linear-gradient(155deg, rgba(18, 32, 48, 0.92), rgba(11, 20, 31, 0.97));
       border: 1px solid var(--border-gold);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
     .nav-pill.active {
       background: linear-gradient(to left, #ca8a04, #facc15);
       color: #071018;
-      font-weight: 800;
-      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.25);
+      font-weight: 900;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.28);
     }
     .cat-chip.active {
       background: linear-gradient(to left, #0d9488, #2dd4bf);
       color: #041312;
       font-weight: 800;
+    }
+    .sig-ornament {
+      background: linear-gradient(90deg, #fde047, #2dd4bf, #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 22px rgba(250, 204, 21, 0.2);
     }
     ::-webkit-scrollbar {
       width: 8px;
@@ -57,7 +61,7 @@
       background: #081019;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(234, 179, 8, 0.35);
+      background: rgba(234, 179, 8, 0.38);
       border-radius: 999px;
     }
   </style>
@@ -71,28 +75,34 @@
         <div class="space-y-1.5">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/15 text-amber-300 border border-amber-300/25">
             <span>✦</span>
-            <span>موسوعة الأذكار • الأحاديث • القرآن • قصص الأنبياء</span>
+            <span>مواقيت الصلاة والأذان التلقائي • الأذكار • الأحاديث • قراء مصر والسعودية • قصص الأنبياء</span>
           </div>
           <h1 class="font-quran text-3xl sm:text-5xl font-bold text-amber-300 leading-tight">
-            ديوان الذكر والحديث والتلاوة
+            ديوان الذكر والحديث والتلاوة ومواقيت الصلاة
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-            صفحة متكاملة تضم أذكار الصباح والمساء مفصّلة بالأسماء والأرقام، وأبواب الأذكار اليومية والصلاة والطعام والسفر والوقاية، و62 حديثاً نبوياً شريفاً، مع نظام إشعارات ذكي وروابط قصص الأنبياء وتلاوات الشيخ أحمد العجمي والشيخ أحمد كاسب وقناة الشيخ أمجد سمير.
+            مواقيت الصلاة مع أذان تلقائي عند دخول الوقت، وأذكار الصباح والمساء وأبواب اليوم والليلة، و62 حديثاً نبوياً، وقراء مصر والسعودية، والشيخ أحمد العجمي والشيخ أحمد كاسب، وقناة الشيخ أمجد سمير، وقصص الأنبياء، والسبحة والختمة.
           </p>
         </div>
 
         <nav class="flex flex-wrap items-center gap-2 bg-slate-950/80 p-2 rounded-2xl border border-amber-400/20 self-start xl:self-auto">
-          <button type="button" id="pill-adhkar" onclick="switchSection('adhkar')" class="nav-pill active px-4 py-2.5 rounded-xl text-xs sm:text-sm transition">
-            📿 صفحة الأذكار
+          <button type="button" id="pill-adhkar" onclick="switchSection('adhkar')" class="nav-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm transition">
+            📿 الأذكار
           </button>
-          <button type="button" id="pill-hadith" onclick="switchSection('hadith')" class="nav-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
+          <button type="button" id="pill-hadith" onclick="switchSection('hadith')" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
             📜 الأحاديث (62)
           </button>
-          <button type="button" id="pill-tasbih" onclick="switchSection('tasbih')" class="nav-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
-            🟢 السبحة والمؤقت
+          <button type="button" id="pill-adhan" onclick="switchSection('adhan')" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
+            🕌 المواقيت والأذان
           </button>
-          <button type="button" id="pill-library" onclick="switchSection('library')" class="nav-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
-            🎧 القرآن والقصص وأمجد سمير
+          <button type="button" id="pill-reciters" onclick="switchSection('reciters')" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
+            🎧 القراء والمشغل
+          </button>
+          <button type="button" id="pill-prophets" onclick="switchSection('prophets')" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
+            📖 قصص الأنبياء
+          </button>
+          <button type="button" id="pill-tasbih" onclick="switchSection('tasbih')" class="nav-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/5 transition">
+            🟢 السبحة والختمة
           </button>
         </nav>
       </div>
@@ -108,42 +118,45 @@
           <div id="statHadithTotal" class="text-xl sm:text-2xl font-black text-teal-300 mt-0.5">62</div>
         </div>
         <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5">
-          <div class="text-xs text-slate-400">مجموع التسبيحات المحفوظة</div>
+          <div class="text-xs text-slate-400">مجموع التسبيحات</div>
           <div id="statTasbihTotal" class="text-xl sm:text-2xl font-black text-amber-300 mt-0.5">0</div>
         </div>
         <div class="rounded-2xl bg-slate-950/65 border border-white/10 p-3.5">
-          <div class="text-xs text-slate-400">حالة الإشعارات</div>
-          <div id="statNotifBadge" class="text-sm sm:text-base font-extrabold text-teal-300 mt-1">غير مفعّلة</div>
+          <div class="text-xs text-slate-400">حالة إشعارات الأذان</div>
+          <div id="statNotifBadge" class="text-sm sm:text-base font-extrabold text-teal-300 mt-1">جاهز للتفعيل</div>
         </div>
       </div>
     </header>
 
-    <!-- Smart Notifications Control Panel -->
+    <!-- Smart Notifications & Adhan Control Bar -->
     <section class="panel rounded-3xl p-5 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1">
-          <h2 class="text-base sm:text-lg font-extrabold text-amber-300">🔔 مركز إشعارات الأذكار والورد اليومي</h2>
+          <h2 class="text-base sm:text-lg font-extrabold text-amber-300">🔔 مركز إشعارات الأذان والأذكار والورد اليومي</h2>
           <p id="notifDesc" class="text-xs sm:text-sm text-slate-300">
-            فعّل إشعارات المتصفح واضبط الفاصل الزمني لتصلك تذكيرات الأذكار والاستغفار والصلاة على النبي ﷺ وورد القرآن.
+            فعّل إشعارات المتصفح واضبط الأذان التلقائي لكي يؤذن الجهاز عند دخول وقت الصلاة مع إشعار صوتي وتنبيه فوري.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
           <button type="button" onclick="requestNotifPermission()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-300 text-slate-950 hover:brightness-105 transition">
-            تفعيل إشعارات المتصفح
+            تفعيل الإشعارات
           </button>
-          <button type="button" onclick="triggerNotification('تذكير الأذكار والورد', 'لا تنسَ أذكار الصباح والمساء وورد القرآن الكريم اليوم.')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-400/15 text-teal-300 border border-teal-300/30 hover:bg-teal-400/25 transition">
-            إرسال إشعار الآن
+          <button type="button" onclick="triggerAdhanAlert('إشعار الأذان')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-400 text-slate-950 hover:brightness-105 transition">
+            🕌 أذّن الآن
           </button>
-          <button type="button" onclick="sendMorningEveningReminder('صباح / مساء')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800 transition">
-            تذكير أذكار الصباح والمساء
+          <button type="button" onclick="stopAdhanAudio()" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-rose-300 border border-rose-400/30 hover:bg-slate-800 transition">
+            إيقاف الصوت
+          </button>
+          <button type="button" onclick="sendRandomDhikrNotification()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-200 border border-amber-300/30 hover:bg-slate-800 transition">
+            تذكير ذكر عشوائي
           </button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-white/10 text-xs sm:text-sm">
         <div class="rounded-2xl bg-slate-950/70 p-3.5 border border-white/10 flex items-center justify-between gap-3">
-          <label for="notifIntervalSelect" class="text-slate-200 font-bold">تكرار التذكير التلقائي:</label>
+          <label for="notifIntervalSelect" class="text-slate-200 font-bold">تكرار تذكير الأذكار:</label>
           <select id="notifIntervalSelect" onchange="updateNotifSchedule()" class="rounded-xl bg-slate-900 border border-amber-300/30 px-3 py-1.5 text-xs text-amber-200 font-bold">
             <option value="0">متوقف</option>
             <option value="15">كل 15 دقيقة</option>
@@ -154,20 +167,22 @@
         </div>
 
         <div class="rounded-2xl bg-slate-950/70 p-3.5 border border-white/10 flex items-center justify-between gap-3">
-          <label for="notifCustomText" class="text-slate-200 font-bold whitespace-nowrap">نص تذكير مخصص:</label>
+          <label for="notifCustomText" class="text-slate-200 font-bold whitespace-nowrap">نص إشعار مخصص:</label>
           <input id="notifCustomText" type="text" value="أستغفر الله العظيم وأتوب إليه" class="w-full rounded-xl bg-slate-900 border border-white/15 px-3 py-1.5 text-xs text-white" />
         </div>
 
         <div class="rounded-2xl bg-slate-950/70 p-3.5 border border-white/10 flex items-center justify-between gap-3">
           <span class="text-slate-300">إرسال المخصص:</span>
           <button type="button" onclick="sendCustomReminder()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-amber-400/20 text-amber-200 border border-amber-300/30 hover:bg-amber-400/30 transition">
-            إرسال التنبيه المخصص
+            إرسال الإشعار
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: ADHKAR -->
+    <!-- =========================================================
+         SECTION 1: ADHKAR
+    ========================================================== -->
     <main id="section-adhkar" class="space-y-5">
       <section class="panel rounded-3xl p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -181,24 +196,44 @@
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-2 border-t border-white/10">
           <span id="adhkarResultCounter"></span>
-          <span>كل بطاقة تحتوي على اسم الذكر، تصنيفه، نصه الكامل، وزر نسخ سريع</span>
+          <span>كل بطاقة تعرض اسم الذكر ورقمه وتصنيفه ونصه مع عداد تكرار وزر نسخ</span>
         </div>
       </section>
 
       <section id="adhkarCardsContainer" class="grid grid-cols-1 gap-4"></section>
+
+      <!-- إضافة ذكر مخصص -->
+      <section class="panel rounded-3xl p-5 sm:p-6 space-y-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-amber-300">➕ إضافة ذكر أو دعاء مخصص</h3>
+        <form onsubmit="addCustomDhikr(event)" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <input id="newDhikrName" type="text" required placeholder="اسم الذكر أو الدعاء..." class="rounded-xl bg-slate-950/80 border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-white" />
+          <input id="newDhikrCat" type="text" required placeholder="الباب أو التصنيف (مثال: أدعية مختارة)" class="rounded-xl bg-slate-950/80 border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-white" />
+          <div class="flex gap-2">
+            <input id="newDhikrText" type="text" required placeholder="نص الذكر..." class="w-full rounded-xl bg-slate-950/80 border border-white/15 px-3.5 py-2.5 text-xs sm:text-sm text-white" />
+            <button type="submit" class="rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold bg-amber-300 text-slate-950 hover:brightness-105 whitespace-nowrap">
+              حفظ
+            </button>
+          </div>
+        </form>
+      </section>
     </main>
 
-    <!-- SECTION 2: HADITH (62) -->
+    <!-- =========================================================
+         SECTION 2: HADITH (62)
+    ========================================================== -->
     <main id="section-hadith" class="hidden space-y-5">
       <section class="panel rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">الأحاديث النبوية الشريفة (1 - 62)</h2>
           <p id="hadithResultCounter" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
         </div>
-        <div class="flex items-center gap-2 w-full md:w-96">
-          <input id="hadithSearchInput" type="search" oninput="renderHadith()" placeholder="ابحث في الأحاديث أو الصحابي أو الكتاب..." class="w-full rounded-xl bg-slate-950/85 border border-amber-400/25 px-4 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-300" />
-          <button type="button" onclick="resetHadithView()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-teal-300 border border-teal-300/25 hover:bg-slate-800 whitespace-nowrap">
-            مسح
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <input id="hadithSearchInput" type="search" oninput="renderHadith()" placeholder="ابحث في الأحاديث أو الصحابي..." class="w-full sm:w-72 rounded-xl bg-slate-950/85 border border-amber-400/25 px-4 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-300" />
+          <button type="button" id="hadithFavOnlyBtn" onclick="toggleHadithFavFilter()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800 whitespace-nowrap">
+            ⭐ المحفوظة فقط
+          </button>
+          <button type="button" onclick="resetHadithView()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-teal-300 border border-teal-300/25 hover:bg-slate-800 whitespace-nowrap">
+            الكل
           </button>
         </div>
       </section>
@@ -206,13 +241,186 @@
       <section id="hadithCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
     </main>
 
-    <!-- SECTION 3: TASBIH & FOCUS TIMER -->
+    <!-- =========================================================
+         SECTION 3: PRAYER TIMES & AUTO ADHAN
+    ========================================================== -->
+    <main id="section-adhan" class="hidden space-y-5">
+      <section class="panel rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">🕌 مواقيت الصلاة والأذان التلقائي</h2>
+            <p id="prayerDateInfo" class="text-xs sm:text-sm text-slate-300">جلب المواقيت وتفعيل الأذان التلقائي عند دخول وقت كل صلاة.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="citySelect" onchange="fetchPrayerTimesForCity()" class="rounded-xl bg-slate-950 border border-amber-300/30 px-3.5 py-2 text-xs sm:text-sm font-bold text-amber-200">
+              <option value="Port Said,Egypt" selected>بورسعيد — مصر</option>
+              <option value="Cairo,Egypt">القاهرة — مصر</option>
+              <option value="Alexandria,Egypt">الإسكندرية — مصر</option>
+              <option value="Mansoura,Egypt">المنصورة — مصر</option>
+              <option value="Makkah,Saudi Arabia">مكة المكرمة — السعودية</option>
+              <option value="Madinah,Saudi Arabia">المدينة المنورة — السعودية</option>
+              <option value="Riyadh,Saudi Arabia">الرياض — السعودية</option>
+              <option value="Jeddah,Saudi Arabia">جدة — السعودية</option>
+            </select>
+
+            <label class="inline-flex items-center gap-2 rounded-xl bg-slate-950 border border-teal-300/30 px-3.5 py-2 text-xs sm:text-sm font-bold text-teal-300 cursor-pointer">
+              <input id="adhanAutoToggle" type="checkbox" checked onchange="saveState()" class="accent-teal-400 w-4 h-4" />
+              <span>أذان تلقائي عند وقت الصلاة</span>
+            </label>
+
+            <button type="button" onclick="triggerAdhanAlert('أذان تجريبي')" class="rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold bg-amber-300 text-slate-950 hover:brightness-105 transition">
+              🔊 اختبار الأذان الآن
+            </button>
+          </div>
+        </div>
+
+        <!-- الساعة الحالية والصلاة القادمة والعد التنازلي -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-slate-950/80 border border-white/10 p-4">
+            <div class="text-xs text-slate-400">الساعة الحالية</div>
+            <div id="liveClockText" class="text-2xl font-black text-white tabular-nums mt-0.5">--:--:--</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/80 border border-amber-300/25 p-4">
+            <div class="text-xs text-slate-400">الصلاة القادمة</div>
+            <div id="nextPrayerName" class="text-xl font-extrabold text-amber-300 mt-0.5">--:--</div>
+          </div>
+          <div class="rounded-2xl bg-slate-950/80 border border-teal-300/25 p-4">
+            <div class="text-xs text-slate-400">الوقت المتبقي للأذان</div>
+            <div id="nextPrayerCountdown" class="text-2xl font-black text-teal-300 tabular-nums mt-0.5">--:--:--</div>
+          </div>
+        </div>
+
+        <!-- بطاقات مواقيت الصلاة -->
+        <div id="prayerTimesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+        <!-- دعاء ما بعد الأذان -->
+        <div class="rounded-2xl bg-slate-950/75 border border-amber-300/20 p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+          <span class="font-extrabold text-amber-300">الذكر بعد الأذان:</span> يتابع السامع المؤذن إلا في «حيّ على الصلاة / حيّ على الفلاح» فيقول «لا حول ولا قوة إلا بالله»، ثم يصلي على النبي ﷺ، ثم يقول: «اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعَثه مقامًا محمودًا الذي وعَدته».
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 4: EGYPT & SAUDI RECITERS, AUDIO PLAYER & SHEIKHS
+    ========================================================== -->
+    <main id="section-reciters" class="hidden space-y-6">
+      <!-- مشغل التلاوات المباشر -->
+      <section class="panel rounded-3xl p-5 sm:p-6 space-y-4">
+        <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">🎵 مشغل السور بصوت قراء مصر والسعودية</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label for="audioReciterSelect" class="block text-xs font-bold text-slate-300 mb-1">اختر القارئ:</label>
+            <select id="audioReciterSelect" onchange="updateAudioPlayer()" class="w-full rounded-xl bg-slate-950 border border-amber-300/30 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-amber-200"></select>
+          </div>
+          <div>
+            <label for="audioSurahSelect" class="block text-xs font-bold text-slate-300 mb-1">اختر السورة:</label>
+            <select id="audioSurahSelect" onchange="updateAudioPlayer()" class="w-full rounded-xl bg-slate-950 border border-teal-300/30 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-teal-200"></select>
+          </div>
+        </div>
+        <audio id="quranAudioElement" controls preload="none" class="w-full rounded-xl"></audio>
+      </section>
+
+      <!-- قراء مصر والسعودية -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-teal-300">🇪🇬 قراء مصر</h3>
+            <input id="egyptReciterSearch" type="search" oninput="renderRecitersLists()" placeholder="ابحث عن قارئ مصري..." class="rounded-xl bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white" />
+          </div>
+          <div id="egyptRecitersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="panel rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-amber-300">🇸🇦 قراء السعودية</h3>
+            <input id="saudiReciterSearch" type="search" oninput="renderRecitersLists()" placeholder="ابحث عن قارئ سعودي..." class="rounded-xl bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white" />
+          </div>
+          <div id="saudiRecitersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+
+      <!-- الشيخ أحمد العجمي + الشيخ أحمد كاسب + الشيخ أمجد سمير -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="panel rounded-3xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-300">🎧 الشيخ أحمد العجمي</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="http://www.youtube.com/watch?v=9weAr-Q7l0Y" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ القرآن الكريم كاملاً بصوت أحمد العجمي بدون إعلانات | HD</a></li>
+            <li><a href="http://www.youtube.com/watch?v=F7RUexvI8vc" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ القرآن الكريم كاملاً الشيخ أحمد العجمي (3-1)</a></li>
+            <li><a href="http://www.youtube.com/watch?v=OPpFOzB9Hsc" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ الشيخ احمد العجمي سورة البقرة النسخة الأصلية</a></li>
+            <li><a href="http://www.youtube.com/watch?v=lkdMvk3CHro" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة البقرة كاملة | القارئ أحمد العجمي</a></li>
+            <li><a href="http://www.youtube.com/watch?v=qyOU4sUVX9Q" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سور الرزق ( يس - الرحمن - الواقعة - الملك ) الشيخ أحمد العجمي</a></li>
+          </ul>
+        </div>
+
+        <div class="panel rounded-3xl p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-300">🎙️ تلاوات الشيخ أحمد كاسب</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li><a href="http://www.youtube.com/watch?v=qOOiB6s29xY" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة البقرة كاملة بصوت خاشع | تلاوة مؤثرة للشيخ أحمد كاسب</a></li>
+            <li><a href="http://www.youtube.com/watch?v=d5lkV7UVKE0" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة البقرة كاملة || الشيخ أحمد كاسب || قيام رمضان ١٤٤٥هـ</a></li>
+            <li><a href="http://www.youtube.com/watch?v=UvqAAfWCJGg" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ نُصِيبُ بِرَحۡمَتِنَا مَن نَّشَآءُ || الشيخ أحمد كاسب || تراويح رمضان 1443 هـ</a></li>
+            <li><a href="http://www.youtube.com/watch?v=HhH61Tioggo" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة يوسف كاملة || الشيخ أحمد كاسب || قيام رمضان 1444 هـ</a></li>
+            <li><a href="http://www.youtube.com/watch?v=cFkdnRfOlxQ" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ ما تيسر من سورة الأعراف | الشيخ: أحمد كاسب</a></li>
+            <li><a href="http://www.youtube.com/watch?v=aSZtpnGol40" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ وَلَقَدۡ كَرَّمۡنَا بَنِيٓ ءَادَمَ || الشيخ أحمد كاسب || روائع صلاة الفجر</a></li>
+            <li><a href="http://www.youtube.com/watch?v=Vm8wjI3g2gU" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ وَرَبُّكَ يَخْلُقُ مَا يَشَاءُ وَيَخْتَارُ ۗ || الشيخ أحمد كاسب</a></li>
+          </ul>
+        </div>
+
+        <div class="panel rounded-3xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-amber-300">📺 الشيخ أمجد سمير</h3>
+            <a href="http://www.youtube.com/channel/UCoFflcHXUS78RlNMQJDbNGw" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-teal-300 hover:underline">القناة العلمية ↗</a>
+          </div>
+          <div id="amgadVideosGrid" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
+          <form onsubmit="addAmgadVideo(event)" class="pt-2 border-t border-white/10 space-y-2">
+            <input id="vidTitle" type="text" required placeholder="عنوان درس جديد للشيخ أمجد سمير..." class="w-full rounded-xl bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white" />
+            <div class="flex gap-2">
+              <input id="vidTopic" type="text" required placeholder="التصنيف" class="w-1/3 rounded-xl bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white" />
+              <input id="vidNotes" type="text" required placeholder="ملخص الفائدة" class="w-2/3 rounded-xl bg-slate-950 border border-white/15 px-3 py-1.5 text-xs text-white" />
+            </div>
+            <button type="submit" class="w-full rounded-xl py-1.5 text-xs font-extrabold bg-amber-300 text-slate-950">إضافة درس</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 5: PROPHET STORIES (WRITTEN + VIDEO LINKS)
+    ========================================================== -->
+    <main id="section-prophets" class="hidden space-y-6">
+      <section class="panel rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">📖 موسوعة قصص الأنبياء عليهم السلام</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">سير الأنبياء بالترتيب مع العبر المستفادة وروابط المشاهدة الكاملة على يوتيوب.</p>
+          </div>
+          <input id="prophetSearchInput" type="search" oninput="renderProphets()" placeholder="ابحث باسم النبي أو القصة..." class="w-full md:w-72 rounded-xl bg-slate-950/85 border border-amber-400/25 px-4 py-2 text-xs sm:text-sm text-white" />
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/75 border border-teal-300/20 p-4 space-y-2">
+          <h3 class="text-sm font-extrabold text-teal-300">🎬 سلاسل وأفلام قصص الأنبياء كاملة على يوتيوب:</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <a href="http://www.youtube.com/watch?v=yl83jpdn7sk" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ قصص الأنبياء كاملة بالترتيب | من بداية الخلق إلى عيسى عليه السلام</a>
+            <a href="http://www.youtube.com/watch?v=tOLP5uF3hCI" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ قصص الأنبياء كاملة للشيخ نبيل العوضي</a>
+            <a href="http://www.youtube.com/watch?v=V4YbYafH1IM" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ قصص الأنبياء: الترتيب الصحيح من آدم إلى محمد ﷺ</a>
+            <a href="http://www.youtube.com/watch?v=niDWKUMlU7o" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ قصة النبي يونس عليه السلام | فيلم سينمائي كامل بجودة 4K</a>
+            <a href="http://www.youtube.com/watch?v=FRgCU5z-HVM" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ قصة نملة سيدنا سليمان للأطفال كاملة</a>
+            <a href="http://www.youtube.com/watch?v=DG21SkNJa2Y" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ قصص الأنبياء للأطفال | يونس وموسى وعيسى عليهم السلام كاملة</a>
+            <a href="http://www.youtube.com/watch?v=EHTOo7hpeGg" target="_blank" rel="noopener noreferrer" class="text-amber-200 hover:underline">▶ نبي سليمان وكارثة الوليمة التي هزت عرش البحر</a>
+          </div>
+        </div>
+
+        <div id="prophetsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 6: TASBIH & KHATMAH TRACKER
+    ========================================================== -->
     <main id="section-tasbih" class="hidden space-y-5">
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="panel rounded-3xl p-6 space-y-4 text-center">
-          <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">السبحة الإلكترونية التفاعلية</h2>
-          <p class="text-xs sm:text-sm text-slate-300">اختر الذكر واضغط على زر التسبيح لمتابعة عدّادك اليومي.</p>
-
+          <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">🟢 السبحة الإلكترونية التفاعلية</h2>
           <select id="tasbihPhraseSelect" onchange="syncTasbihPhrase()" class="w-full rounded-2xl bg-slate-950/85 border border-amber-300/30 px-4 py-3 text-xs sm:text-sm font-bold text-amber-200">
             <option value="سبحان الله وبحمده">سبحان الله وبحمده</option>
             <option value="سبحان الله العظيم">سبحان الله العظيم</option>
@@ -225,7 +433,7 @@
           <div class="rounded-3xl bg-slate-950/80 border border-amber-300/20 p-6 space-y-2">
             <div id="tasbihActivePhrase" class="font-quran text-2xl sm:text-3xl text-teal-300">سبحان الله وبحمده</div>
             <div id="tasbihCurrentCount" class="text-5xl sm:text-6xl font-black text-amber-300 tabular-nums py-2">0</div>
-            <div class="text-xs text-slate-400">إجمالي التسبيحات في الجلسة والمحفوظة</div>
+            <div class="text-xs text-slate-400">العداد المحفوظ للذكر المختار</div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-3">
@@ -233,374 +441,152 @@
               + سبّح الآن
             </button>
             <button type="button" onclick="resetCurrentTasbih()" class="px-5 py-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-200 border border-white/15 hover:bg-slate-800 transition">
-              تصفير العداد الحالي
+              تصفير العداد
             </button>
           </div>
         </div>
 
         <div class="panel rounded-3xl p-6 space-y-4">
-          <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">منبّه ورد القرآن والأذكار</h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            اضبط مؤقتاً للورد القرآني أو قراءة الأذكار، وعند انتهاء الوقت سيصلك إشعار فوري وتنبيه داخل الصفحة.
-          </p>
-
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="setQuickTimer(10)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800">10 دقائق</button>
-            <button type="button" onclick="setQuickTimer(15)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800">15 دقيقة</button>
-            <button type="button" onclick="setQuickTimer(25)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800">25 دقيقة</button>
-            <button type="button" onclick="setQuickTimer(45)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800">45 دقيقة</button>
+          <div class="flex items-center justify-between">
+            <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">📗 متابعة ختمة القرآن (30 جزءاً)</h2>
+            <span id="khatmahProgressText" class="text-xs font-extrabold text-teal-300">0 / 30 جزء</span>
           </div>
-
-          <div class="rounded-3xl bg-slate-950/80 border border-teal-300/20 p-6 text-center space-y-2">
-            <div id="timerDisplay" class="text-4xl sm:text-5xl font-black text-teal-300 tabular-nums">15:00</div>
-            <div id="timerStatus" class="text-xs text-slate-400">جاهز للبدء</div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-center gap-3">
-            <button type="button" onclick="startWirdTimer()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-400 text-slate-950 hover:brightness-105 transition">
-              بدء المؤقت
-            </button>
-            <button type="button" onclick="pauseWirdTimer()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-200 border border-white/15 hover:bg-slate-800 transition">
-              إيقاف مؤقت
-            </button>
-            <button type="button" onclick="resetWirdTimer()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800 transition">
-              إعادة ضبط
-            </button>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- SECTION 4: QURAN, PROPHET STORIES & SHEIKH AMGAD SAMIR -->
-    <main id="section-library" class="hidden space-y-6">
-      <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- قصص الأنبياء -->
-        <div class="panel rounded-3xl p-5 sm:p-6 space-y-3.5">
-          <h3 class="text-lg font-extrabold text-amber-300">📖 قصص الأنبياء</h3>
-          <p class="text-xs text-slate-300">روابط مباشرة لمشاهدة واستماع قصص الأنبياء عليهم السلام على يوتيوب:</p>
-          <ul class="space-y-2.5 text-xs sm:text-sm">
-            <li><a href="http://www.youtube.com/watch?v=yl83jpdn7sk" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ قصص الأنبياء كاملة بالترتيب | من بداية الخلق إلى عيسى عليه السلام</a></li>
-            <li><a href="http://www.youtube.com/watch?v=tOLP5uF3hCI" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ قصص الأنبياء كاملة للشيخ نبيل العوضي</a></li>
-            <li><a href="http://www.youtube.com/watch?v=V4YbYafH1IM" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ قصص الأنبياء: الترتيب الصحيح من آدم إلى محمد ﷺ</a></li>
-            <li><a href="http://www.youtube.com/watch?v=niDWKUMlU7o" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ قصة النبي يونس عليه السلام | فيلم سينمائي كامل بجودة 4K</a></li>
-            <li><a href="http://www.youtube.com/watch?v=FRgCU5z-HVM" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ قصة نملة سيدنا سليمان للأطفال كاملة</a></li>
-            <li><a href="http://www.youtube.com/watch?v=DG21SkNJa2Y" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ قصص الأنبياء للأطفال | يونس وموسى وعيسى عليهم السلام كاملة</a></li>
-            <li><a href="http://www.youtube.com/watch?v=EHTOo7hpeGg" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ نبي سليمان وكارثة الوليمة التي هزت عرش البحر</a></li>
-          </ul>
-        </div>
-
-        <!-- الشيخ أحمد العجمي في القرآن -->
-        <div class="panel rounded-3xl p-5 sm:p-6 space-y-3.5">
-          <h3 class="text-lg font-extrabold text-amber-300">🎧 القرآن الكريم — الشيخ أحمد العجمي</h3>
-          <p class="text-xs text-slate-300">تلاوات القرآن الكريم بصوت الشيخ أحمد العجمي:</p>
-          <ul class="space-y-2.5 text-xs sm:text-sm">
-            <li><a href="http://www.youtube.com/watch?v=9weAr-Q7l0Y" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ القرآن الكريم كاملاً بصوت أحمد العجمي بدون إعلانات | تلاوة خاشعة مؤثرة بجودة عالية HD</a></li>
-            <li><a href="http://www.youtube.com/watch?v=F7RUexvI8vc" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ القرآن الكريم كاملاً الشيخ أحمد العجمي (3-1)</a></li>
-            <li><a href="http://www.youtube.com/watch?v=OPpFOzB9Hsc" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ الشيخ احمد العجمي سورة البقرة النسخة الأصلية</a></li>
-            <li><a href="http://www.youtube.com/watch?v=lkdMvk3CHro" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة البقرة كاملة | القارئ أحمد العجمي</a></li>
-            <li><a href="http://www.youtube.com/watch?v=qyOU4sUVX9Q" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سور الرزق ( يس - الرحمن - الواقعة - الملك ) الشيخ أحمد العجمي</a></li>
-          </ul>
-        </div>
-
-        <!-- الشيخ أحمد كاسب -->
-        <div class="panel rounded-3xl p-5 sm:p-6 space-y-3.5">
-          <h3 class="text-lg font-extrabold text-amber-300">🎙️ تلاوات الشيخ أحمد كاسب</h3>
-          <p class="text-xs text-slate-300">تلاوات قرآنية مختارة بصوت الشيخ أحمد كاسب:</p>
-          <ul class="space-y-2.5 text-xs sm:text-sm">
-            <li><a href="http://www.youtube.com/watch?v=qOOiB6s29xY" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة البقرة كاملة بصوت خاشع يبعث الطمأنينة في القلب | تلاوة مؤثرة للشيخ أحمد كاسب</a></li>
-            <li><a href="http://www.youtube.com/watch?v=d5lkV7UVKE0" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة البقرة كاملة || الشيخ أحمد كاسب || قيام رمضان ١٤٤٥هـ</a></li>
-            <li><a href="http://www.youtube.com/watch?v=UvqAAfWCJGg" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ نُصِيبُ بِرَحۡمَتِنَا مَن نَّشَآءُ || الشيخ أحمد كاسب || تراويح رمضان 1443 هـ - 2022 م</a></li>
-            <li><a href="http://www.youtube.com/watch?v=HhH61Tioggo" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ سورة يوسف كاملة || الشيخ أحمد كاسب || قيام رمضان 1444 هـ</a></li>
-            <li><a href="http://www.youtube.com/watch?v=cFkdnRfOlxQ" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ تلاوةٌ تأسر القلب قبل السمع || ما تيسر من سورة الأعراف | الشيخ: أحمد كاسب.</a></li>
-            <li><a href="http://www.youtube.com/watch?v=aSZtpnGol40" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ وَلَقَدۡ كَرَّمۡنَا بَنِيٓ ءَادَمَ || الشيخ أحمد كاسب || روائع صلاة الفجر</a></li>
-            <li><a href="http://www.youtube.com/watch?v=Vm8wjI3g2gU" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline block">▶ وَرَبُّكَ يَخْلُقُ مَا يَشَاءُ وَيَخْتَارُ ۗ || الشيخ أحمد كاسب || تراويح رمضان ١٤٤٥هـ</a></li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- الشيخ أمجد سمير -->
-      <section class="panel rounded-3xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-quran text-2xl sm:text-3xl font-bold text-amber-300">فيديوهات الشيخ أمجد سمير</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">قناة أمجد سمير | القناة العلمية — دروس ومقاطع علمية وتربوية مختارة.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="http://www.youtube.com/channel/UCoFflcHXUS78RlNMQJDbNGw" target="_blank" rel="noopener noreferrer" class="rounded-xl px-4 py-2 text-xs sm:text-sm font-extrabold bg-amber-300 text-slate-950 hover:brightness-105 transition">
-              📺 قناة أمجد سمير | القناة العلمية
-            </a>
-            <input id="amgadSearchInput" type="search" oninput="renderAmgadVideos()" placeholder="ابحث في الفيديوهات..." class="w-full sm:w-64 rounded-xl bg-slate-950/85 border border-amber-400/25 px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-300" />
-          </div>
-        </div>
-
-        <div id="amgadVideosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-        <form onsubmit="addAmgadVideo(event)" class="rounded-2xl bg-slate-950/70 border border-amber-400/20 p-4 sm:p-5 space-y-3">
-          <h3 class="text-sm sm:text-base font-extrabold text-amber-300">🎬 إضافة مقطع جديد للشيخ أمجد سمير</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <input id="vidTitle" type="text" required placeholder="عنوان الدرس أو المقطع..." class="rounded-xl bg-slate-900 border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-white" />
-            <input id="vidTopic" type="text" required placeholder="التصنيف (مثال: فقه، تربية، عقيدة)" class="rounded-xl bg-slate-900 border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-white" />
-            <input id="vidUrl" type="url" placeholder="رابط الفيديو على يوتيوب (اختياري — الافتراضي رابط القناة)" class="rounded-xl bg-slate-900 border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-white text-left" dir="ltr" />
-            <input id="vidNotes" type="text" required placeholder="ملخص الفائدة..." class="rounded-xl bg-slate-900 border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-white" />
-          </div>
-          <button type="submit" class="rounded-xl px-5 py-2.5 text-xs sm:text-sm font-extrabold bg-amber-300 text-slate-950 hover:brightness-105 transition">
-            إضافة المقطع
+          <p class="text-xs sm:text-sm text-slate-300">اضغط على رقم الجزء لتحديد ما أتممت قراءته من القرآن الكريم:</p>
+          <div id="khatmahJuzGrid" class="grid grid-cols-5 sm:grid-cols-6 gap-2"></div>
+          <button type="button" onclick="resetKhatmah()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800">
+            بدء ختمة جديدة
           </button>
-        </form>
+        </div>
       </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="panel rounded-3xl p-4 text-center text-xs sm:text-sm text-slate-300">
-      Omar/01215269762
+    <!-- ORNATE PROFESSIONAL FOOTER SIGNATURE -->
+    <footer class="panel rounded-3xl p-5 text-center space-y-1">
+      <div class="sig-ornament font-quran text-2xl sm:text-3xl font-bold tracking-wider">
+        ✦ ══════════════════════ ✦ 𝒟𝑒𝓋𝑒𝓁𝑜𝓅/𝒜ℳ𝒪 ✦ ══════════════════════ ✦
+      </div>
     </footer>
   </div>
 
   <script>
     const AMGAD_CHANNEL_URL = 'http://www.youtube.com/channel/UCoFflcHXUS78RlNMQJDbNGw';
-    const STORAGE_KEY = 'diwan_adhkar_hadith_state_v1';
+    const STORAGE_KEY = 'diwan_amo_complete_v4';
 
-    const ADHKAR_DATA = [
-      // أذكار الصباح والمساء (1 - 19) كل ذكر باسمه ورقمه
-      {
-        id: 'ms-1',
-        num: 1,
-        name: 'سيد الاستغفار',
-        category: 'أذكار الصباح والمساء',
-        text: '"اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت"، قال: "مَن قالها من النهار موقنًا بها، فمات من يومه قبل أن يُمسي، فهو من أهل الجنة، ومن قالها من الليل وهو مُوقن بها، فمات قبل أن يُصبح، فهو من أهل الجنة"؛ رواه البخاري.'
-      },
-      {
-        id: 'ms-2',
-        num: 2,
-        name: 'ذكر الإصباح والإمساء والنشور والمصير',
-        category: 'أذكار الصباح والمساء',
-        text: '"إذا أصبح أحدكم فليقل: اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور". وإذا أمسى فليقل: "اللهم بك أمسينا، وبك أصبَحنا، وبك نحيا، وبك نموت، وإليك المصير"؛ صحيح؛ رواه الترمذي.'
-      },
-      {
-        id: 'ms-3',
-        num: 3,
-        name: 'ذكر فطرة الإسلام وملة إبراهيم',
-        category: 'أذكار الصباح والمساء',
-        text: '"أصبحنا (أمسينا) على فِطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد -صلى الله عليه وسلم- ومِلة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين"؛ صحيح؛ رواه أحمد.'
-      },
-      {
-        id: 'ms-4',
-        num: 4,
-        name: 'دعاء العافية والستر والحفظ من الجهات الست',
-        category: 'أذكار الصباح والمساء',
-        text: '"اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي، وأهلي ومالي، اللهم استُر عوراتي، وآمِن رَوعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي"، قال أبو داود: قال وكيع: يعني: الخسْف؛ صحيح؛ رواه أبو داود.'
-      },
-      {
-        id: 'ms-5',
-        num: 5,
-        name: 'دعاء العافية في البدن والسمع والبصر والاستعاذة من الكفر والفقر',
-        category: 'أذكار الصباح والمساء',
-        text: '"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت"، ثلاث مرات. "اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت"، ثلاث مرات؛ حسن؛ رواه أحمد.'
-      },
-      {
-        id: 'ms-6',
-        num: 6,
-        name: 'ذكر الملك لله وسؤال خير اليوم والليلة والاستعاذة من الكسل وسوء الكبر',
-        category: 'أذكار الصباح والمساء',
-        text: '"أصبحنا وأصبح (أمسينا وأمسى) المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم (الليلة)، وخير ما بعده، وأعوذ بك من شرِّ ما في هذا اليوم (الليلة)، وشر ما بعده، ربِّ أعوذ بك من الكسل، وسوء الكِبَر، ربِّ أعوذ بك من عذابٍ في النار وعذاب في القبر"؛ رواه مسلم.'
-      },
-      {
-        id: 'ms-7',
-        num: 7,
-        name: 'دعاء فاطر السموات والأرض والاستعاذة من شر النفس والشيطان',
-        category: 'أذكار الصباح والمساء',
-        text: '"اللهم فاطر السموات والأرض، عالم الغيب والشهادة، ربَّ كلِّ شيء ومليكه، أشهد أنْ لا إله إلا أنت، أعوذ بك من شرِّ نفسي، وشر الشيطان وشِرْكه، وأن أَقترف على نفسي سوءًا، أو أجرَّه إلى مسلم"؛ صحيح؛ رواه الترمذي.'
-      },
-      {
-        id: 'ms-8',
-        num: 8,
-        name: 'ذكر الرضا بالله ربًا وبالإسلام دينًا وبمحمد نبيًا',
-        category: 'أذكار الصباح والمساء',
-        text: '"رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد -صلى الله عليه وسلم- نبيًّا"، "من قالها حين يُصبح وحين يمسي، كان حقًّا على الله أن يُرضيه"؛ حسن؛ رواه الترمذي.'
-      },
-      {
-        id: 'ms-9',
-        num: 9,
-        name: 'الاستغاثة بالحي القيوم وإصلاح الشأن كله',
-        category: 'أذكار الصباح والمساء',
-        text: '"يا حي يا قيُّوم، برحمتك أستغيث، أصلِح لي شأني كله، ولا تَكلني إلى نفسي طرْفة عينٍ"؛ حسن؛ رواه الحاكم.'
-      },
-      {
-        id: 'ms-10',
-        num: 10,
-        name: 'تهليل مائة مرة في اليوم حرزًا من الشيطان',
-        category: 'أذكار الصباح والمساء',
-        text: '"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير"، مائة مرة. من قالها مائة مرة في يوم، كانت له عَدْل عشر رِقاب، وكُتِب له مائة حسنة، ومُحِيت عنه مائة سيئة، وكانت له حِرزًا من الشيطان يومه ذلك حتى يُمسي، ولم يأت أحدٌ بأفضل مما جاء به، إلا أحد عمِل أكثر من ذلك"؛ رواه البخاري، ومسلم.'
-      },
-      {
-        id: 'ms-11',
-        num: 11,
-        name: 'تسبيح عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته',
-        category: 'أذكار الصباح والمساء',
-        text: '"سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزِنة عرشه، ومداد كلماته"، ثلاث مرات؛ رواه مسلم.'
-      },
-      {
-        id: 'ms-12',
-        num: 12,
-        name: 'آية الكرسي',
-        category: 'أذكار الصباح والمساء',
-        text: '﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيم ﴾ [البقرة: 255]. من قالها حين يصبح، أُجير من الجن حتى يمسي، ومَن قالها حين يمسي، أُجير من الجن حتى يصبح؛ صحيح؛ رواه الحاكم.'
-      },
-      {
-        id: 'ms-13',
-        num: 13,
-        name: 'المعوذات (الإخلاص والفلق والناس) ثلاث مرات',
-        category: 'أذكار الصباح والمساء',
-        text: '"سورة الإخلاص، والفلق، والناس"، ثلاث مرات. من قرأهم ثلاث مرات حين يُصبح وحين يمسي، تكفيه من كل شيء؛ صحيح؛ رواه أبو داود.'
-      },
-      {
-        id: 'ms-14',
-        num: 14,
-        name: 'ذكر بسم الله الذي لا يضر مع اسمه شيء',
-        category: 'أذكار الصباح والمساء',
-        text: '"بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم"، ثلاث مرات. من قالها ثلاثًا إذا أصبح وثلاثًا إذا أمسى، لم يضرَّه شيء؛ صحيح؛ رواه الترمذي.'
-      },
-      {
-        id: 'ms-15',
-        num: 15,
-        name: 'ذكر الإشهاد أربع مرات للعتق من النار',
-        category: 'أذكار الصباح والمساء',
-        text: '"اللهم إني أصبحت (أمسيتُ) أُشهدك وأُشهد حمَلة عرشك وملائكتك، وجميع خلْقك أنَّك أنت الله، لا إله إلا أنت وأن محمدًا عبدك ورسولك"، أربع مرات. من قالها مرة، أعتَق الله رُبُعه من النار، ومن قالها مرتين، أعتَق الله نصفه، ومن قالها ثلاثًا، أعتق الله ثلاثة أرباعه، فإن قالها أربعًا، أعتقه الله من النار؛ حسن؛ رواه أبو داود.'
-      },
-      {
-        id: 'ms-16',
-        num: 16,
-        name: 'دعاء العلم النافع والرزق الطيب والعمل المتقبل',
-        category: 'أذكار الصباح والمساء',
-        text: '"اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملاً متقبَّلاً"؛ صحيح؛ رواه ابن ماجه.'
-      },
-      {
-        id: 'ms-17',
-        num: 17,
-        name: 'سبحان الله وبحمده مائة مرة صباحًا ومساءً',
-        category: 'أذكار الصباح والمساء',
-        text: '"سبحان الله وبحمده"، مائة مرة. مَن قالها حين يصبح وحين يمسي مائة مرة، لم يأت أحد يوم القيامة بأفضل مما جاء به، إلا أحد قال مثل ما قال، أو زاد عليه؛ رواه مسلم.'
-      },
-      {
-        id: 'ms-18',
-        num: 18,
-        name: 'الاستغفار مائة مرة',
-        category: 'أذكار الصباح والمساء',
-        text: '"أستغفر الله"، مائة مرة؛ صحيح؛ رواه الطبراني.'
-      },
-      {
-        id: 'ms-19',
-        num: 19,
-        name: 'التسبيح والتحميد والتكبير والتهليل مائة مرة قبل الشروق والغروب',
-        category: 'أذكار الصباح والمساء',
-        text: '"من قال: سبحان الله مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من مائة بدَنة، ومن قال: الحمد لله مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من مائة فرس يحمل عليها في سبيل الله، ومَن قال: الله أكبر مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من عتْق مائة رَقبة، ومن قال: لا إله إلا الله وحده لا شريك له ، له الملك وله الحمد وهو على كل شيء قديرٌ مائة مرة قبل طلوع الشمس وقبل غروبها - لم يَجئ يوم القيامة أحد بعمل أفضلَ من عمله، إلا من قال مثل قوله، أو زادَ عليه"؛ حسن؛ رواه النسائي.'
-      },
+    const SURAHS = [
+      'الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس',
+      'هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه',
+      'الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم',
+      'لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر',
+      'فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق',
+      'الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة',
+      'الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج',
+      'نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس',
+      'التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد',
+      'الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات',
+      'القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر',
+      'المسد','الإخلاص','الفلق','الناس'
+    ];
 
-      // أبواب اليوم والليلة والمنزل والوضوء
-      {
-        id: 'bab-wake',
-        num: 20,
-        name: 'باب ما يقول إذا استيقَظ من منامه',
-        category: 'الاستيقاظ واللباس والمنزل',
-        text: '1- "الحمد لله الذي أحيانًا بعد ما أماتنا وإليه النشور"؛ رواه البخاري.\n2- "الحمد لله الذي ردَّ علي رُوحي، وعافاني في جسدي، وأَذِن لي بذِكره"؛ حسن؛ رواه الترمذي.'
-      },
-      {
-        id: 'bab-cloth',
-        num: 21,
-        name: 'باب ما يقول إذا لبِس ثوبه وكيفية لُبس الثوب',
-        category: 'الاستيقاظ واللباس والمنزل',
-        text: 'باب ما يقول إذا لبِس ثوبه: "اللهم إني أسألك من خيره وخير ما هو له، وأعوذ بك من شره وشرِّ ما هو له"؛ حسن؛ رواه أبو داود.\nباب كيفية لُبس الثوب: "إذا توضَّأتُم أو لبستُم، فابدَؤوا بميامنكم"؛ صحيح؛ رواه أبو داود.'
-      },
-      {
-        id: 'bab-wc',
-        num: 22,
-        name: 'باب ما يقول إذا دخل الخلاء وخرج منه',
-        category: 'الاستيقاظ واللباس والمنزل',
-        text: 'باب ما يقول إذا دخل الخلاء:\n1- "اللهم إني أعوذ بك من الخُبث والخبائث"؛ رواه البخاري.\n2- "بسم الله"؛ حسن بمجموع طُرقه؛ رواه الطبراني.\nباب ما يقول إذا خرج من الخلاء: "غفرانك"؛ صحيح؛ رواه الترمذي.'
-      },
-      {
-        id: 'bab-wudu',
-        num: 23,
-        name: 'باب الذكر قبل الوضوء وما يقول إذا فرغ من وضوئه',
-        category: 'الاستيقاظ واللباس والمنزل',
-        text: 'باب الذكر قبل الوضوء: "بسم الله"؛ حسن؛ رواه أبو داود.\nباب ما يقول إذا فرغ من وضوئه:\n1- "أشهد أنْ لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله"، من قالها، فُتِحت له أبواب الجنة الثمانية، يدخل من أيِّها شاء"؛ رواه مسلم.\n2- "سبحانك اللهم وبحمْدك، أشهد أنْ لا إله إلا أنت، أستغفرك اللهم وأتوب إليك"، من توضَّأ فأسبَغ الوضوء، ثم قالها عند فراغه من وضوئه- خُتِم عليها بخاتم، فوُضِعت تحت العرش، فلم يُكسَر إلى يوم القيامة"؛ حسن؛ رواه النسائي في عمل اليوم والليلة.'
-      },
-      {
-        id: 'bab-home',
-        num: 24,
-        name: 'باب ما يقال عند الخروج من المنزل والدخول إليه',
-        category: 'الاستيقاظ واللباس والمنزل',
-        text: 'باب ما يقال عند الخروج من المنزل:\n1- "بسم الله، توكَّلت على الله، ولا حول ولا قوة إلا بالله"؛ صحيح؛ رواه أبو داود.\n2- "اللهم إني أعوذ بك أن أَضِلَّ، أو أُضَل، أو أَزِل، أو أُزَل، أو أَظْلِم، أو أُظْلَم، أو أجْهَل، أو يُجهل علي"؛ صحيح؛ رواه ابن ماجه.\nباب ما يقال عند الدخول إلى المنزل: "بسم الله وَلَجنا، وبسم الله خرجنا، وعلى الله ربنا توكَّلنا، ثم ليسلِّم على أهله"؛ حسن؛ رواه أبو داود.'
-      },
+    const AUDIO_SERVERS = [
+      { name: 'الشيخ محمد صديق المنشاوي (مصر)', server: 'https://server10.mp3quran.net/minsh/' },
+      { name: 'الشيخ عبد الباسط عبد الصمد (مصر)', server: 'https://server7.mp3quran.net/basit/' },
+      { name: 'الشيخ محمود خليل الحصري (مصر)', server: 'https://server13.mp3quran.net/husr/' },
+      { name: 'الشيخ مصطفى إسماعيل (مصر)', server: 'https://server8.mp3quran.net/mustafa/' },
+      { name: 'الشيخ محمود علي البنا (مصر)', server: 'https://server8.mp3quran.net/bna/' },
+      { name: 'الشيخ ماهر المعيقلي (السعودية)', server: 'https://server12.mp3quran.net/maher/' },
+      { name: 'الشيخ ياسر الدوسري (السعودية)', server: 'https://server11.mp3quran.net/yasser/' },
+      { name: 'الشيخ عبد الرحمن السديس (السعودية)', server: 'https://server11.mp3quran.net/sds/' },
+      { name: 'الشيخ سعود الشريم (السعودية)', server: 'https://server7.mp3quran.net/shur/' },
+      { name: 'الشيخ أحمد بن علي العجمي (السعودية)', server: 'https://server10.mp3quran.net/ajm/' },
+      { name: 'الشيخ ناصر القطامي (السعودية)', server: 'https://server6.mp3quran.net/qtm/' },
+      { name: 'الشيخ سعد الغامدي (السعودية)', server: 'https://server7.mp3quran.net/s_gmd/' }
+    ];
 
-      // أبواب الصلاة والأذان والاستخارة
-      {
-        id: 'bab-masjid',
-        num: 25,
-        name: 'باب ما يقول إذا خرج إلى الصلاة ودخول المسجد والخروج منه',
-        category: 'الصلاة والأذان والاستخارة',
-        text: 'باب ما يقول إذا خرج إلى الصلاة: "اللهم اجعل في قلبي نورًا، وفي لساني نورًا، واجعل في سمعي نورًا، واجعل في بصري نورًا، واجعل من خلفي نورًا، ومن أمامي نورًا، واجعل من فوقي نورًا، ومن تحتي نورًا، اللهم أعطني نورًا"؛ رواه البخاري، ومسلم.\nباب ما يقول عند دخول المسجد:\n1- "أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم - من الشيطان الرجيم".\n2- "بسم الله، والصلاة والسلام على رسول الله".\n3- "اللهم افتح لي أبواب رحمتك"؛ رواه مسلم.\nباب ما يقول عند الخروج من المسجد: "اللهم إني أسألك من فضلك"؛ رواه مسلم.'
-      },
-      {
-        id: 'bab-adhan',
-        num: 26,
-        name: 'باب أذكار الأذان وما يقول الإمام',
-        category: 'الصلاة والأذان والاستخارة',
-        text: 'باب أذكار الأذان:\n1- "يقول مثل ما يقول المؤذن، إلا في حي على الصلاة وحي على الفلاح، فيقول: لا حول ولا قوة إلا بالله"؛ رواه البخاري، ومسلم.\n2- "يصلي على النبي -صلى الله عليه وسلم- بعد فراغه من إجابة المؤذِّن"؛ رواه مسلم.\n3- يقول: "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعَثه مقامًا محمودًا الذي وعَدته"؛ رواه البخاري.\n4- "يدعو لنفسه بين الأذان والإقامة، فإن الدعاء حينئذ لا يُرد"؛ رواه أبو داود.\nباب ما يقول الإمام:\n1- استَووا، ولا تختلفوا، فتختلف قلوبكم؛ لِيَلِنِي منكم أُولو الأحلام والنُّهى، ثم الذين يَلونهم، ثم الذين يلونهم"؛ رواه مسلم.\n2- "أتمُّوا الصف المقدَّم، ثم الذي يليه، فما كان من نقصٍ، فليكن في الصف المؤخَّر"؛ صحيح؛ رواه أبو داود.\n3- "رصُّوا صفوفكم، وقارِبوا بينها، وحاذُوا بالأعناق"؛ صحيح؛ رواه أبو داود.'
-      },
-      {
-        id: 'bab-iftitah',
-        num: 27,
-        name: 'باب دعاء الاستفتاح والتعوذ بعده',
-        category: 'الصلاة والأذان والاستخارة',
-        text: 'باب ما يقول بعد تكبيرة الإحرام (دعاء الاستفتاح):\n1- "وجهت وجهي للذي فطر السموات والأرض حنيفًا وما أنا من المشركين، إن صلاتي ونسكي ومحياي ومماتي لله رب العالمين، لا شريك له وبذلك أُمرت وأنا من المسلمين، اللهم أنت الملك، لا إله إلا أنت، أنت ربي وأنا عبدك، ظلَمت نفسي، واعترَفت بذنبي، فاغفر لي ذنوبي جميعًا؛ إنه لا يغفر الذنوب إلا أنت، واهدني لأحْسن الأخلاق، لا يهدي لأحسنها إلا أنت، واصرِف عني سيِّئها، لا يصرف عني سيِّئها إلا أنت، لبَّيك وسَعديك، والخير كله في يديك، والشر ليس إليك، أنا بك وإليك، تبارَكت وتعالَيت، أستغفرك وأتوب إليك"؛ رواه مسلم.\n2- "سبحانك اللهم وبحمدك، وتبارَك اسْمك وتعالَى جدُّك، ولا إله غيرك"؛ صحيح؛ رواه أبو داود.\n3- "اللهم باعِد بيني وبين خطاياي كما باعَدت بين المشرق والمغرب، اللهم نقِّني من خطاياي كما يُنقَّى الثوب الأبيض من الدَّنس، اللهم اغسلني من خطاياي بالثلج والماء والبرد"؛ رواه البخاري، ومسلم.\n4- "الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه"؛ رواه مسلم.\n5- "الله أكبر كبيرًا، والحمد لله كثيرًا، وسبحان الله بكرة وأصيلاً"؛ رواه مسلم.\nباب التعوُّذ بعد دعاء الاستفتاح:\n1- تقول: "أعوذ بالله من الشيطان الرجيم؛ من همْزه، ونفْخه ونفْثه"؛ صحيح؛ رواه الحاكم.\n2- أو "أعوذ بالله السميع العليم من الشيطان الرجيم؛ من همزه ونفخه ونفْثه"؛ صحيح؛ رواه أبو داود.'
-      },
-      {
-        id: 'bab-ruku-sujud',
-        num: 28,
-        name: 'باب الركوع والاعتدال والسجود وبين السجدتين والقنوت',
-        category: 'الصلاة والأذان والاستخارة',
-        text: 'باب ما يقال في الركوع:\n1- "سبحان ربي العظيم"، ثلاث مرات؛ رواه مسلم.\n2- "سبحان ربي العظيم وبحمده"، ثلاث مرات؛ صحيح؛ رواه أبو داود.\n3- "سبُّوح قدُّوس، ربُّ الملائكة والرُّوح"؛ رواه مسلم.\n4- "سبحانك اللهم وبحمدك، اللهم اغفر لي"؛ رواه البخاري، ومسلم.\n5- "اللهم لك ركعت، وبك آمنتُ، ولك أسلمت، خشَع لك سمعي وبصري، ومخي وعظمي وعصبي"؛ رواه مسلم.\n6- "سبحان ذي الجبروت والملكوت، والكبرياء والعظَمة"؛ صحيح؛ رواه أبو داود.\nباب ما يقول عند الاعتدال من الركوع:\n1- "سمِع الله لمن حمِده"؛ رواه البخاري، ومسلم.\n2- فإذا استوى قائمًا، قال: "ربَّنا لك الحمد"؛ رواه البخاري، ومسلم.\n3- "ربنا ولك الحمد حمدًا كثيرًا طيبًا مباركًا فيه"؛ رواه البخاري.\n4- وكان تارة يزيد على ذلك: "ملء السماوات وملء الأرض، وما بينهما وملء ما شِئت من شيء بعد"؛ رواه مسلم. وتارة يضيف إلى ذلك: "أهل الثناء والمجد، لا مانع لما أَعطيت، ولا معطي لما منَعت، ولا ينفع ذا الجد منك الجد"؛ رواه مسلم. وتارة يضيف: "ملء السماوات وملء الأرض، وملء ما شئت من شيء بعد، أهل الثناء والمجد، أحق ما قال العبد، وكلنا لك عبد، اللهم لا مانع لما أَعطيت، ولا معطي لما منَعت، ولا ينفع ذا الجد منك الجد"؛ رواه مسلم.\n5- "لربي الحمد لربي الحمد"، يُكرِّرها؛ صحيح؛ رواه أبو داود.\nباب ما يقول في السجود:\n1- "سبحان ربي الأعلى"؛ رواه مسلم.\n2- "سبحان ربي الأعلى وبحمده"، ثلاث مرات؛ صحيح.\n3- "سبحانك اللهم ربنا وبحمدك، اللهم اغفِر لي"؛ رواه البخاري، ومسلم.\n4- "سبحان ذي الجَبروت والملكوت، والكبرياء والعظمة"؛ صحيح؛ رواه أبو داود.\n5- "سبُّوح قدُّوس، رب الملائكة والرُّوح"؛ رواه مسلم.\n6- "اللهم لك سجَدت وبك آمنت، ولك أسلَمت، سجد وجهي للذي خلَقه وصوَّره، وشقَّ سمعه وبصره، تبارَك الله أحسنُ الخالقين؛ رواه مسلم.\n7- "اللهم اغفر لي ذنبي كله؛ دِقَّه وجلَّه، وأوَّله وآخره، وعلانيته وسرَّه"؛ رواه مسلم.\n8- "اللهم اجعل في قلبي نورًا، وفي لساني نورًا، واجعل في سمعي نورًا، واجعل في بصري نورًا، واجعل من تحتي نورًا، واجعل من فوقي نورًا، وعن يميني نورًا، وعن يساري نورًا، واجعل أمامي نورًا، واجعل خلفي نورًا، واجعل في نفسي نورًا، وأعظم لي نورًا"؛ رواه مسلم.\nباب ما يقول بين السجدتين:\n1- "رب اغفر لي وارحمني، واجبُرني وارفعني واهدني، وعافني وارزقني"؛ رواه أبو داود.\n2- "رب اغفر لي، رب اغفر لي"؛ صحيح؛ رواه ابن ماجه.\nباب ما يقول في القنوت:\n"اللهم اهدني فيمَن هديت، وعافني فيمن عافَيت، وتولَّني فيمَن تولَّيت، وبارك لي فيما أعطَيت، وقني شرَّ ما قضيت، فإنك تقضي ولا يُقضى عليك، إنه لا يَذِلُّ مَن واليت، تبارَكت ربنا وتعالَيت"؛ صحيح؛ رواه أبو داود.'
-      },
-      {
-        id: 'bab-tashahhud',
-        num: 29,
-        name: 'باب التشهد والصلاة على النبي والدعاء بعد التشهد وبعد الصلاة والوتر والاستخارة',
-        category: 'الصلاة والأذان والاستخارة',
-        text: 'باب التشهد في الصلاة: "التحيات لله، والصلوات، والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أنْ لا إله إلا الله وأشهد أن محمدًا عبده ورسوله"؛ رواه البخاري، ومسلم.\nباب الصلاة على النبي بعد التشهُّد:\n1- "اللهم صلِّ على محمد وعلى آل محمد، كما صلَّيت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارِك على محمد وعلى آل محمد، كما بارَكت على إبراهيم وعلى آل إبراهيم؛ إنك حميد مجيد"؛ رواه البخاري، ومسلم.\nباب الدعاء إذا فرغ من التشهُّد:\n"اللهم إني أعوذ بك من عذاب جهنَّم ومن عذاب القبر، ومن فتنة المحيا والممات، ومن شرِّ فتنة المسيح الدجَّال"؛ رواه مسلم.\nوكان -صلى الله عليه وسلم- يدعو في صلاته بأدعية متنوعة تارة بهذا وتارة بهذا:\n2- "اللهم إني أعوذ بك من شرِّ ما عمِلت ومن شرِّ ما لم أعمل"؛ صحيح؛ رواه النسائي.\n3- "اللهم حاسبني حسابًا يسيرًا"؛ رواه أحمد، والحاكم وصحَّحه.\n4- "اللهم إني ظَلمت نفسي ظلمًا كثيرًا ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرةً من عندك وارحمني؛ إنك أنت الغفور الرحيم"؛ رواه البخاري، ومسلم.\n5- "اللهم إني أسألك من الخير كله؛ عاجله وآجله، ما علِمت منه وما لم أعلم، وأعوذ بك من الشر كله؛ عاجله وآجله، ما علِمت منه وما لم أعلم، اللهم إني أسألك الجنة وما قرَّب إليها من قول أو عملٍ، وأعوذ بك من النار وما قرَّب إليها من قول أو عمل، اللهم إني أسألك من خير ما سألك عبدك ورسولك محمد، وأعوذ بك من شرِّ ما استعاذك منه عبدك ورسولك محمد -صلى الله عليه وسلم- وأسألك ما قضيتَ لي من أمرٍ أن تجعل عاقبته لي رشدًا"؛ صحيح؛ رواه أحمد.\n6- "اللهم إني أسألك يا ألله الواحد الأحد الصمد، الذي لم يلد ولم يُولد، ولم يكن له كفوًا أحد - أن تغفر لي ذنوبي؛ إنك أنت الغفور الرحيم"؛ صحيح؛ رواه أبو داود.\nوكان من آخر ما يقول بين التشهُّد والتسليم:\n7- "اللهم اغفر ما قدَّمت وما أخَّرت، وما أسرَرت وما أعْلَنت، وما أسرَفت، وما أنت أعلم به مني، أنت المقدِّم وأنت المؤخِّر، لا إله إلا أنت"؛ رواه مسلم.\nباب ما يقول بعد الانصراف من الصلاة:\n1- يكبِّر الله - تبارك وتعالى.\n2- "أستغفر الله، أستغفر الله، أستغفر الله، اللهم أنت السلام، ومنك السلام، تبارَكت يا ذا الجلال والإكرام"؛ رواه مسلم.\n3- "لا إله إلا الله، وحده لا شريك له، له الملك، وله الحمد وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إيَّاه، له النعمة وله الفضل، وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كرِه الكافرون"؛ رواه مسلم.\n4- "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أَعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد"؛ البخاري ومسلم.\n5- يقرأ ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ [الإخلاص: 1]، و﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴾ [الفلق: 1]، و﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴾ [الناس: 1].\n6- "سبحان الله، والحمد لله، والله أكبر (ثلاثًا وثلاثين)، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير"؛ رواه مسلم. من قال ذلك دُبر كل صلاة، غُفِرت خطاياه وإن كانت مثل زبَد البحر.\nباب ما يقال بعد صلاة الوتر:\n"سبحان الملك القدوس، سبحان الملك القدوس، سبحان الملك القدوس"، يقولها ثلاثًا، ويمدُّ بها صوته، ويرفع صوته في الثالثة"؛ صحيح؛ رواه النسائي.\nباب دعاء صلاة الاستخارة:\nعن جابر بن عبدالله قال: كان رسول الله -صلى الله عليه وسلم- يعلِّمنا الاستخارة في الأمور كما يعلِّمنا السورة من القرآن، يقول: ((إذا همَّ أحدكم بالأمر، فليركع ركعتين من غير الفريضة، ثم ليقل: اللهم إني أستخيرك بعلمك، وأستَقدرك بقدرتك، وأسألك من فضلك العظيم؛ فإنك تَقدِر ولا أقدر، وتعلم ولا أعلم وأنت علاَّم الغيوب، اللهم إن كنت تعلم أن هذا الأمر خير لي في ديني ومعاشي وعاقبة أمري - أو قال: في عاجل أمري وآجله - فاقْدره لي ويسِّره لي، ثم بارِك لي فيه، وإن كنت تعلم أن هذا الأمر شرٌّ لي في ديني ومعاشي وعاقبة أمري - أو قال: في عاجل أمري وآجله - فاصرِفه عني واصرفني عنه، واقْدر لي الخير حيث كان، ثم أرضني به))، قال: "ويُسمي حاجته"؛ رواه البخاري.'
-      },
+    const EGYPT_RECITERS = [
+      { name: 'الشيخ محمد صديق المنشاوي', note: 'القرآن المرتل والمجود', query: 'محمد صديق المنشاوي قرآن كريم كامل' },
+      { name: 'الشيخ عبد الباسط عبد الصمد', note: 'التلاوة المجودة والمرتلة', query: 'عبد الباسط عبد الصمد قرآن كريم' },
+      { name: 'الشيخ محمود خليل الحصري', note: 'المصحف المعلم والمرتل', query: 'محمود خليل الحصري قرآن كريم' },
+      { name: 'الشيخ مصطفى إسماعيل', note: 'روائع التلاوة المصرية', query: 'مصطفى إسماعيل قرآن كريم' },
+      { name: 'الشيخ محمد رفعت', note: 'تلاوات خالدة', query: 'محمد رفعت قرآن كريم' },
+      { name: 'الشيخ محمود علي البنا', note: 'المصحف المرتل والمجود', query: 'محمود علي البنا قرآن كريم' },
+      { name: 'الشيخ أحمد كاسب', note: 'تلاوات خاشعة وصلاة القيام', query: 'الشيخ أحمد كاسب قرآن كريم' },
+      { name: 'الشيخ محمد محمود الطبلاوي', note: 'تلاوات مجودة ومرتلة', query: 'محمد محمود الطبلاوي قرآن كريم' },
+      { name: 'الشيخ أحمد نعينع', note: 'تلاوات قرآنية', query: 'أحمد نعينع قرآن كريم' },
+      { name: 'الشيخ راغب مصطفى غلوش', note: 'روائع المحافل القرآنية', query: 'راغب مصطفى غلوش قرآن كريم' },
+      { name: 'الشيخ أبو العينين شعيشع', note: 'تلاوات نادرة', query: 'أبو العينين شعيشع قرآن كريم' },
+      { name: 'الشيخ الشحات محمد أنور', note: 'تلاوات مجودة', query: 'الشحات محمد أنور قرآن كريم' },
+      { name: 'الشيخ محمود الشحات أنور', note: 'تلاوات خاشعة', query: 'محمود الشحات أنور قرآن كريم' },
+      { name: 'الشيخ محمد جبريل', note: 'تلاوات وأدعية ختم القرآن', query: 'محمد جبريل قرآن كريم' },
+      { name: 'الشيخ أحمد عامر', note: 'تلاوات مرتلة', query: 'أحمد عامر قرآن كريم' },
+      { name: 'الشيخ عبد الفتاح الطاروطي', note: 'تلاوات مجودة', query: 'عبد الفتاح الطاروطي قرآن كريم' }
+    ];
 
-      // الصيام والطعام والمجالس والحج
-      {
-        id: 'bab-fast-food',
-        num: 30,
-        name: 'باب هلال رمضان والصيام وآداب وأذكار الطعام والشراب',
-        category: 'الصيام والطعام والمجالس والحج',
-        text: 'باب الدعاء عند رؤية هلال رمضان: - "اللهم أهِلَّه علينا باليُمن والإيمان، والسلامة والإسلام، ربي وربك الله"؛ حسن؛ رواه الترمذي.\nباب ما يقول الصائم إذا سابَّه أحد: "إني امرؤ صائم"؛ رواه البخاري، ومسلم.\nباب الدعاء عند إفطار الصائم: "ذهب الظمأ وابتلَّت العروق، وثبت الأجر - إن شاء الله"؛ حسن؛ رواه أبو داود.\nباب الدعاء إذا أفطر عند أهل بيت: "أفطر عندكم الصائمون، وأكل طعامَكم الأبرار، وصلَّت عليكم الملائكة"؛ صحيح رواه؛ أبو داود.\nباب الذكر قبل الطعام:\n"إذا أكلت، فسَمِّ الله، وكُل بيمينك، وكُلْ مما يَليك"؛ رواه البخاري، ومسلم.\n"إذا أكل أحدكم طعامًا، فليقل: بسم الله، فإن نسِي في أوله، فليقل: بسم الله في أوله وآخره"؛ صحيح؛ رواه الترمذي.\n"مَن أطعمه الله الطعام، فليقل: اللهم بارِك لنا فيه، وأطعمنا خيرًا منه، ومن سقاه الله لبنًا، فليقل اللهم بارِك لنا فيه وزِدنا منه"؛ صحيح؛ [رواه الترمذي بهذا اللفظ].\n"إذا أكل أحدكم طعامًا، فلا يأكل من أعلى الصحفة، ولكن ليأكُل من أسفلها؛ فإن البركة تنزل من أعلاها"؛ صحيح؛ رواه أبو داود.\n"إذا أكل أحدكم طعامًا، فلا يمسح أصابعه حتى يَلعقها أو يُلعقها"؛ رواه البخاري، ومسلم.\n"إذا أكل أحدكم طعامًا، فسقَطت لُقمة، فليُمط ما رابَه منها، ثم ليَطْعَمها، ولا يَدعها للشيطان"؛ صحيح؛ رواه الترمذي.\nباب الدعاء عند الفراغ من الطعام:\n1- "الحمد لله الذي أطعمني هذا، ورَزقنيه من غير حول مني ولا قوَّة"؛ صحيح؛ رواه أبو داود.\n2- "الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه، غير مَكْفِيٍّ ولا مُودَّع، ولا مُستغنًى عنه ربَّنا"؛ رواه البخاري.\nباب دعاء الضيف لصاحب الطعام: "اللهم بارِك لهم فيما رزقتَهم، واغفر لهم وارحمهم"؛ رواه مسلم.\nالدعاء لمن أطعَمه أو سقاه: "اللهم أطعِم مَن أطعمني، واسقِ مَن سقاني"؛ رواه مسلم.\nوكان النبي -صلى الله عليه وسلم- إذا اجتهَد لأحد في الدعاء قال: "جعل الله عليكم صلاة قومٍ أبرارٍ، يقومون الليل ويصومون النهار، ليسوا بأَثَمةٍ ولا فُجَّار"؛ صحيح؛ رواه عبد بن حميد في مسنده.'
-      },
-      {
-        id: 'bab-majlis-hajj',
-        num: 31,
-        name: 'باب الدعاء للمحسن والمتحابين في الله والمجالس والحج والعمرة',
-        category: 'الصيام والطعام والمجالس والحج',
-        text: 'باب الدعاء لمن صنَع إليك معروفًا: "جزاك الله خيرًا"؛ صحيح؛ رواه الترمذي.\nباب الدعاء لمن قال: إني أحبك في الله: "أحبَّك الذي أحببتني له"؛ حسن رواه أبو داود.\nباب ما يقال في المجلس: كان رسول الله -صلى الله عليه وسلم- يقول في المجلس الواحد مائة مرة من قبل أن يقوم: ((ربِّ اغفر لي، وتُب علي؛ إنك أنت التواب الرحيم))؛ صحيح؛ رواه أبو داود.\nباب كفارة المجلس: "سبحانك اللهم وبحمدك، أشهد أنْ لا إله إلا أنت، أستغفرك وأتوب إليك"؛ صحيح؛ رواه أبو داود.\nباب كيف يُلبي المُحرِم في الحج أو العمرة: "لبَّيك اللهم لبَّيك، لبيك لا شريكَ لك لبَّيك، إن الحمد والنعمة لك والملك، لا شَريك لك"؛ رواه البخاري، ومسلم.\nباب التكبير إذا أتى الركن الأسود: يُستحب إذا أتى الركن واستطاع أن يَستلمه بيده ويُقبله دون إيذاء غيره - فِعْلُ ذلك، فإن لم يستطع أن يُقبل الحجر، استلَمه بيده وقبَّل يده، وإلا أشار إليه وكبَّر؛ للأثر الذي صحَّ في ذلك: "طاف النبي -صلى الله عليه وسلم- بالبيت على بعيرٍ، كلما أتى الركن أشار إليه بشيء عنده، وكبَّر"؛ رواه البخاري.\nباب الدعاء بين الركن اليماني والحجر الأسود: ﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴾ [البقرة: 201]؛ حسن؛ رواه أبو داود.\nباب دعاء الوقوف على الصفا والمروة: لَما دنا النبي -صلى الله عليه وسلم- من الصفا، قرَأ: ﴿ إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ ﴾ [البقرة: 158]. "ابدَأ بما بدأ الله به"، فبدأ بالصفا، فرَقِي عليه حتى رأى البيت، فاستقبل القِبلة، فوحَّد الله وكبَّره، وقال: "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، لا إله إلا الله وحده، أنجَز وعْده، ونصر عبده، وهزَم الأحزاب وحده، ثم دعا بين ذلك قال مثل هذا ثلاث مرات"؛ الحديث، وفيه "ففعَل على المروة كما فعَل على الصفا"؛ رواه مسلم.\nباب الدعاء يوم عرفة: "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير"؛ حسن؛ رواه الترمذي.\nباب الذكر عند المشعر الحرام: ركِب النبي -صلى الله عليه وسلم- القَصواء حتى أتى المشعر الحرام، فاستقبل القِبلة، فدعا الله وكبَّره، وهلَّله ووحَّده، فلم يزَل واقفًا حتى أسفَر جدًّا، فدفع قبل أن تَطلع الشمس؛ رواه مسلم.\nباب التكبير عند رمْي الجِمار مع كل حَصاة: يكبِّر كلما رمى بحصاة عند الجمار الثلاث، ثم يتقدَّم ويقف يدعو مستقبلاً القِبلة، رافعًا يديه بعد الجمرة الأولى والثانية، أما جمرة العقبة، فيَرميها ويكبِّر عند كل حصاة، ويَنصرف ولا يقف عندها؛ رواه البخاري، ومسلم.'
-      },
+    const SAUDI_RECITERS = [
+      { name: 'الشيخ ماهر المعيقلي', note: 'إمام الحرم المكي', query: 'ماهر المعيقلي قرآن كريم كامل' },
+      { name: 'الشيخ ياسر الدوسري', note: 'إمام الحرم المكي', query: 'ياسر الدوسري قرآن كريم كامل' },
+      { name: 'الشيخ عبد الرحمن السديس', note: 'إمام وخطيب المسجد الحرام', query: 'عبد الرحمن السديس قرآن كريم' },
+      { name: 'الشيخ سعود الشريم', note: 'تلاوات الحرم المكي', query: 'سعود الشريم قرآن كريم' },
+      { name: 'الشيخ ناصر القطامي', note: 'تلاوات خاشعة ومؤثرة', query: 'ناصر القطامي قرآن كريم' },
+      { name: 'الشيخ أحمد بن علي العجمي', note: 'المصحف المرتل الكامل', query: 'أحمد العجمي قرآن كريم كامل' },
+      { name: 'الشيخ سعد الغامدي', note: 'المصحف المرتل', query: 'سعد الغامدي قرآن كريم كامل' },
+      { name: 'الشيخ علي بن عبد الرحمن الحذيفي', note: 'إمام المسجد النبوي', query: 'علي الحذيفي قرآن كريم' },
+      { name: 'الشيخ محمد أيوب', note: 'تلاوات المسجد النبوي', query: 'محمد أيوب قرآن كريم' },
+      { name: 'الشيخ علي جابر', note: 'تلاوات الحرم المكي الخالدة', query: 'علي جابر قرآن كريم' },
+      { name: 'الشيخ بندر بليلة', note: 'إمام المسجد الحرام', query: 'بندر بليلة قرآن كريم' },
+      { name: 'الشيخ عبد الله عواد الجهني', note: 'إمام المسجد الحرام', query: 'عبد الله الجهني قرآن كريم' },
+      { name: 'الشيخ خالد الجليل', note: 'تلاوات خاشعة', query: 'خالد الجليل قرآن كريم' },
+      { name: 'الشيخ فارس عباد', note: 'تلاوات مرتلة', query: 'فارس عباد قرآن كريم' },
+      { name: 'الشيخ إدريس أبكر', note: 'تلاوات مؤثرة', query: 'إدريس أبكر قرآن كريم' },
+      { name: 'الشيخ صلاح البدير', note: 'إمام المسجد النبوي', query: 'صلاح البدير قرآن كريم' }
+    ];
 
-      // السفر والظواهر والوقاية والكرب
-      {
-        id: 'bab-travel-weather',
-        num: 32,
-        name: 'باب دعاء الركوب والسفر والريح والمطر وسماع الأصوات والعدو',
-        category: 'السفر والظواهر والوقاية والكرب',
-        text: 'باب دعاء ركوب الدابة ونحوها: "بسم الله، الحمد لله: ﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ ﴾ [الزخرف: 13- 14]. الحمد لله، الحمد لله، الحمد لله، الله أكبر، الله أكبر، الله أكبر، سبحانك اللهم إني ظلَمت نفسي فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت"؛ صحيح؛ رواه أبو داود.\nباب دعاء السفر: "الله أكبر، الله أكبر، الله أكبر،﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ ﴾ [الزخرف: 13- 14]. اللهمَّ إنَّا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى، اللهم هوِّن علينا سفرنا هذا، واطْوِ عنَّا بُعده، اللهم أنت الصاحب في السفر، والخليفة في الأهل، اللهم إني أعوذ بك من وعثاء السفر، وكآبة المنظر، وسوء المُنقلَب في المال والأهل"، وإذا رجع قالهنَّ وزاد فيهنَّ: "آيبون، تائبون، عابدون، لربنا حامدون"؛ رواه مسلم.\nباب الدعاء عند سماع صِياح الدِّيك ونَهيق الحمار: "إذا سمعتُم صياح الدِّيَكة، فاسألوا الله من فضْله؛ فإنها رأت ملكًا، وإذا سمعتُم نهيق الحمار، فتعوَّذوا بالله من الشيطان؛ فإنه رأى شيطانًا"؛ رواه البخاري، ومسلم.\nباب الدعاء عند سماع نُباح الكلاب: "إذا سمعتم نُباح الكلاب ونهيق الحُمُر بالليل، فتعوَّذوا بالله؛ فإنهنَّ يَرين ما لا تَرون"؛ صحيح رواه أبو داود.\nباب دعاء لقاء العدو:\n1- "حسبنا الله ونعم الوكيل"؛ رواه البخاري.\n2- "اللهم أنت عضدي، وأنت نصيري، بك أحول، وبك أصول، وبك أُقاتل"؛ صحيح؛ رواه أبو داود.\nباب ما يقول من خاف قومًا: "اللهم اكْفِنيهم بما شِئت"؛ رواه مسلم.\nباب دعاء الريح: "اللهم إني أسألك خيرَها، وخير ما فيها، وخير ما أُرسلت به، وأعوذ بك من شرِّها، وشرِّ ما فيها، وشرِّ ما أُرسلت به"؛ رواه البخاري، ومسلم.\nباب الدعاء إذا نزَل المطر: "اللهم صيِّبًا نافعًا"؛ رواه البخاري. وبعد انتهاء المطر يقول: "مُطِرنا بفضل الله ورحمته"؛ رواه البخاري، ومسلم.'
-      },
-      {
-        id: 'bab-protection-grief',
-        num: 33,
-        name: 'باب طرد الشيطان وتعويذ الأولاد والوجع والمرض والعطاس والمصيبة والدين والغضب والهم والكرب',
-        category: 'السفر والظواهر والوقاية والكرب',
-        text: 'باب الدعاء لطرْد الشيطان ووساوسه:\n1- الاستعاذة بالله منه؛ لقوله تعالى: ﴿ فَاسْتَعِذْ بِاللَّهِ إِنَّهُ سَمِيعٌ عَلِيمٌ ﴾ [الأعراف: 200]. وقوله تعالى: ﴿ وَقُلْ رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ ﴾ [المؤمنون: 97].\n2- الأذان؛ رواه البخاري ومسلم.\n3- قراءة سورة البقرة؛ لقوله -صلى الله عليه وسلم- : ((إن الشيطان يَنفر من البيت الذي تُقرأ فيه سورة البقرة))؛ رواه مسلم.\nباب ما يُعوَّذ به الأولاد: كان رسول الله -صلى الله عليه وسلم- يُعوِّذ الحسن والحسين: ((أُعيذكما بكلمات الله التامة من كل شيطان وهامَّة، ومن كل عين لامَّة))؛ رواه البخاري.\nباب ما يقول مَن أحسَّ وجعًا في جسده: ضَعْ يدك على الذي تألَّم من جسدك وقل: "بسم الله: ثلاثًا، وقل سبع مرات: أعوذ بالله وقدرته من شرِّ ما أجد وأُحاذر"؛ رواه مسلم.\nباب الدعاء عند زيارة المريض: "أسأل الله العظيم ربَّ العرش العظيم، أن يَشفيك"، سبع مرات؛ رواه أبو داود.\nباب دعاء العُطاس: "إذا عطَس أحدكم فليقل: الحمد لله، وليقل له أخوه أو صاحبه: يرحمك الله، فإذا قال له: يرحمك الله، فليقل: يَهديكم الله ويُصلح بالكم"؛ رواه البخاري.\nباب تلقين المُحتضَر: "من كان آ خر كلامه لا إله إلا الله، دخل الجنة"؛ حسن؛ رواه أبو داود.\nباب دعاء مَن أُصيب بمصيبة: "إنا لله وإنا إليه راجعون، اللهم أجِرني في مصيبتي وأخْلِف لي خيرًا منها"؛ رواه مسلم.\nباب دعاء التعزية: "إن لله ما أخذ، وله ما أعطى، وكل شيء عنده بأجلٍ مسمًّى، فلتَصبر ولتَحتسب"؛ رواه البخاري، ومسلم.\nدعاء قضاء الدَّين: "اللهم اكفِني بحلالك عن حرامك، وأغنني بفضلك عمَّن سواك"؛ حسن؛ رواه الترمذي.\nباب الدعاء عند الغضب: "أعوذ بالله من الشيطان الرجيم"؛ رواه البخاري، ومسلم.\nباب دعاء الهم والحزن:\n1- اللهم إني عبدك، ابن عبدك، ابن أَمَتك، ناصيتي بيدك، ماضٍ فيّ حُكمك، عدْلٌ فيّ قضاؤك، أسألك بكل اسم هو لك، سمَّيت به نفسك، أو أنزَلته في كتابك، أو علَّمته أحدًا من خلقك، أو استأثَرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذَهاب همِّي؛ صحيح؛ رواه أحمد.\n2- اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجُبن، وضَلَع الدَّين وغلَبة الرجال؛ رواه البخاري.\nباب دعاء الكَرب: "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم"؛ رواه البخاري، ومسلم.'
-      }
+    const PROPHETS_STORIES = [
+      { name: 'سيدنا آدم عليه السلام', era: 'أبو البشر وأول الأنبياء', summary: 'خلقه الله بيده وأسجد له الملائكة، وأسكنه الجنة ثم أهبطه إلى الأرض لعمارتها بالعبادة والتوحيد، وتاب الله عليه بعد أن علّمه كلمات التوبة.', lesson: 'الاعتراف بالذنب وسرعة التوبة والاستغفار وعدم اليأس من رحمة الله.' },
+      { name: 'سيدنا نوح عليه السلام', era: 'أول الرسل إلى أهل الأرض', summary: 'دعا قومه ألف سنة إلا خمسين عاماً ليلاً ونهاراً سراً وجهاراً، فبنى السفينة بأمر الله ونجّى الله المؤمنين بالطوفان وأغرق المكذبين.', lesson: 'الصبر الطويل في الدعوة إلى الله والثبات على الحق مهما قلّ الأتباع.' },
+      { name: 'سيدنا هود وصالح عليهما السلام', era: 'نبيا عاد وثمود', summary: 'أُرسل هود إلى قوم عاد أصحاب القوة والبنيان، وأُرسل صالح إلى ثمود بآية الناقة، فكذّب القومان فأهلك الله عاداً بالريح العقيم وثمود بالصيحة.', lesson: 'القوة والمال والحضارة لا تغني عن الإنسان شيئاً إذا كفر بنعمة الله.' },
+      { name: 'سيدنا إبراهيم عليه السلام', era: 'خليل الرحمن وأبو الأنبياء', summary: 'حطّم الأصنام وأقام الحجة على قومه، فألقوه في النار فجعلها الله برداً وسلاماً عليه، وهاجر وبنى الكعبة المشرفة مع ابنه إسماعيل عليهما السلام.', lesson: 'التوكل الكامل على الله والتسليم لأمره في كل ابتلاء.' },
+      { name: 'سيدنا يوسف عليه السلام', era: 'أحسن القصص', summary: 'ابتُلي بحسد إخوته وإلقائه في البئر ثم الرق والسجن ظلماً، فصبر وعفّ حتى مكّنه الله في الأرض وجعله على خزائن مصر وجمع شمله بأبويه وإخوته.', lesson: 'العفة والصبر وحسن الظن بالله والعفو عند المقدرة.' },
+      { name: 'سيدنا أيوب ويونس عليهما السلام', era: 'الصبر والتسبيح في الشدة', summary: 'صبر أيوب على البلاء الشديد في الجسد والمال والولد حتى كشف الله ضره، ونادى يونس في ظلمات بطن الحوت: لا إله إلا أنت سبحانك إني كنت من الظالمين فنجّاه الله.', lesson: 'الفرج قريب لمن لزم الصبر والدعاء والتسبيح في الكربات.' },
+      { name: 'سيدنا موسى وهارون عليهما السلام', era: 'كليم الله ومواجهة فرعون', summary: 'أرسله الله بالآيات البينات إلى فرعون، ففلق الله له البحر ونجّى بني إسرائيل وأغرق فرعون وجنوده، وأنزل الله عليه التوراة.', lesson: 'نصر الله لعباده المؤمنين مهما بلغ طغيان الظالمين.' },
+      { name: 'سيدنا داود وسليمان عليهما السلام', era: 'الملك والنبوة والشكر', summary: 'آتى الله داود الزبور وألان له الحديد، وورثه سليمان ففهم منطق الطير والنمل وسخّر الله له الريح والجن، وكانا من أكثر الخلق شكراً وتسبيحاً لله.', lesson: 'الجمع بين الملك والقدرة وبين التواضع وشكر نعم الله.' },
+      { name: 'سيدنا زكريا ويحيى وعيسى عليهم السلام', era: 'أنبياء بني إسرائيل', summary: 'استجاب الله دعاء زكريا ورزقه يحيى، وأيّد عيسى ابن مريم بالمعجزات الباهرة والدعوة إلى توحيد الله والبشارة بمبعث النبي محمد ﷺ.', lesson: 'صدق الدعاء واليقين بقدرة الله التي لا يعجزها شيء.' },
+      { name: 'سيدنا محمد ﷺ', era: 'خاتم الأنبياء والمرسلين', summary: 'أرسله الله رحمة للعالمين بالقرآن الكريم، فبلغ الرسالة وأدى الأمانة وأخرج الناس من الظلمات إلى النور، وختم الله به النبوة والرسالات.', lesson: 'الاقتداء بسنته ﷺ في الأخلاق والعبادة والرحمة والعدل.' }
+    ];
+
+    const DEFAULT_ADHKAR = [
+      { id: 'ms-1', num: 1, name: 'سيد الاستغفار', category: 'أذكار الصباح والمساء', text: '"اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت"، قال: "مَن قالها من النهار موقنًا بها، فمات من يومه قبل أن يُمسي، فهو من أهل الجنة، ومن قالها من الليل وهو مُوقن بها، فمات قبل أن يُصبح، فهو من أهل الجنة"؛ رواه البخاري.' },
+      { id: 'ms-2', num: 2, name: 'ذكر الإصباح والإمساء والنشور والمصير', category: 'أذكار الصباح والمساء', text: '"إذا أصبح أحدكم فليقل: اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور". وإذا أمسى فليقل: "اللهم بك أمسينا، وبك أصبَحنا، وبك نحيا، وبك نموت، وإليك المصير"؛ صحيح؛ رواه الترمذي.' },
+      { id: 'ms-3', num: 3, name: 'ذكر فطرة الإسلام وملة إبراهيم', category: 'أذكار الصباح والمساء', text: '"أصبحنا (أمسينا) على فِطرة الإسلام، وكلمة الإخلاص، ودين نبينا محمد -صلى الله عليه وسلم- ومِلة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين"؛ صحيح؛ رواه أحمد.' },
+      { id: 'ms-4', num: 4, name: 'دعاء العافية والستر والحفظ من الجهات الست', category: 'أذكار الصباح والمساء', text: '"اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي، وأهلي ومالي، اللهم استُر عوراتي، وآمِن رَوعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أُغتال من تحتي"، قال أبو داود: قال وكيع: يعني: الخسْف؛ صحيح؛ رواه أبو داود.' },
+      { id: 'ms-5', num: 5, name: 'دعاء العافية في البدن والسمع والبصر والاستعاذة من الكفر والفقر', category: 'أذكار الصباح والمساء', text: '"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت"، ثلاث مرات. "اللهم إني أعوذ بك من الكفر والفقر، اللهم إني أعوذ بك من عذاب القبر، لا إله إلا أنت"، ثلاث مرات؛ حسن؛ رواه أحمد.' },
+      { id: 'ms-6', num: 6, name: 'ذكر الملك لله وسؤال خير اليوم والليلة والاستعاذة من الكسل وسوء الكبر', category: 'أذكار الصباح والمساء', text: '"أصبحنا وأصبح (أمسينا وأمسى) المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم (الليلة)، وخير ما بعده، وأعوذ بك من شرِّ ما في هذا اليوم (الليلة)، وشر ما بعده، ربِّ أعوذ بك من الكسل، وسوء الكِبَر، ربِّ أعوذ بك من عذابٍ في النار وعذاب في القبر"؛ رواه مسلم.' },
+      { id: 'ms-7', num: 7, name: 'دعاء فاطر السموات والأرض والاستعاذة من شر النفس والشيطان', category: 'أذكار الصباح والمساء', text: '"اللهم فاطر السموات والأرض، عالم الغيب والشهادة، ربَّ كلِّ شيء ومليكه، أشهد أنْ لا إله إلا أنت، أعوذ بك من شرِّ نفسي، وشر الشيطان وشِرْكه، وأن أَقترف على نفسي سوءًا، أو أجرَّه إلى مسلم"؛ صحيح؛ رواه الترمذي.' },
+      { id: 'ms-8', num: 8, name: 'ذكر الرضا بالله ربًا وبالإسلام دينًا وبمحمد نبيًا', category: 'أذكار الصباح والمساء', text: '"رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد -صلى الله عليه وسلم- نبيًّا"، "من قالها حين يُصبح وحين يمسي، كان حقًّا على الله أن يُرضيه"؛ حسن؛ رواه الترمذي.' },
+      { id: 'ms-9', num: 9, name: 'الاستغاثة بالحي القيوم وإصلاح الشأن كله', category: 'أذكار الصباح والمساء', text: '"يا حي يا قيُّوم، برحمتك أستغيث، أصلِح لي شأني كله، ولا تَكلني إلى نفسي طرْفة عينٍ"؛ حسن؛ رواه الحاكم.' },
+      { id: 'ms-10', num: 10, name: 'تهليل مائة مرة في اليوم حرزًا من الشيطان', category: 'أذكار الصباح والمساء', text: '"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير"، مائة مرة. من قالها مائة مرة في يوم، كانت له عَدْل عشر رِقاب، وكُتِب له مائة حسنة، ومُحِيت عنه مائة سيئة، وكانت له حِرزًا من الشيطان يومه ذلك حتى يُمسي، ولم يأت أحدٌ بأفضل مما جاء به، إلا أحد عمِل أكثر من ذلك"؛ رواه البخاري، ومسلم.' },
+      { id: 'ms-11', num: 11, name: 'تسبيح عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته', category: 'أذكار الصباح والمساء', text: '"سبحان الله وبحمده عدد خلقه، ورضا نفسه، وزِنة عرشه، ومداد كلماته"، ثلاث مرات؛ رواه مسلم.' },
+      { id: 'ms-12', num: 12, name: 'آية الكرسي', category: 'أذكار الصباح والمساء', text: '﴿ اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيم ﴾ [البقرة: 255]. من قالها حين يصبح، أُجير من الجن حتى يمسي، ومَن قالها حين يمسي، أُجير من الجن حتى يصبح؛ صحيح؛ رواه الحاكم.' },
+      { id: 'ms-13', num: 13, name: 'المعوذات (الإخلاص والفلق والناس) ثلاث مرات', category: 'أذكار الصباح والمساء', text: '"سورة الإخلاص، والفلق، والناس"، ثلاث مرات. من قرأهم ثلاث مرات حين يُصبح وحين يمسي، تكفيه من كل شيء؛ صحيح؛ رواه أبو داود.' },
+      { id: 'ms-14', num: 14, name: 'ذكر بسم الله الذي لا يضر مع اسمه شيء', category: 'أذكار الصباح والمساء', text: '"بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم"، ثلاث مرات. من قالها ثلاثًا إذا أصبح وثلاثًا إذا أمسى، لم يضرَّه شيء؛ صحيح؛ رواه الترمذي.' },
+      { id: 'ms-15', num: 15, name: 'ذكر الإشهاد أربع مرات للعتق من النار', category: 'أذكار الصباح والمساء', text: '"اللهم إني أصبحت (أمسيتُ) أُشهدك وأُشهد حمَلة عرشك وملائكتك، وجميع خلْقك أنَّك أنت الله، لا إله إلا أنت وأن محمدًا عبدك ورسولك"، أربع مرات. من قالها مرة، أعتَق الله رُبُعه من النار، ومن قالها مرتين، أعتَق الله نصفه، ومن قالها ثلاثًا، أعتق الله ثلاثة أرباعه، فإن قالها أربعًا، أعتقه الله من النار؛ حسن؛ رواه أبو داود.' },
+      { id: 'ms-16', num: 16, name: 'دعاء العلم النافع والرزق الطيب والعمل المتقبل', category: 'أذكار الصباح والمساء', text: '"اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملاً متقبَّلاً"؛ صحيح؛ رواه ابن ماجه.' },
+      { id: 'ms-17', num: 17, name: 'سبحان الله وبحمده مائة مرة صباحًا ومساءً', category: 'أذكار الصباح والمساء', text: '"سبحان الله وبحمده"، مائة مرة. مَن قالها حين يصبح وحين يمسي مائة مرة، لم يأت أحد يوم القيامة بأفضل مما جاء به، إلا أحد قال مثل ما قال، أو زاد عليه؛ رواه مسلم.' },
+      { id: 'ms-18', num: 18, name: 'الاستغفار مائة مرة', category: 'أذكار الصباح والمساء', text: '"أستغفر الله"، مائة مرة؛ صحيح؛ رواه الطبراني.' },
+      { id: 'ms-19', num: 19, name: 'التسبيح والتحميد والتكبير والتهليل مائة مرة قبل الشروق والغروب', category: 'أذكار الصباح والمساء', text: '"من قال: سبحان الله مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من مائة بدَنة، ومن قال: الحمد لله مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من مائة فرس يحمل عليها في سبيل الله، ومَن قال: الله أكبر مائة مرة قبل طلوع الشمس وقبل غروبها، كان أفضل من عتْق مائة رَقبة، ومن قال: لا إله إلا الله وحده لا شريك له ، له الملك وله الحمد وهو على كل شيء قديرٌ مائة مرة قبل طلوع الشمس وقبل غروبها - لم يَجئ يوم القيامة أحد بعمل أفضلَ من عمله، إلا من قال مثل قوله، أو زادَ عليه"؛ حسن؛ رواه النسائي.' },
+      { id: 'bab-wake', num: 20, name: 'باب ما يقول إذا استيقَظ من منامه', category: 'الاستيقاظ واللباس والمنزل', text: '1- "الحمد لله الذي أحيانًا بعد ما أماتنا وإليه النشور"؛ رواه البخاري.\n2- "الحمد لله الذي ردَّ علي رُوحي، وعافاني في جسدي، وأَذِن لي بذِكره"؛ حسن؛ رواه الترمذي.' },
+      { id: 'bab-cloth', num: 21, name: 'باب ما يقول إذا لبِس ثوبه وكيفية لُبس الثوب', category: 'الاستيقاظ واللباس والمنزل', text: 'باب ما يقول إذا لبِس ثوبه: "اللهم إني أسألك من خيره وخير ما هو له، وأعوذ بك من شره وشرِّ ما هو له"؛ حسن؛ رواه أبو داود.\nباب كيفية لُبس الثوب: "إذا توضَّأتُم أو لبستُم، فابدَؤوا بميامنكم"؛ صحيح؛ رواه أبو داود.' },
+      { id: 'bab-wc', num: 22, name: 'باب ما يقول إذا دخل الخلاء وخرج منه', category: 'الاستيقاظ واللباس والمنزل', text: 'باب ما يقول إذا دخل الخلاء:\n1- "اللهم إني أعوذ بك من الخُبث والخبائث"؛ رواه البخاري.\n2- "بسم الله"؛ حسن بمجموع طُرقه؛ رواه الطبراني.\nباب ما يقول إذا خرج من الخلاء: "غفرانك"؛ صحيح؛ رواه الترمذي.' },
+      { id: 'bab-wudu', num: 23, name: 'باب الذكر قبل الوضوء وما يقول إذا فرغ من وضوئه', category: 'الاستيقاظ واللباس والمنزل', text: 'باب الذكر قبل الوضوء: "بسم الله"؛ حسن؛ رواه أبو داود.\nباب ما يقول إذا فرغ من وضوئه:\n1- "أشهد أنْ لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله"، من قالها، فُتِحت له أبواب الجنة الثمانية، يدخل من أيِّها شاء"؛ رواه مسلم.\n2- "سبحانك اللهم وبحمْدك، أشهد أنْ لا إله إلا أنت، أستغفرك اللهم وأتوب إليك"، من توضَّأ فأسبَغ الوضوء، ثم قالها عند فراغه من وضوئه- خُتِم عليها بخاتم، فوُضِعت تحت العرش، فلم يُكسَر إلى يوم القيامة"؛ حسن؛ رواه النسائي في عمل اليوم والليلة.' },
+      { id: 'bab-home', num: 24, name: 'باب ما يقال عند الخروج من المنزل والدخول إليه', category: 'الاستيقاظ واللباس والمنزل', text: 'باب ما يقال عند الخروج من المنزل:\n1- "بسم الله، توكَّلت على الله، ولا حول ولا قوة إلا بالله"؛ صحيح؛ رواه أبو داود.\n2- "اللهم إني أعوذ بك أن أَضِلَّ، أو أُضَل، أو أَزِل، أو أُزَل، أو أَظْلِم، أو أُظْلَم، أو أجْهَل، أو يُجهل علي"؛ صحيح؛ رواه ابن ماجه.\nباب ما يقال عند الدخول إلى المنزل: "بسم الله وَلَجنا، وبسم الله خرجنا، وعلى الله ربنا توكَّلنا، ثم ليسلِّم على أهله"؛ حسن؛ رواه أبو داود.' },
+      { id: 'bab-masjid', num: 25, name: 'باب ما يقول إذا خرج إلى الصلاة ودخول المسجد والخروج منه', category: 'الصلاة والأذان والاستخارة', text: 'باب ما يقول إذا خرج إلى الصلاة: "اللهم اجعل في قلبي نورًا، وفي لساني نورًا، واجعل في سمعي نورًا، واجعل في بصري نورًا، واجعل من خلفي نورًا، ومن أمامي نورًا، واجعل من فوقي نورًا، ومن تحتي نورًا، اللهم أعطني نورًا"؛ رواه البخاري، ومسلم.\nباب ما يقول عند دخول المسجد:\n1- "أعوذ بالله العظيم، وبوجهه الكريم، وسلطانه القديم - من الشيطان الرجيم".\n2- "بسم الله، والصلاة والسلام على رسول الله".\n3- "اللهم افتح لي أبواب رحمتك"؛ رواه مسلم.\nباب ما يقول عند الخروج من المسجد: "اللهم إني أسألك من فضلك"؛ رواه مسلم.' },
+      { id: 'bab-adhan', num: 26, name: 'باب أذكار الأذان وما يقول الإمام', category: 'الصلاة والأذان والاستخارة', text: 'باب أذكار الأذان:\n1- "يقول مثل ما يقول المؤذن، إلا في حي على الصلاة وحي على الفلاح، فيقول: لا حول ولا قوة إلا بالله"؛ رواه البخاري، ومسلم.\n2- "يصلي على النبي -صلى الله عليه وسلم- بعد فراغه من إجابة المؤذِّن"؛ رواه مسلم.\n3- يقول: "اللهم رب هذه الدعوة التامة، والصلاة القائمة، آت محمدًا الوسيلة والفضيلة، وابعَثه مقامًا محمودًا الذي وعَدته"؛ رواه البخاري.\n4- "يدعو لنفسه بين الأذان والإقامة، فإن الدعاء حينئذ لا يُرد"؛ رواه أبو داود.\nباب ما يقول الإمام:\n1- استَووا، ولا تختلفوا، فتختلف قلوبكم؛ لِيَلِنِي منكم أُولو الأحلام والنُّهى، ثم الذين يَلونهم، ثم الذين يلونهم"؛ رواه مسلم.\n2- "أتمُّوا الصف المقدَّم، ثم الذي يليه، فما كان من نقصٍ، فليكن في الصف المؤخَّر"؛ صحيح؛ رواه أبو داود.\n3- "رصُّوا صفوفكم، وقارِبوا بينها، وحاذُوا بالأعناق"؛ صحيح؛ رواه أبو داود.' },
+      { id: 'bab-iftitah', num: 27, name: 'باب دعاء الاستفتاح والتعوذ بعده', category: 'الصلاة والأذان والاستخارة', text: 'باب ما يقول بعد تكبيرة الإحرام (دعاء الاستفتاح):\n1- "وجهت وجهي للذي فطر السموات والأرض حنيفًا وما أنا من المشركين، إن صلاتي ونسكي ومحياي ومماتي لله رب العالمين، لا شريك له وبذلك أُمرت وأنا من المسلمين، اللهم أنت الملك، لا إله إلا أنت، أنت ربي وأنا عبدك، ظلَمت نفسي، واعترَفت بذنبي، فاغفر لي ذنوبي جميعًا؛ إنه لا يغفر الذنوب إلا أنت، واهدني لأحْسن الأخلاق، لا يهدي لأحسنها إلا أنت، واصرِف عني سيِّئها، لا يصرف عني سيِّئها إلا أنت، لبَّيك وسَعديك، والخير كله في يديك، والشر ليس إليك، أنا بك وإليك، تبارَكت وتعالَيت، أستغفرك وأتوب إليك"؛ رواه مسلم.\n2- "سبحانك اللهم وبحمدك، وتبارَك اسْمك وتعالَى جدُّك، ولا إله غيرك"؛ صحيح؛ رواه أبو داود.\n3- "اللهم باعِد بيني وبين خطاياي كما باعَدت بين المشرق والمغرب، اللهم نقِّني من خطاياي كما يُنقَّى الثوب الأبيض من الدَّنس، اللهم اغسلني من خطاياي بالثلج والماء والبرد"؛ رواه البخاري، ومسلم.\n4- "الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه"؛ رواه مسلم.\n5- "الله أكبر كبيرًا، والحمد لله كثيرًا، وسبحان الله بكرة وأصيلاً"؛ رواه مسلم.\nباب التعوُّذ بعد دعاء الاستفتاح:\n1- تقول: "أعوذ بالله من الشيطان الرجيم؛ من همْزه، ونفْخه ونفْثه"؛ صحيح؛ رواه الحاكم.\n2- أو "أعوذ بالله السميع العليم من الشيطان الرجيم؛ من همزه ونفخه ونفْثه"؛ صحيح؛ رواه أبو داود.' },
+      { id: 'bab-ruku-sujud', num: 28, name: 'باب الركوع والاعتدال والسجود وبين السجدتين والقنوت', category: 'الصلاة والأذان والاستخارة', text: 'باب ما يقال في الركوع:\n1- "سبحان ربي العظيم"، ثلاث مرات؛ رواه مسلم.\n2- "سبحان ربي العظيم وبحمده"، ثلاث مرات؛ صحيح؛ رواه أبو داود.\n3- "سبُّوح قدُّوس، ربُّ الملائكة والرُّوح"؛ رواه مسلم.\n4- "سبحانك اللهم وبحمدك، اللهم اغفر لي"؛ رواه البخاري، ومسلم.\n5- "اللهم لك ركعت، وبك آمنتُ، ولك أسلمت، خشَع لك سمعي وبصري، ومخي وعظمي وعصبي"؛ رواه مسلم.\n6- "سبحان ذي الجبروت والملكوت، والكبرياء والعظَمة"؛ صحيح؛ رواه أبو داود.\nباب ما يقول عند الاعتدال من الركوع:\n1- "سمِع الله لمن حمِده"؛ رواه البخاري، ومسلم.\n2- فإذا استوى قائمًا، قال: "ربَّنا لك الحمد"؛ رواه البخاري، ومسلم.\n3- "ربنا ولك الحمد حمدًا كثيرًا طيبًا مباركًا فيه"؛ رواه البخاري.\n4- وكان تارة يزيد على ذلك: "ملء السماوات وملء الأرض، وما بينهما وملء ما شِئت من شيء بعد"؛ رواه مسلم. وتارة يضيف إلى ذلك: "أهل الثناء والمجد، لا مانع لما أَعطيت، ولا معطي لما منَعت، ولا ينفع ذا الجد منك الجد"؛ رواه مسلم. وتارة يضيف: "ملء السماوات وملء الأرض، وملء ما شئت من شيء بعد، أهل الثناء والمجد، أحق ما قال العبد، وكلنا لك عبد، اللهم لا مانع لما أَعطيت، ولا معطي لما منَعت، ولا ينفع ذا الجد منك الجد"؛ رواه مسلم.\n5- "لربي الحمد لربي الحمد"، يُكرِّرها؛ صحيح؛ رواه أبو داود.\nباب ما يقول في السجود:\n1- "سبحان ربي الأعلى"؛ رواه مسلم.\n2- "سبحان ربي الأعلى وبحمده"، ثلاث مرات؛ صحيح.\n3- "سبحانك اللهم ربنا وبحمدك، اللهم اغفِر لي"؛ رواه البخاري، ومسلم.\n4- "سبحان ذي الجَبروت والملكوت، والكبرياء والعظمة"؛ صحيح؛ رواه أبو داود.\n5- "سبُّوح قدُّوس، رب الملائكة والرُّوح"؛ رواه مسلم.\n6- "اللهم لك سجَدت وبك آمنت، ولك أسلَمت، سجد وجهي للذي خلَقه وصوَّره، وشقَّ سمعه وبصره، تبارَك الله أحسنُ الخالقين؛ رواه مسلم.\n7- "اللهم اغفر لي ذنبي كله؛ دِقَّه وجلَّه، وأوَّله وآخره، وعلانيته وسرَّه"؛ رواه مسلم.\n8- "اللهم اجعل في قلبي نورًا، وفي لساني نورًا، واجعل في سمعي نورًا، واجعل في بصري نورًا، واجعل من تحتي نورًا، واجعل من فوقي نورًا، وعن يميني نورًا، وعن يساري نورًا، واجعل أمامي نورًا، واجعل خلفي نورًا، واجعل في نفسي نورًا، وأعظم لي نورًا"؛ رواه مسلم.\nباب ما يقول بين السجدتين:\n1- "رب اغفر لي وارحمني، واجبُرني وارفعني واهدني، وعافني وارزقني"؛ رواه أبو داود.\n2- "رب اغفر لي، رب اغفر لي"؛ صحيح؛ رواه ابن ماجه.\nباب ما يقول في القنوت:\n"اللهم اهدني فيمَن هديت، وعافني فيمن عافَيت، وتولَّني فيمَن تولَّيت، وبارك لي فيما أعطَيت، وقني شرَّ ما قضيت، فإنك تقضي ولا يُقضى عليك، إنه لا يَذِلُّ مَن واليت، تبارَكت ربنا وتعالَيت"؛ صحيح؛ رواه أبو داود.' },
+      { id: 'bab-tashahhud', num: 29, name: 'باب التشهد والصلاة على النبي والدعاء بعد التشهد وبعد الصلاة والوتر والاستخارة', category: 'الصلاة والأذان والاستخارة', text: 'باب التشهد في الصلاة: "التحيات لله، والصلوات، والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أنْ لا إله إلا الله وأشهد أن محمدًا عبده ورسوله"؛ رواه البخاري، ومسلم.\nباب الصلاة على النبي بعد التشهُّد:\n1- "اللهم صلِّ على محمد وعلى آل محمد، كما صلَّيت على إبراهيم وعلى آل إبراهيم، إنك حميد مجيد، اللهم بارِك على محمد وعلى آل محمد، كما بارَكت على إبراهيم وعلى آل إبراهيم؛ إنك حميد مجيد"؛ رواه البخاري، ومسلم.\nباب الدعاء إذا فرغ من التشهُّد:\n"اللهم إني أعوذ بك من عذاب جهنَّم ومن عذاب القبر، ومن فتنة المحيا والممات، ومن شرِّ فتنة المسيح الدجَّال"؛ رواه مسلم.\nوكان -صلى الله عليه وسلم- يدعو في صلاته بأدعية متنوعة تارة بهذا وتارة بهذا:\n2- "اللهم إني أعوذ بك من شرِّ ما عمِلت ومن شرِّ ما لم أعمل"؛ صحيح؛ رواه النسائي.\n3- "اللهم حاسبني حسابًا يسيرًا"؛ رواه أحمد، والحاكم وصحَّحه.\n4- "اللهم إني ظَلمت نفسي ظلمًا كثيرًا ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرةً من عندك وارحمني؛ إنك أنت الغفور الرحيم"؛ رواه البخاري، ومسلم.\n5- "اللهم إني أسألك من الخير كله؛ عاجله وآجله، ما علِمت منه وما لم أعلم، وأعوذ بك من الشر كله؛ عاجله وآجله، ما علِمت منه وما لم أعلم، اللهم إني أسألك الجنة وما قرَّب إليها من قول أو عملٍ، وأعوذ بك من النار وما قرَّب إليها من قول أو عمل، اللهم إني أسألك من خير ما سألك عبدك ورسولك محمد، وأعوذ بك من شرِّ ما استعاذك منه عبدك ورسولك محمد -صلى الله عليه وسلم- وأسألك ما قضيتَ لي من أمرٍ أن تجعل عاقبته لي رشدًا"؛ صحيح؛ رواه أحمد.\n6- "اللهم إني أسألك يا ألله الواحد الأحد الصمد، الذي لم يلد ولم يُولد، ولم يكن له كفوًا أحد - أن تغفر لي ذنوبي؛ إنك أنت الغفور الرحيم"؛ صحيح؛ رواه أبو داود.\nوكان من آخر ما يقول بين التشهُّد والتسليم:\n7- "اللهم اغفر ما قدَّمت وما أخَّرت، وما أسرَرت وما أعْلَنت، وما أسرَفت، وما أنت أعلم به مني، أنت المقدِّم وأنت المؤخِّر، لا إله إلا أنت"؛ رواه مسلم.\nباب ما يقول بعد الانصراف من الصلاة:\n1- يكبِّر الله - تبارك وتعالى.\n2- "أستغفر الله، أستغفر الله، أستغفر الله، اللهم أنت السلام، ومنك السلام، تبارَكت يا ذا الجلال والإكرام"؛ رواه مسلم.\n3- "لا إله إلا الله، وحده لا شريك له، له الملك، وله الحمد وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إيَّاه، له النعمة وله الفضل، وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كرِه الكافرون"؛ رواه مسلم.\n4- "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أَعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد"؛ البخاري ومسلم.\n5- يقرأ ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ﴾ [الإخلاص: 1]، و﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴾ [الفلق: 1]، و﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴾ [الناس: 1].\n6- "سبحان الله، والحمد لله، والله أكبر (ثلاثًا وثلاثين)، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير"؛ رواه مسلم. من قال ذلك دُبر كل صلاة، غُفِرت خطاياه وإن كانت مثل زبَد البحر.\nباب ما يقال بعد صلاة الوتر:\n"سبحان الملك القدوس، سبحان الملك القدوس، سبحان الملك القدوس"، يقولها ثلاثًا، ويمدُّ بها صوته، ويرفع صوته في الثالثة"؛ صحيح؛ رواه النسائي.\nباب دعاء صلاة الاستخارة:\nعن جابر بن عبدالله قال: كان رسول الله -صلى الله عليه وسلم- يعلِّمنا الاستخارة في الأمور كما يعلِّمنا السورة من القرآن، يقول: ((إذا همَّ أحدكم بالأمر، فليركع ركعتين من غير الفريضة، ثم ليقل: اللهم إني أستخيرك بعلمك، وأستَقدرك بقدرتك، وأسألك من فضلك العظيم؛ فإنك تَقدِر ولا أقدر، وتعلم ولا أعلم وأنت علاَّم الغيوب، اللهم إن كنت تعلم أن هذا الأمر خير لي في ديني ومعاشي وعاقبة أمري - أو قال: في عاجل أمري وآجله - فاقْدره لي ويسِّره لي، ثم بارِك لي فيه، وإن كنت تعلم أن هذا الأمر شرٌّ لي في ديني ومعاشي وعاقبة أمري - أو قال: في عاجل أمري وآجله - فاصرِفه عني واصرفني عنه، واقْدر لي الخير حيث كان، ثم أرضني به))، قال: "ويُسمي حاجته"؛ رواه البخاري.' },
+      { id: 'bab-fast-food', num: 30, name: 'باب هلال رمضان والصيام وآداب وأذكار الطعام والشراب', category: 'الصيام والطعام والمجالس والحج', text: 'باب الدعاء عند رؤية هلال رمضان: - "اللهم أهِلَّه علينا باليُمن والإيمان، والسلامة والإسلام، ربي وربك الله"؛ حسن؛ رواه الترمذي.\nباب ما يقول الصائم إذا سابَّه أحد: "إني امرؤ صائم"؛ رواه البخاري، ومسلم.\nباب الدعاء عند إفطار الصائم: "ذهب الظمأ وابتلَّت العروق، وثبت الأجر - إن شاء الله"؛ حسن؛ رواه أبو داود.\nباب الدعاء إذا أفطر عند أهل بيت: "أفطر عندكم الصائمون، وأكل طعامَكم الأبرار، وصلَّت عليكم الملائكة"؛ صحيح رواه؛ أبو داود.\nباب الذكر قبل الطعام:\n"إذا أكلت، فسَمِّ الله، وكُل بيمينك، وكُلْ مما يَليك"؛ رواه البخاري، ومسلم.\n"إذا أكل أحدكم طعامًا، فليقل: بسم الله، فإن نسِي في أوله، فليقل: بسم الله في أوله وآخره"؛ صحيح؛ رواه الترمذي.\n"مَن أطعمه الله الطعام، فليقل: اللهم بارِك لنا فيه، وأطعمنا خيرًا منه، ومن سقاه الله لبنًا، فليقل اللهم بارِك لنا فيه وزِدنا منه"؛ صحيح؛ [رواه الترمذي بهذا اللفظ].\n"إذا أكل أحدكم طعامًا، فلا يأكل من أعلى الصحفة، ولكن ليأكُل من أسفلها؛ فإن البركة تنزل من أعلاها"؛ صحيح؛ رواه أبو داود.\n"إذا أكل أحدكم طعامًا، فلا يمسح أصابعه حتى يَلعقها أو يُلعقها"؛ رواه البخاري، ومسلم.\n"إذا أكل أحدكم طعامًا، فسقَطت لُقمة، فليُمط ما رابَه منها، ثم ليَطْعَمها، ولا يَدعها للشيطان"؛ صحيح؛ رواه الترمذي.\nباب الدعاء عند الفراغ من الطعام:\n1- "الحمد لله الذي أطعمني هذا، ورَزقنيه من غير حول مني ولا قوَّة"؛ صحيح؛ رواه أبو داود.\n2- "الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه، غير مَكْفِيٍّ ولا مُودَّع، ولا مُستغنًى عنه ربَّنا"؛ رواه البخاري.\nباب دعاء الضيف لصاحب الطعام: "اللهم بارِك لهم فيما رزقتَهم، واغفر لهم وارحمهم"؛ رواه مسلم.\nالدعاء لمن أطعَمه أو سقاه: "اللهم أطعِم مَن أطعمني، واسقِ مَن سقاني"؛ رواه مسلم.\nوكان النبي -صلى الله عليه وسلم- إذا اجتهَد لأحد في الدعاء قال: "جعل الله عليكم صلاة قومٍ أبرارٍ، يقومون الليل ويصومون النهار، ليسوا بأَثَمةٍ ولا فُجَّار"؛ صحيح؛ رواه عبد بن حميد في مسنده.' },
+      { id: 'bab-majlis-hajj', num: 31, name: 'باب الدعاء للمحسن والمتحابين في الله والمجالس والحج والعمرة', category: 'الصيام والطعام والمجالس والحج', text: 'باب الدعاء لمن صنَع إليك معروفًا: "جزاك الله خيرًا"؛ صحيح؛ رواه الترمذي.\nباب الدعاء لمن قال: إني أحبك في الله: "أحبَّك الذي أحببتني له"؛ حسن رواه أبو داود.\nباب ما يقال في المجلس: كان رسول الله -صلى الله عليه وسلم- يقول في المجلس الواحد مائة مرة من قبل أن يقوم: ((ربِّ اغفر لي، وتُب علي؛ إنك أنت التواب الرحيم))؛ صحيح؛ رواه أبو داود.\nباب كفارة المجلس: "سبحانك اللهم وبحمدك، أشهد أنْ لا إله إلا أنت، أستغفرك وأتوب إليك"؛ صحيح؛ رواه أبو داود.\nباب كيف يُلبي المُحرِم في الحج أو العمرة: "لبَّيك اللهم لبَّيك، لبيك لا شريكَ لك لبَّيك، إن الحمد والنعمة لك والملك، لا شَريك لك"؛ رواه البخاري، ومسلم.\nباب التكبير إذا أتى الركن الأسود: يُستحب إذا أتى الركن واستطاع أن يَستلمه بيده ويُقبله دون إيذاء غيره - فِعْلُ ذلك، فإن لم يستطع أن يُقبل الحجر، استلَمه بيده وقبَّل يده، وإلا أشار إليه وكبَّر؛ للأثر الذي صحَّ في ذلك: "طاف النبي -صلى الله عليه وسلم- بالبيت على بعيرٍ، كلما أتى الركن أشار إليه بشيء عنده، وكبَّر"؛ رواه البخاري.\nباب الدعاء بين الركن اليماني والحجر الأسود: ﴿ رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ ﴾ [البقرة: 201]؛ حسن؛ رواه أبو داود.\nباب دعاء الوقوف على الصفا والمروة: لَما دنا النبي -صلى الله عليه وسلم- من الصفا، قرَأ: ﴿ إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ ﴾ [البقرة: 158]. "ابدَأ بما بدأ الله به"، فبدأ بالصفا، فرَقِي عليه حتى رأى البيت، فاستقبل القِبلة، فوحَّد الله وكبَّره، وقال: "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، لا إله إلا الله وحده، أنجَز وعْده، ونصر عبده، وهزَم الأحزاب وحده، ثم دعا بين ذلك قال مثل هذا ثلاث مرات"؛ الحديث، وفيه "ففعَل على المروة كما فعَل على الصفا"؛ رواه مسلم.\nباب الدعاء يوم عرفة: "لا إله إلا الله، وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير"؛ حسن؛ رواه الترمذي.\nباب الذكر عند المشعر الحرام: ركِب النبي -صلى الله عليه وسلم- القَصواء حتى أتى المشعر الحرام، فاستقبل القِبلة، فدعا الله وكبَّره، وهلَّله ووحَّده، فلم يزَل واقفًا حتى أسفَر جدًّا، فدفع قبل أن تَطلع الشمس؛ رواه مسلم.\nباب التكبير عند رمْي الجِمار مع كل حَصاة: يكبِّر كلما رمى بحصاة عند الجمار الثلاث، ثم يتقدَّم ويقف يدعو مستقبلاً القِبلة، رافعًا يديه بعد الجمرة الأولى والثانية، أما جمرة العقبة، فيَرميها ويكبِّر عند كل حصاة، ويَنصرف ولا يقف عندها؛ رواه البخاري، ومسلم.' },
+      { id: 'bab-travel-weather', num: 32, name: 'باب دعاء الركوب والسفر والريح والمطر وسماع الأصوات والعدو', category: 'السفر والظواهر والوقاية والكرب', text: 'باب دعاء ركوب الدابة ونحوها: "بسم الله، الحمد لله: ﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ ﴾ [الزخرف: 13- 14]. الحمد لله، الحمد لله، الحمد لله، الله أكبر، الله أكبر، الله أكبر، سبحانك اللهم إني ظلَمت نفسي فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت"؛ صحيح؛ رواه أبو داود.\nباب دعاء السفر: "الله أكبر، الله أكبر، الله أكبر،﴿ سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ * وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ ﴾ [الزخرف: 13- 14]. اللهمَّ إنَّا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى، اللهم هوِّن علينا سفرنا هذا، واطْوِ عنَّا بُعده، اللهم أنت الصاحب في السفر، والخليفة في الأهل، اللهم إني أعوذ بك من وعثاء السفر، وكآبة المنظر، وسوء المُنقلَب في المال والأهل"، وإذا رجع قالهنَّ وزاد فيهنَّ: "آيبون، تائبون، عابدون، لربنا حامدون"؛ رواه مسلم.\nباب الدعاء عند سماع صِياح الدِّيك ونَهيق الحمار: "إذا سمعتُم صياح الدِّيَكة، فاسألوا الله من فضْله؛ فإنها رأت ملكًا، وإذا سمعتُم نهيق الحمار، فتعوَّذوا بالله من الشيطان؛ فإنه رأى شيطانًا"؛ رواه البخاري، ومسلم.\nباب الدعاء عند سماع نُباح الكلاب: "إذا سمعتم نُباح الكلاب ونهيق الحُمُر بالليل، فتعوَّذوا بالله؛ فإنهنَّ يَرين ما لا تَرون"؛ صحيح رواه أبو داود.\nباب دعاء لقاء العدو:\n1- "حسبنا الله ونعم الوكيل"؛ رواه البخاري.\n2- "اللهم أنت عضدي، وأنت نصيري، بك أحول، وبك أصول، وبك أُقاتل"؛ صحيح؛ رواه أبو داود.\nباب ما يقول من خاف قومًا: "اللهم اكْفِنيهم بما شِئت"؛ رواه مسلم.\nباب دعاء الريح: "اللهم إني أسألك خيرَها، وخير ما فيها، وخير ما أُرسلت به، وأعوذ بك من شرِّها، وشرِّ ما فيها، وشرِّ ما أُرسلت به"؛ رواه البخاري، ومسلم.\nباب الدعاء إذا نزَل المطر: "اللهم صيِّبًا نافعًا"؛ رواه البخاري. وبعد انتهاء المطر يقول: "مُطِرنا بفضل الله ورحمته"؛ رواه البخاري، ومسلم.' },
+      { id: 'bab-protection-grief', num: 33, name: 'باب طرد الشيطان وتعويذ الأولاد والوجع والمرض والعطاس والمصيبة والدين والغضب والهم والكرب', category: 'السفر والظواهر والوقاية والكرب', text: 'باب الدعاء لطرْد الشيطان ووساوسه:\n1- الاستعاذة بالله منه؛ لقوله تعالى: ﴿ فَاسْتَعِذْ بِاللَّهِ إِنَّهُ سَمِيعٌ عَلِيمٌ ﴾ [الأعراف: 200]. وقوله تعالى: ﴿ وَقُلْ رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ ﴾ [المؤمنون: 97].\n2- الأذان؛ رواه البخاري ومسلم.\n3- قراءة سورة البقرة؛ لقوله -صلى الله عليه وسلم- : ((إن الشيطان يَنفر من البيت الذي تُقرأ فيه سورة البقرة))؛ رواه مسلم.\nباب ما يُعوَّذ به الأولاد: كان رسول الله -صلى الله عليه وسلم- يُعوِّذ الحسن والحسين: ((أُعيذكما بكلمات الله التامة من كل شيطان وهامَّة، ومن كل عين لامَّة))؛ رواه البخاري.\nباب ما يقول مَن أحسَّ وجعًا في جسده: ضَعْ يدك على الذي تألَّم من جسدك وقل: "بسم الله: ثلاثًا، وقل سبع مرات: أعوذ بالله وقدرته من شرِّ ما أجد وأُحاذر"؛ رواه مسلم.\nباب الدعاء عند زيارة المريض: "أسأل الله العظيم ربَّ العرش العظيم، أن يَشفيك"، سبع مرات؛ رواه أبو داود.\nباب دعاء العُطاس: "إذا عطَس أحدكم فليقل: الحمد لله، وليقل له أخوه أو صاحبه: يرحمك الله، فإذا قال له: يرحمك الله، فليقل: يَهديكم الله ويُصلح بالكم"؛ رواه البخاري.\nباب تلقين المُحتضَر: "من كان آ خر كلامه لا إله إلا الله، دخل الجنة"؛ حسن؛ رواه أبو داود.\nباب دعاء مَن أُصيب بمصيبة: "إنا لله وإنا إليه راجعون، اللهم أجِرني في مصيبتي وأخْلِف لي خيرًا منها"؛ رواه مسلم.\nباب دعاء التعزية: "إن لله ما أخذ، وله ما أعطى، وكل شيء عنده بأجلٍ مسمًّى، فلتَصبر ولتَحتسب"؛ رواه البخاري، ومسلم.\nدعاء قضاء الدَّين: "اللهم اكفِني بحلالك عن حرامك، وأغنني بفضلك عمَّن سواك"؛ حسن؛ رواه الترمذي.\nباب الدعاء عند الغضب: "أعوذ بالله من الشيطان الرجيم"؛ رواه البخاري، ومسلم.\nباب دعاء الهم والحزن:\n1- اللهم إني عبدك، ابن عبدك، ابن أَمَتك، ناصيتي بيدك، ماضٍ فيّ حُكمك، عدْلٌ فيّ قضاؤك، أسألك بكل اسم هو لك، سمَّيت به نفسك، أو أنزَلته في كتابك، أو علَّمته أحدًا من خلقك، أو استأثَرت به في علم الغيب عندك، أن تجعل القرآن ربيع قلبي، ونور صدري، وجلاء حزني، وذَهاب همِّي؛ صحيح؛ رواه أحمد.\n2- اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجُبن، وضَلَع الدَّين وغلَبة الرجال؛ رواه البخاري.\nباب دعاء الكَرب: "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم"؛ رواه البخاري، ومسلم.' }
     ];
 
     const HADITH_DATA = [
@@ -670,8 +656,24 @@
 
     let state = {
       selectedCategory: 'الكل',
+      adhkarList: [...DEFAULT_ADHKAR],
+      dhikrItemCounts: {},
+      hadithFavorites: {},
+      hadithFavOnly: false,
       tasbihCounts: {},
       tasbihTotal: 0,
+      khatmahJuz: {},
+      city: 'Port Said,Egypt',
+      adhanAuto: true,
+      prayerTimes: {
+        Fajr: '05:11',
+        Sunrise: '06:43',
+        Dhuhr: '11:51',
+        Asr: '14:40',
+        Maghrib: '16:59',
+        Isha: '18:22'
+      },
+      lastTriggeredAdhanKey: '',
       amgadVideos: [
         { id: 'v1', title: 'مفاتيح السكينة والاطمئنان في القلب', topic: 'تربية وتزكية', url: AMGAD_CHANNEL_URL, notes: 'كيف يجد المسلم طمأنينة القلب عبر الذكر والرضا والصلة بالله.' },
         { id: 'v2', title: 'فقه التعامل اليومي وحسن الخلق', topic: 'فقه وأخلاق', url: AMGAD_CHANNEL_URL, notes: 'قواعد عملية في الكلمة الطيبة والرفق والوفاء بالعهد.' },
@@ -686,18 +688,25 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
+          if (!Array.isArray(state.adhkarList) || state.adhkarList.length === 0) {
+            state.adhkarList = [...DEFAULT_ADHKAR];
+          }
         }
       } catch (_) {}
     }
 
     function saveState() {
       try {
+        const citySel = document.getElementById('citySelect');
+        const autoChk = document.getElementById('adhanAutoToggle');
+        if (citySel) state.city = citySel.value;
+        if (autoChk) state.adhanAuto = autoChk.checked;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (_) {}
     }
 
     function switchSection(sec) {
-      ['adhkar', 'hadith', 'tasbih', 'library'].forEach((name) => {
+      ['adhkar', 'hadith', 'adhan', 'reciters', 'prophets', 'tasbih'].forEach((name) => {
         const el = document.getElementById(`section-${name}`);
         const pill = document.getElementById(`pill-${name}`);
         if (el) el.classList.toggle('hidden', name !== sec);
@@ -705,10 +714,11 @@
       });
     }
 
+    // ==================== ADHKAR ====================
     function renderCategoryChips() {
       const wrap = document.getElementById('adhkarCategoryChips');
       if (!wrap) return;
-      const categories = ['الكل', ...new Set(ADHKAR_DATA.map((d) => d.category))];
+      const categories = ['الكل', ...new Set(state.adhkarList.map((d) => d.category))];
       wrap.innerHTML = categories
         .map((cat) => {
           const isActive = state.selectedCategory === cat;
@@ -733,52 +743,65 @@
       renderAdhkar();
     }
 
-    function copyTextToClipboard(text, label) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      }
-      showToast('تم النسخ', `تم نسخ "${label}" إلى الحافظة.`);
+    function incrementItemDhikr(id) {
+      state.dhikrItemCounts[id] = (state.dhikrItemCounts[id] || 0) + 1;
+      state.tasbihTotal = (state.tasbihTotal || 0) + 1;
+      saveState();
+      syncTasbihPhrase();
+      renderAdhkar();
+    }
+
+    function addCustomDhikr(e) {
+      e.preventDefault();
+      const name = document.getElementById('newDhikrName').value.trim();
+      const category = document.getElementById('newDhikrCat').value.trim();
+      const text = document.getElementById('newDhikrText').value.trim();
+      if (!name || !category || !text) return;
+      const nextNum = state.adhkarList.length + 1;
+      state.adhkarList.push({ id: `custom-${Date.now()}`, num: nextNum, name, category, text });
+      saveState();
+      renderCategoryChips();
+      renderAdhkar();
+      e.target.reset();
+      showToast('تم الحفظ', `تمت إضافة "${name}" إلى الأذكار.`);
     }
 
     function renderAdhkar() {
       const container = document.getElementById('adhkarCardsContainer');
       const counter = document.getElementById('adhkarResultCounter');
       const statTotal = document.getElementById('statAdhkarTotal');
-      if (statTotal) statTotal.textContent = String(ADHKAR_DATA.length);
+      if (statTotal) statTotal.textContent = String(state.adhkarList.length);
       if (!container) return;
 
       const q = (document.getElementById('adhkarSearchInput')?.value || '').trim();
-      const filtered = ADHKAR_DATA.filter((item) => {
+      const filtered = state.adhkarList.filter((item) => {
         const catOk = state.selectedCategory === 'الكل' || item.category === state.selectedCategory;
-        const qOk =
-          !q ||
-          item.name.includes(q) ||
-          item.text.includes(q) ||
-          item.category.includes(q) ||
-          String(item.num) === q;
+        const qOk = !q || item.name.includes(q) || item.text.includes(q) || item.category.includes(q) || String(item.num) === q;
         return catOk && qOk;
       });
 
-      if (counter) {
-        counter.textContent = `المعروض: ${filtered.length} من أصل ${ADHKAR_DATA.length}`;
-      }
+      if (counter) counter.textContent = `المعروض: ${filtered.length} من أصل ${state.adhkarList.length}`;
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="panel rounded-3xl p-8 text-center text-slate-300 text-sm">لا توجد نتائج مطابقة لبحثك الحالي.</div>`;
+        container.innerHTML = `<div class="panel rounded-3xl p-8 text-center text-slate-300 text-sm">لا توجد نتائج مطابقة لبحثك.</div>`;
         return;
       }
 
       container.innerHTML = filtered
-        .map(
-          (item) => `
+        .map((item) => {
+          const cnt = state.dhikrItemCounts[item.id] || 0;
+          return `
           <article class="panel rounded-3xl p-5 sm:p-6 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
               <div class="flex items-center gap-2.5">
                 <span class="w-8 h-8 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-300/30 flex items-center justify-center text-xs font-black">${item.num}</span>
                 <h3 class="text-base sm:text-xl font-extrabold text-amber-300">${item.name}</h3>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <span class="rounded-full px-3 py-1 text-xs font-bold bg-teal-400/15 text-teal-300 border border-teal-300/25">${item.category}</span>
+                <button type="button" onclick="incrementItemDhikr(${JSON.stringify(item.id)})" class="rounded-xl px-3 py-1 text-xs font-extrabold bg-amber-300 text-slate-950 hover:brightness-105 transition">
+                  تكرار (${cnt}) +
+                </button>
                 <button type="button" onclick="copyTextToClipboard(${JSON.stringify(`${item.name}\n${item.text}`)}, ${JSON.stringify(item.name)})" class="rounded-xl px-3 py-1 text-xs font-bold bg-slate-900 text-amber-200 border border-amber-300/25 hover:bg-slate-800 transition">
                   نسخ
                 </button>
@@ -786,12 +809,29 @@
             </div>
             <p class="font-quran text-xl sm:text-2xl leading-loose text-slate-100 whitespace-pre-line">${item.text}</p>
           </article>
-        `
-        )
+        `;
+        })
         .join('');
     }
 
+    // ==================== HADITH ====================
+    function toggleHadithFav(idx) {
+      state.hadithFavorites[idx] = !state.hadithFavorites[idx];
+      saveState();
+      renderHadith();
+    }
+
+    function toggleHadithFavFilter() {
+      state.hadithFavOnly = !state.hadithFavOnly;
+      const btn = document.getElementById('hadithFavOnlyBtn');
+      if (btn) btn.textContent = state.hadithFavOnly ? '⭐ عرض الكل' : '⭐ المحفوظة فقط';
+      renderHadith();
+    }
+
     function resetHadithView() {
+      state.hadithFavOnly = false;
+      const btn = document.getElementById('hadithFavOnlyBtn');
+      if (btn) btn.textContent = '⭐ المحفوظة فقط';
       const input = document.getElementById('hadithSearchInput');
       if (input) input.value = '';
       renderHadith();
@@ -805,51 +845,280 @@
       if (!container) return;
 
       const q = (document.getElementById('hadithSearchInput')?.value || '').trim();
-      const filtered = HADITH_DATA.filter((h) => !q || h.includes(q));
+      const filtered = HADITH_DATA.map((text, idx) => ({ text, idx })).filter(({ text, idx }) => {
+        const favOk = !state.hadithFavOnly || Boolean(state.hadithFavorites[idx]);
+        const qOk = !q || text.includes(q);
+        return favOk && qOk;
+      });
 
-      if (counter) {
-        counter.textContent = `عدد الأحاديث المعروضة: ${filtered.length} من أصل ${HADITH_DATA.length}`;
-      }
+      if (counter) counter.textContent = `عدد الأحاديث المعروضة: ${filtered.length} من أصل ${HADITH_DATA.length}`;
 
       container.innerHTML = filtered
-        .map(
-          (h, idx) => `
+        .map(({ text, idx }) => {
+          const isFav = Boolean(state.hadithFavorites[idx]);
+          return `
           <article class="panel rounded-3xl p-5 flex flex-col justify-between gap-3">
-            <p class="font-quran text-lg sm:text-xl leading-relaxed text-slate-100">${h}</p>
-            <div class="flex justify-end pt-2 border-t border-white/10">
-              <button type="button" onclick="copyTextToClipboard(${JSON.stringify(h)}, ${JSON.stringify(`حديث رقم ${idx + 1}`)})" class="rounded-xl px-3 py-1 text-xs font-bold bg-slate-900 text-teal-300 border border-teal-300/25 hover:bg-slate-800 transition">
+            <p class="font-quran text-lg sm:text-xl leading-relaxed text-slate-100">${text}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+              <button type="button" onclick="toggleHadithFav(${idx})" class="rounded-xl px-3 py-1 text-xs font-bold ${isFav ? 'bg-amber-300 text-slate-950' : 'bg-slate-900 text-amber-200 border border-amber-300/25'}">
+                ${isFav ? '★ محفوظ' : '☆ حفظ'}
+              </button>
+              <button type="button" onclick="copyTextToClipboard(${JSON.stringify(text)}, ${JSON.stringify(`حديث رقم ${idx + 1}`)})" class="rounded-xl px-3 py-1 text-xs font-bold bg-slate-900 text-teal-300 border border-teal-300/25 hover:bg-slate-800 transition">
                 نسخ الحديث
               </button>
             </div>
           </article>
-        `
-        )
+        `;
+        })
         .join('');
+    }
+
+    // ==================== ADHAN & PRAYER TIMES ====================
+    const PRAYER_LABELS = [
+      { key: 'Fajr', name: 'الفجر', icon: '🌅', isAdhan: true },
+      { key: 'Sunrise', name: 'الشروق', icon: '🌄', isAdhan: false },
+      { key: 'Dhuhr', name: 'الظهر', icon: '☀️', isAdhan: true },
+      { key: 'Asr', name: 'العصر', icon: '🌤️', isAdhan: true },
+      { key: 'Maghrib', name: 'المغرب', icon: '🌇', isAdhan: true },
+      { key: 'Isha', name: 'العشاء', icon: '🌙', isAdhan: true }
+    ];
+
+    function renderPrayerTimesCards() {
+      const grid = document.getElementById('prayerTimesGrid');
+      if (!grid) return;
+      grid.innerHTML = PRAYER_LABELS.map((p) => {
+        const t = state.prayerTimes[p.key] || '--:--';
+        return `
+          <div class="rounded-2xl bg-slate-950/80 border border-amber-300/25 p-4 text-center space-y-1">
+            <div class="text-xl">${p.icon}</div>
+            <div class="text-xs font-bold text-slate-300">${p.name}</div>
+            <div class="text-lg sm:text-xl font-black text-amber-300 tabular-nums">${t}</div>
+            ${p.isAdhan ? `<button type="button" onclick="triggerAdhanAlert('أذان ${p.name}')" class="mt-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-teal-400/15 text-teal-300 hover:bg-teal-400/25">أذّن الآن</button>` : `<div class="text-[11px] text-slate-500 pt-1">وقت الشروق</div>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function fetchPrayerTimesForCity() {
+      const citySel = document.getElementById('citySelect');
+      const val = citySel ? citySel.value : state.city;
+      state.city = val;
+      saveState();
+
+      const [city, country] = val.split(',');
+      try {
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=5`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (data && data.code === 200 && data.data && data.data.timings) {
+          const tm = data.data.timings;
+          state.prayerTimes = {
+            Fajr: tm.Fajr.slice(0, 5),
+            Sunrise: tm.Sunrise.slice(0, 5),
+            Dhuhr: tm.Dhuhr.slice(0, 5),
+            Asr: tm.Asr.slice(0, 5),
+            Maghrib: tm.Maghrib.slice(0, 5),
+            Isha: tm.Isha.slice(0, 5)
+          };
+          const info = document.getElementById('prayerDateInfo');
+          if (info && data.data.date && data.data.date.hijri) {
+            const h = data.data.date.hijri;
+            info.textContent = `مواقيت ${citySel.options[citySel.selectedIndex].text} • ${h.day} ${h.month.ar} ${h.year} هـ — الأذان التلقائي نشط`;
+          }
+          saveState();
+          renderPrayerTimesCards();
+        }
+      } catch (_) {
+        renderPrayerTimesCards();
+      }
+    }
+
+    let adhanAudioCtx = null;
+
+    function stopAdhanAudio() {
+      if (adhanAudioCtx) {
+        try { adhanAudioCtx.close(); } catch (_) {}
+        adhanAudioCtx = null;
+      }
+    }
+
+    function playAdhanMelody() {
+      stopAdhanAudio();
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        adhanAudioCtx = ctx;
+        const melody = [
+          { f: 392.0, t: 0.0, d: 0.55 },
+          { f: 440.0, t: 0.6, d: 0.55 },
+          { f: 493.88, t: 1.2, d: 0.85 },
+          { f: 440.0, t: 2.15, d: 0.45 },
+          { f: 392.0, t: 2.65, d: 0.95 },
+          { f: 392.0, t: 3.8, d: 0.55 },
+          { f: 493.88, t: 4.4, d: 0.65 },
+          { f: 587.33, t: 5.1, d: 1.1 },
+          { f: 493.88, t: 6.3, d: 0.6 },
+          { f: 440.0, t: 6.95, d: 1.2 }
+        ];
+        melody.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = n.f;
+          const start = ctx.currentTime + n.t;
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.exponentialRampToValueAtTime(0.14, start + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + n.d + 0.03);
+        });
+      } catch (_) {}
+    }
+
+    function triggerAdhanAlert(prayerTitle) {
+      playAdhanMelody();
+      triggerNotification(
+        `🕌 ${prayerTitle}`,
+        'الله أكبر، الله أكبر • أشهد أن لا إله إلا الله • حيّ على الصلاة، حيّ على الفلاح.'
+      );
+    }
+
+    function updateClockAndAdhanCheck() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      const clockEl = document.getElementById('liveClockText');
+      if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
+
+      const currentHHMM = `${hh}:${mm}`;
+      const todayStr = now.toISOString().slice(0, 10);
+
+      const adhanPrayers = PRAYER_LABELS.filter((p) => p.isAdhan);
+      for (const p of adhanPrayers) {
+        const pTime = state.prayerTimes[p.key];
+        const triggerKey = `${todayStr}-${p.key}`;
+        if (pTime === currentHHMM && state.lastTriggeredAdhanKey !== triggerKey) {
+          state.lastTriggeredAdhanKey = triggerKey;
+          saveState();
+          if (state.adhanAuto) {
+            triggerAdhanAlert(`حان الآن موعد أذان ${p.name}`);
+          }
+        }
+      }
+
+      let nextP = null;
+      let minDiffSec = Infinity;
+      for (const p of adhanPrayers) {
+        const pTime = state.prayerTimes[p.key];
+        if (!pTime) continue;
+        const [ph, pm] = pTime.split(':').map(Number);
+        const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), ph, pm, 0);
+        let diff = Math.floor((target - now) / 1000);
+        if (diff < 0) diff += 86400;
+        if (diff < minDiffSec) {
+          minDiffSec = diff;
+          nextP = { name: p.name, time: pTime, diff };
+        }
+      }
+
+      const nameEl = document.getElementById('nextPrayerName');
+      const cdEl = document.getElementById('nextPrayerCountdown');
+      if (nextP && nameEl && cdEl) {
+        nameEl.textContent = `${nextP.name} (${nextP.time})`;
+        const rh = String(Math.floor(nextP.diff / 3600)).padStart(2, '0');
+        const rm = String(Math.floor((nextP.diff % 3600) / 60)).padStart(2, '0');
+        const rs = String(nextP.diff % 60).padStart(2, '0');
+        cdEl.textContent = `متبقي ${rh}:${rm}:${rs}`;
+      }
+    }
+
+    // ==================== RECITERS & AUDIO PLAYER ====================
+    function initAudioSelectors() {
+      const recSel = document.getElementById('audioReciterSelect');
+      const surSel = document.getElementById('audioSurahSelect');
+      if (recSel) {
+        recSel.innerHTML = AUDIO_SERVERS.map((r) => `<option value="${r.server}">${r.name}</option>`).join('');
+      }
+      if (surSel) {
+        surSel.innerHTML = SURAHS.map((s, idx) => {
+          const num = String(idx + 1).padStart(3, '0');
+          return `<option value="${num}">${idx + 1}. سورة ${s}</option>`;
+        }).join('');
+      }
+      updateAudioPlayer();
+    }
+
+    function updateAudioPlayer() {
+      const recSel = document.getElementById('audioReciterSelect');
+      const surSel = document.getElementById('audioSurahSelect');
+      const audio = document.getElementById('quranAudioElement');
+      if (!recSel || !surSel || !audio) return;
+      audio.src = `${recSel.value}${surSel.value}.mp3`;
+    }
+
+    function renderRecitersLists() {
+      const egGrid = document.getElementById('egyptRecitersGrid');
+      const saGrid = document.getElementById('saudiRecitersGrid');
+      const egQ = (document.getElementById('egyptReciterSearch')?.value || '').trim();
+      const saQ = (document.getElementById('saudiReciterSearch')?.value || '').trim();
+
+      if (egGrid) {
+        egGrid.innerHTML = EGYPT_RECITERS.filter((r) => !egQ || r.name.includes(egQ) || r.note.includes(egQ))
+          .map(
+            (r) => `
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-white">${r.name}</div>
+                <div class="text-[11px] text-slate-400">${r.note}</div>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-teal-400/15 text-teal-300 hover:bg-teal-400/25 whitespace-nowrap">
+                ▶ تلاوات
+              </a>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      if (saGrid) {
+        saGrid.innerHTML = SAUDI_RECITERS.filter((r) => !saQ || r.name.includes(saQ) || r.note.includes(saQ))
+          .map(
+            (r) => `
+            <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-extrabold text-white">${r.name}</div>
+                <div class="text-[11px] text-slate-400">${r.note}</div>
+              </div>
+              <a href="https://www.youtube.com/results?search_query=${encodeURIComponent(r.query)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-400/15 text-amber-300 hover:bg-amber-400/25 whitespace-nowrap">
+                ▶ تلاوات
+              </a>
+            </div>
+          `
+          )
+          .join('');
+      }
     }
 
     function renderAmgadVideos() {
       const grid = document.getElementById('amgadVideosGrid');
       if (!grid) return;
-
-      const q = (document.getElementById('amgadSearchInput')?.value || '').trim();
-      const list = state.amgadVideos.filter(
-        (v) => !q || v.title.includes(q) || v.topic.includes(q) || v.notes.includes(q)
-      );
-
-      grid.innerHTML = list
-        .map((v) => {
-          const link = v.url || AMGAD_CHANNEL_URL;
-          return `
-          <article class="rounded-2xl bg-slate-950/75 border border-white/10 p-4 space-y-2.5">
+      grid.innerHTML = state.amgadVideos
+        .map(
+          (v) => `
+          <div class="rounded-2xl bg-slate-950/75 border border-white/10 p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full px-2.5 py-0.5 text-xs font-bold bg-amber-400/15 text-amber-300">${v.topic}</span>
-              <a href="${link}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-teal-300 hover:underline">▶ فتح على يوتيوب</a>
+              <span class="text-[11px] font-bold text-amber-300">${v.topic}</span>
+              <a href="${v.url || AMGAD_CHANNEL_URL}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-teal-300 hover:underline">▶ فتح</a>
             </div>
-            <h3 class="text-base font-extrabold text-white">${v.title}</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${v.notes}</p>
-          </article>
-        `;
-        })
+            <div class="text-xs sm:text-sm font-extrabold text-white">${v.title}</div>
+            <div class="text-[11px] text-slate-300">${v.notes}</div>
+          </div>
+        `
+        )
         .join('');
     }
 
@@ -857,25 +1126,45 @@
       e.preventDefault();
       const title = document.getElementById('vidTitle').value.trim();
       const topic = document.getElementById('vidTopic').value.trim();
-      const url = (document.getElementById('vidUrl')?.value || '').trim() || AMGAD_CHANNEL_URL;
       const notes = document.getElementById('vidNotes').value.trim();
       if (!title || !topic || !notes) return;
-
-      state.amgadVideos.unshift({ id: `v-${Date.now()}`, title, topic, url, notes });
+      state.amgadVideos.unshift({ id: `v-${Date.now()}`, title, topic, url: AMGAD_CHANNEL_URL, notes });
       saveState();
       renderAmgadVideos();
       e.target.reset();
-      showToast('تمت إضافة المقطع', `تمت إضافة "${title}" إلى قسم الشيخ أمجد سمير.`);
     }
 
-    // Tasbih
+    // ==================== PROPHETS ====================
+    function renderProphets() {
+      const grid = document.getElementById('prophetsCardsGrid');
+      if (!grid) return;
+      const q = (document.getElementById('prophetSearchInput')?.value || '').trim();
+      const filtered = PROPHETS_STORIES.filter((p) => !q || p.name.includes(q) || p.summary.includes(q) || p.lesson.includes(q));
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="rounded-2xl bg-slate-950/75 border border-amber-300/20 p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-amber-300">${p.name}</h3>
+              <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-teal-400/15 text-teal-300">${p.era}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${p.summary}</p>
+            <div class="rounded-xl bg-slate-900/90 border border-white/10 p-3 text-xs text-amber-200">
+              <span class="font-extrabold">العبرة المستفادة:</span> ${p.lesson}
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    // ==================== TASBIH & KHATMAH ====================
     function syncTasbihPhrase() {
       const select = document.getElementById('tasbihPhraseSelect');
       const phraseEl = document.getElementById('tasbihActivePhrase');
       const countEl = document.getElementById('tasbihCurrentCount');
       const totalStat = document.getElementById('statTasbihTotal');
       if (!select) return;
-
       const phrase = select.value;
       const current = state.tasbihCounts[phrase] || 0;
       if (phraseEl) phraseEl.textContent = phrase;
@@ -904,63 +1193,34 @@
       syncTasbihPhrase();
     }
 
-    // Wird Timer
-    let timerSeconds = 15 * 60;
-    let timerInterval = null;
-
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+    function toggleJuz(juz) {
+      state.khatmahJuz[juz] = !state.khatmahJuz[juz];
+      saveState();
+      renderKhatmahGrid();
     }
 
-    function renderTimer() {
-      const disp = document.getElementById('timerDisplay');
-      if (disp) disp.textContent = formatTime(timerSeconds);
+    function resetKhatmah() {
+      state.khatmahJuz = {};
+      saveState();
+      renderKhatmahGrid();
     }
 
-    function setQuickTimer(mins) {
-      pauseWirdTimer();
-      timerSeconds = mins * 60;
-      const status = document.getElementById('timerStatus');
-      if (status) status.textContent = `تم ضبط المؤقت على ${mins} دقيقة`;
-      renderTimer();
-    }
-
-    function startWirdTimer() {
-      if (timerInterval) return;
-      const status = document.getElementById('timerStatus');
-      if (status) status.textContent = 'المؤقت يعمل الآن...';
-      timerInterval = setInterval(() => {
-        if (timerSeconds > 0) {
-          timerSeconds -= 1;
-          renderTimer();
-        } else {
-          pauseWirdTimer();
-          if (status) status.textContent = 'انتهى وقت الورد!';
-          triggerNotification('انتهى وقت الورد القرآني / الأذكار', 'بارك الله في وقتك وعملك، لا تنسَ ختام المجلس بالذكر.');
-        }
-      }, 1000);
-    }
-
-    function pauseWirdTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
+    function renderKhatmahGrid() {
+      const grid = document.getElementById('khatmahJuzGrid');
+      const prog = document.getElementById('khatmahProgressText');
+      if (!grid) return;
+      let doneCount = 0;
+      let html = '';
+      for (let i = 1; i <= 30; i++) {
+        const done = Boolean(state.khatmahJuz[i]);
+        if (done) doneCount += 1;
+        html += `<button type="button" onclick="toggleJuz(${i})" class="py-2.5 rounded-xl text-xs font-extrabold transition ${done ? 'bg-teal-400 text-slate-950' : 'bg-slate-950/80 text-slate-200 border border-white/15 hover:border-amber-300/40'}">جزء ${i}</button>`;
       }
-      const status = document.getElementById('timerStatus');
-      if (status && timerSeconds > 0) status.textContent = 'متوقف مؤقتاً';
+      grid.innerHTML = html;
+      if (prog) prog.textContent = `${doneCount} / 30 جزء`;
     }
 
-    function resetWirdTimer() {
-      pauseWirdTimer();
-      timerSeconds = 15 * 60;
-      const status = document.getElementById('timerStatus');
-      if (status) status.textContent = 'تمت إعادة الضبط إلى 15 دقيقة';
-      renderTimer();
-    }
-
-    // Notifications
+    // ==================== NOTIFICATIONS & HELPERS ====================
     let autoReminderTimer = null;
 
     function refreshNotifUI() {
@@ -972,10 +1232,10 @@
       }
       if (Notification.permission === 'granted') {
         if (badge) badge.textContent = 'مفعّلة ✓';
-        if (desc) desc.textContent = 'إشعارات المتصفح مفعّلة بنجاح وسيتم إرسال التنبيهات حسب الجدول المختار.';
+        if (desc) desc.textContent = 'إشعارات الأذان والأذكار مفعّلة وسيؤذن الجهاز تلقائياً عند دخول وقت الصلاة.';
       } else if (Notification.permission === 'denied') {
         if (badge) badge.textContent = 'محظورة';
-        if (desc) desc.textContent = 'تم رفض الإشعارات من المتصفح؛ يمكنك السماح بها من إعدادات الموقع.';
+        if (desc) desc.textContent = 'الإشعارات محظورة من المتصفح؛ يمكنك السماح بها من إعدادات الموقع.';
       } else {
         if (badge) badge.textContent = 'غير مفعّلة';
       }
@@ -983,13 +1243,13 @@
 
     async function requestNotifPermission() {
       if (!('Notification' in window)) {
-        showToast('تنبيه داخلي', 'المتصفح لا يدعم إشعارات النظام؛ تم تفعيل التنبيهات الداخلية.');
+        showToast('تنبيه داخلي', 'تم تفعيل التنبيهات الداخلية في الصفحة.');
         return;
       }
       const res = await Notification.requestPermission();
       refreshNotifUI();
       if (res === 'granted') {
-        triggerNotification('تم تفعيل الإشعارات', 'سيصلك تذكير الأذكار والورد اليومي بنجاح.');
+        triggerNotification('تم تفعيل الإشعارات', 'سيصلك إشعار الأذان وتذكير الأذكار تلقائياً.');
       }
     }
 
@@ -1002,17 +1262,17 @@
       showToast(title, body);
     }
 
-    function sendMorningEveningReminder() {
-      triggerNotification(
-        'أذكار الصباح والمساء',
-        '1- سيد الاستغفار • 2- اللهم بك أصبحنا/أمسينا • 12- آية الكرسي • 13- المعوذات ثلاثاً.'
-      );
+    function sendRandomDhikrNotification() {
+      const item = state.adhkarList[Math.floor(Math.random() * state.adhkarList.length)];
+      if (item) {
+        triggerNotification(`📿 ${item.name}`, item.text.slice(0, 180) + (item.text.length > 180 ? '...' : ''));
+      }
     }
 
     function sendCustomReminder() {
       const input = document.getElementById('notifCustomText');
       const txt = (input?.value || '').trim() || 'سبحان الله وبحمده، سبحان الله العظيم';
-      triggerNotification('تذكير مخصص', txt);
+      triggerNotification('تذكير بالذكر', txt);
     }
 
     function updateNotifSchedule() {
@@ -1023,14 +1283,16 @@
       const mins = Number(document.getElementById('notifIntervalSelect')?.value || 0);
       if (mins > 0) {
         autoReminderTimer = setInterval(() => {
-          const custom = (document.getElementById('notifCustomText')?.value || '').trim();
-          triggerNotification(
-            'تذكير دوري بالذكر',
-            custom || 'سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.'
-          );
+          sendRandomDhikrNotification();
         }, mins * 60 * 1000);
-        showToast('تم تحديث الجدولة', `سيتم التذكير كل ${mins} دقيقة.`);
       }
+    }
+
+    function copyTextToClipboard(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showToast('تم النسخ', `تم نسخ "${label}" إلى الحافظة.`);
     }
 
     function showToast(title, message) {
@@ -1038,18 +1300,31 @@
       box.className = 'fixed bottom-4 left-4 z-50 max-w-sm rounded-2xl bg-slate-900/95 border border-amber-300/45 px-4 py-3 text-xs sm:text-sm text-white shadow-2xl';
       box.innerHTML = `<div class="font-extrabold text-amber-300">${title}</div><div class="text-slate-200 mt-0.5 leading-relaxed">${message}</div>`;
       document.body.appendChild(box);
-      setTimeout(() => box.remove(), 4500);
+      setTimeout(() => box.remove(), 5000);
     }
 
+    // INIT
     loadState();
+    const citySelInit = document.getElementById('citySelect');
+    if (citySelInit && state.city) citySelInit.value = state.city;
+    const autoChkInit = document.getElementById('adhanAutoToggle');
+    if (autoChkInit) autoChkInit.checked = state.adhanAuto !== false;
+
     renderCategoryChips();
     renderAdhkar();
     renderHadith();
+    renderPrayerTimesCards();
+    fetchPrayerTimesForCity();
+    initAudioSelectors();
+    renderRecitersLists();
     renderAmgadVideos();
+    renderProphets();
     syncTasbihPhrase();
-    renderTimer();
+    renderKhatmahGrid();
     refreshNotifUI();
     updateNotifSchedule();
+    updateClockAndAdhanCheck();
+    setInterval(updateClockAndAdhanCheck, 1000);
   </script>
 </body>
 </html>
