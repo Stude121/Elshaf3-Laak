@@ -92,12 +92,17 @@ nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .item{padding:10px;margin:6px 0;border-radius:12px;background:var(--item-bg);border:1px solid var(--item-bd);line-height:1.9}
 #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
-#login .card{width:100%;max-width:360px;text-align:center}
-#login input{width:100%;margin:6px 0}
+#login .card{width:100%;max-width:380px;text-align:center}
+#login input,#login select{width:100%;margin:6px 0}
 .tas{width:200px;height:200px;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:50px;cursor:pointer;user-select:none;border:6px solid var(--ac);background:var(--item-bg);border-radius:50%;box-shadow:0 0 28px var(--ac)38;transition:transform .1s}
 .tas:active{transform:scale(.93)}
 .tas.b2{border-radius:30px;border-style:double}
 .tas.b3{border-radius:12px;font-family:monospace;background:#1b130e;color:#f3c68f;border-color:var(--ac2)}
+.compass-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:14px 0}
+.compass-dial{position:relative;width:220px;height:220px;border-radius:50%;border:4px solid var(--ac);background:radial-gradient(circle,var(--item-bg),var(--card));box-shadow:0 0 24px var(--ac)33;display:flex;align-items:center;justify-content:center}
+.compass-arrow{position:absolute;width:6px;height:86px;background:linear-gradient(to top,var(--ac2),#e63946);border-radius:999px;transform-origin:50% 85%;transition:transform .25s ease-out}
+.compass-arrow::before{content:'🕋';position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:22px}
+.compass-center{width:16px;height:16px;border-radius:50%;background:var(--ac);z-index:2}
 .bottom-clock{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 4px;padding:6px;border-top:1px dashed var(--bd)}
 footer{text-align:center;margin:18px 0 88px;font-size:28px;letter-spacing:3px;color:var(--ac2);font-family:Georgia,serif;font-style:italic;text-shadow:0 0 8px var(--ac2)66;animation:glow 3s ease-in-out infinite alternate}
 footer span{display:block;font-size:12px;letter-spacing:6px;opacity:.75;color:var(--muted)}
@@ -137,11 +142,18 @@ audio{width:100%;margin-top:8px}
 <div id="bg"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="color:var(--ac)"><path d="M400 8a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#c68b59"/><path d="M432 22l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#c68b59"/><path d="M0 300V250h80v-60l12-30 12 30v60h60v-40q40-60 80 0v40h80v-90l8-20 8 20v90h60v-50q60-110 120 0v50h60v-90l8-20 8 20v90h80v-40q40-60 80 0v40h60v-60l12-30 12 30v60h80v50z" opacity=".45"/></svg></div>
 
 <div id="login"><div class="card"><h1>الشافع لك ☪</h1><p>سجّل دخولك للمتابعة</p>
-<input id="ln" placeholder="الاسم"><input id="lp" type="tel" placeholder="رقم الهاتف"><button class="p" onclick="login()" style="width:100%">دخول</button><div id="le" style="color:#c44536;margin-top:6px"></div></div></div>
+<input id="ln" placeholder="الاسم">
+<input id="lp" type="tel" placeholder="رقم الهاتف">
+<select id="lg">
+  <option value="">اختر النوع</option>
+  <option value="ذكر">ذكر</option>
+  <option value="أنثى">أنثى</option>
+</select>
+<button class="p" onclick="login()" style="width:100%">دخول</button><div id="le" style="color:#c44536;margin-top:6px"></div></div></div>
 
 <div class="wrap" id="app">
-<header><h1 id="title">الشافع لك ☪</h1><div class="row"><button onclick="theme()">🌓</button><button onclick="enableNotif()">🔔 الإشعارات</button><button onclick="logout()">خروج</button></div></header>
-<div class="row"><input id="q" placeholder="ابحث في القرآن والأحاديث والأذكار والأدعية..." style="flex:1" oninput="srch(this.value)"></div>
+<header><h1 id="title">الشافع لك ☪</h1><div class="row"><span id="userBadge" class="badge" style="margin:0"></span><button onclick="theme()">🌓</button><button onclick="enableNotif()">🔔 الإشعارات</button><button onclick="logout()">خروج</button></div></header>
+<div class="row"><input id="q" placeholder="ابحث في القرآن والأحاديث والأذكار والأدعية والأسماء الحسنى..." style="flex:1" oninput="srch(this.value)"></div>
 <nav id="nav"></nav>
 <main id="main"></main>
 <div class="bottom-clock" id="clk"></div>
@@ -189,41 +201,175 @@ const AMER_AVATAR_SVG = `
   <path d="M40 36C48 41 72 41 80 36" stroke="#c68b59" stroke-width="2.2" stroke-linecap="round"/>
 </svg>`;
 
+const ASMA_AL_HUSNA = [
+  ['الرحمن','واسع الرحمة بجميع الخلق في الدنيا'],
+  ['الرحيم','دائم الرحمة بالمؤمنين'],
+  ['الملك','المالك لكل شيء والمتصرف فيه بحكمته'],
+  ['القدوس','المنزه عن كل نقص وعيب'],
+  ['السلام','السالم من كل نقص ومصدر الأمن والسلام'],
+  ['المؤمن','المصدق لرسله والمؤمِّن لخائفيه'],
+  ['المهيمن','الرقيب الحافظ القادر على كل شيء'],
+  ['العزيز','الغالب القوي الذي لا يُغلب'],
+  ['الجبار','الذي يجبر الكسير ويقهر الجبابرة بحكمته'],
+  ['المتكبر','المتعالي عن صفات النقص والظلم'],
+  ['الخالق','الموجد للأشياء على غير مثال سابق'],
+  ['البارئ','المبرئ للخلق من التفاوت والمخترع لهم'],
+  ['المصور','الذي أعطى كل مخلوق صورته الخاصة'],
+  ['الغفار','كثير المغفرة والستر لذنوب عباده'],
+  ['القهار','الغالب لجميع الخلائق بقدرته'],
+  ['الوهاب','كثير العطاء بلا عوض ولا مقابل'],
+  ['الرزاق','المتكفل برزق كل دابة ومخلوق'],
+  ['الفتاح','الذي يفتح أبواب الرحمة والرزق والحكم بين عباده'],
+  ['العليم','المحيط علمه بكل شيء ظاهر وباطن'],
+  ['القابض','القابض للرزق أو الأرواح بحكمته'],
+  ['الباسط','الباسط للرزق والرحمة بفضله'],
+  ['الخافض','الخافض لأهل الباطل والغرور'],
+  ['الرافع','الرافع لأهل الإيمان والعلم والطاعة'],
+  ['المعز','الذي يعز من يشاء بطاعته وفضله'],
+  ['المذل','الذي يذل من خرج عن أمره'],
+  ['السميع','الذي يسمع كل صوت وهمس ودعاء'],
+  ['البصير','الذي يرى كل شيء مهما دقّ'],
+  ['الحكم','الفصل العادل الذي لا يُظلم عنده أحد'],
+  ['العدل','المنزه عن الظلم في قضائه وتدبيره'],
+  ['اللطيف','الرفيق بعباده المحسن إليهم من حيث لا يشعرون'],
+  ['الخبير','العالم بدقائق الأمور وخفاياها'],
+  ['الحليم','الذي لا يعاجل العصاة بالعقوبة'],
+  ['العظيم','الذي له العظمة والجلال في ذاته وصفاته'],
+  ['الغفور','الواسع المغفرة لمن تاب وأناب'],
+  ['الشكور','الذي يثيب على القليل من العمل بالكثير من الأجر'],
+  ['العلي','الرفيع القدر والقهر فوق كل شيء'],
+  ['الكبير','الكبير في ذاته وصفاته وأفعاله'],
+  ['الحفيظ','الحافظ لأعمال عباده والمحيط بكل شيء'],
+  ['المقيت','المقتدر والموصل للأقوات والأرزاق'],
+  ['الحسيب','الكافي لعباده والمحاسب لهم على أعمالهم'],
+  ['الجليل','الموصوف بصفات الجلال والعظمة'],
+  ['الكريم','كثير الخير والجود والإحسان'],
+  ['الرقيب','المطلع على أحوال العباد في كل حين'],
+  ['المجيب','المجيب لدعوة المضطرين والسائلين'],
+  ['الواسع','واسع الغنى والفضل والرحمة والعلم'],
+  ['الحكيم','المحكم لأفعاله وأحكامه على وفق الحكمة'],
+  ['الودود','المحب لأوليائه والمحبب إليهم'],
+  ['المجيد','رفيع المجد وكريم الأفعال'],
+  ['الباعث','الباعث للخلق يوم القيامة وباعث الرسل'],
+  ['الشهيد','الشاهد على كل شيء الحاضر الذي لا يغيب عنه شيء'],
+  ['الحق','الثابت الذي لا يزول وقوله وفعله حق'],
+  ['الوكيل','المفوَّض إليه أمور عباده المتوكلين عليه'],
+  ['القوي','تام القوة الذي لا يضعف'],
+  ['المتين','شديد القوة والصلابة'],
+  ['الولي','المتولي لأمور المؤمنين ونصرتهم'],
+  ['الحميد','المحمود على كل حال وفي كل أمر'],
+  ['المحصي','الذي أحصى كل شيء بعلمه'],
+  ['المبدئ','الذي بدأ الخلق وأنشأه أول مرة'],
+  ['المعيد','الذي يعيد الخلق بعد فنائهم'],
+  ['المحيي','الذي يحيي الموتى ويعطي الحياة'],
+  ['المميت','الذي يقدّر الموت على كل حي'],
+  ['الحي','الدائم الحياة الذي لا يموت'],
+  ['القيوم','القائم بنفسه المقيم لكل شيء'],
+  ['الواجد','الغني الذي لا يفتقر ولا يعجزه شيء'],
+  ['الماجد','عظيم المجد وكريم العطاء'],
+  ['الواحد','المتفرد في ذاته وصفاته وأفعاله'],
+  ['الأحد','المنفرد بالوحدانية المطلقة'],
+  ['الصمد','المقصود في الحوائج وحده'],
+  ['القادر','المقتدر على إيجاد ما يشاء وإعدامه'],
+  ['المقتدر','بالغ القدرة الذي لا يمتنع عليه شيء'],
+  ['المقدم','الذي يقدم من يشاء بحكمته'],
+  ['المؤخر','الذي يؤخر من يشاء بحكمته'],
+  ['الأول','الذي ليس قبله شيء'],
+  ['الآخر','الذي ليس بعده شيء'],
+  ['الظاهر','العالي على كل شيء'],
+  ['الباطن','المطلع على خفايا الأمور وسرائرها'],
+  ['الوالي','المالك المتصرف في شؤون الخلق'],
+  ['المتعالي','المنزه عن كل ما لا يليق بجلاله'],
+  ['البر','المحسن إلى عباده كثير البر والرحمة'],
+  ['التواب','الذي يوفق عباده للتوبة ويقبلها منهم'],
+  ['المنتقم','الذي ينتقم من الظالمين المستكبرين بعدله'],
+  ['العفو','الذي يمحو الذنوب ويتجاوز عن السيئات'],
+  ['الرؤوف','شديد الرأفة والرحمة بعباده'],
+  ['مالك الملك','المالك للملك كله يؤتيه من يشاء وينزعه ممن يشاء'],
+  ['ذو الجلال والإكرام','أهل العظمة والجلال وأهل الكرم والإنعام'],
+  ['المقسط','العادل في حكمه وقضائه'],
+  ['الجامع','الذي يجمع الخلق ليوم لا ريب فيه'],
+  ['الغني','الغني بذاته عن جميع خلقه'],
+  ['المغني','الذي يغني من يشاء من عباده بفضله'],
+  ['المانع','الذي يمنع ما يشاء بحكمته وفضله'],
+  ['الضار','الذي يقدّر الضر لحكمة وعدل'],
+  ['النافع','الذي يقدّر النفع لمن يشاء بفضله'],
+  ['النور','هادي السموات والأرض ومنور القلوب بالإيمان'],
+  ['الهادي','الذي يهدي من يشاء إلى الحق والصراط المستقيم'],
+  ['البديع','المبدع للخلق على غير مثال سابق'],
+  ['الباقي','الدائم الوجود الذي لا يفنى'],
+  ['الوارث','الباقي بعد فناء جميع الخلق'],
+  ['الرشيد','المرشد إلى الصواب والحكمة'],
+  ['الصبور','الذي لا يعاجل بالعقوبة مع كمال قدرته']
+];
+
+const MOOD_GUIDANCE = {
+  sad: {
+    label: '😔 زعلان',
+    verse: '﴿ وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ ﴾ [آل عمران: 139]',
+    dhikr: '«اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال»',
+    tip: 'خُذ نفساً عميقاً، وتذكر أن الحزن عابر وأن فرج الله قريب؛ اقرأ صفحة من القرآن أو صلِّ ركعتين لسكينة القلب.'
+  },
+  anxious: {
+    label: '😰 قلقان',
+    verse: '﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾ [الرعد: 28]',
+    dhikr: '«حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم» (7 مرات) + «يا حي يا قيوم برحمتك أستغيث»',
+    tip: 'سلّم ما لا تملك تغييره لله، واكتب همّك في سطر واحد ثم ركّز في خطوة صغيرة واحدة يمكنك فعلها الآن.'
+  },
+  happy: {
+    label: '😊 فرحان',
+    verse: '﴿ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ ﴾ [إبراهيم: 7]',
+    dhikr: '«الحمد لله الذي بنعمته تتم الصالحات» + «اللهم أوزعني أن أشكر نعمتك التي أنعمت عليّ»',
+    tip: 'اجعل فرحتك طاعة وشكر؛ شارك كلمة طيبة أو صدقة بسيطة لتدوم النعمة وتزيد.'
+  }
+};
+
+const TAFSIR_NOTES = {
+  1: 'الفاتحة أم الكتاب، تجمع الثناء على الله، وإفراده بالعبادة والاستعانة، وسؤال الهداية إلى الصراط المستقيم.',
+  2: 'البقرة أطول سور القرآن، تتناول أحكام الإيمان والتشريع والأسرة والإنفاق وقصصاً فيها عبرة وثبات.',
+  18: 'الكهف فيها قصص أصحاب الكهف وموسى والخضر وذي القرنين، وقراءتها يوم الجمعة نور وهداية.',
+  36: 'يس تبرز صدق الرسالة والبعث والقدرة الإلهية في الكون والإنسان.',
+  55: 'الرحمن تعدد نعم الله الظاهرة والباطنة وتذكّر الإنسان بواجب الشكر.',
+  67: 'الملك تبيّن كمال ملك الله وقدرته وتدعو لتدبر الخلق ومحاسبة النفس.',
+  112: 'الإخلاص تعدل ثلث القرآن لأنها خالصة في توحيد الله وإثبات صفات الكمال له.',
+  113: 'الفلق استعاذة بالله من شر المخلوقات وما يطرأ في الليل والحسد.',
+  114: 'الناس استعاذة برب الناس وملكهم وإلههم من وساوس الشيطان.'
+};
+
+function getSurahTafsir(idx){
+  const num = idx + 1;
+  return TAFSIR_NOTES[num] || `سورة ${SUR[idx]} (رقم ${num}): تدعو إلى توحيد الله والعمل الصالح وتدبر آيات الله في النفس والآفاق؛ يُستحب قراءتها بتأنٍ وتدبر معانيها.`;
+}
+
 const OFFLINE_DATA = {
   hadith: [
-    ['عن عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: (إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى، فمن كانت هجرته إلى الله ورسوله، فهجرته إلى الله ورسوله، ومن كانت هجرته لدنيا يصيبها أو امرأة يتزوجها، فهجرته إلى ما هاجر إليه)','رواه البخاري ومسلم'],
+    ['عن عمر بن الخطاب رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: (إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى)','رواه البخاري ومسلم'],
     ['عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: (من صلى علي صلاة واحدة صلى الله عليه عشراً)','رواه مسلم'],
-    ['عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: (كل أمتي يدخلون الجنة إلا من أبى) قالوا: يا رسول الله: ومن يأبى؟ قال: (من أطاعني دخل الجنة، ومن عصاني فقد أبى)','رواه البخاري'],
-    ['عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: (المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف، وفي كل خير، احرص على ما ينفعك، واستعن بالله ولا تعجز)','رواه مسلم'],
+    ['عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: (المؤمن القوي خير وأحب إلى الله من المؤمن الضعيف، وفي كل خير)','رواه مسلم'],
     ['عن عثمان بن عفان رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: (خيركم من تعلم القرآن وعلمه)','رواه البخاري'],
     ['عن أبي هريرة رضي الله عنه أن رسول الله صلى الله عليه وسلم قال: (الصلوات الخمس، والجمعة إلى الجمعة، ورمضان إلى رمضان، مكفرات ما بينهن إذا اجتنبت الكبائر)','رواه مسلم'],
-    ['عن جُبير بن مطعم رضي الله عنه أنه سمع النبي صلى الله عليه وسلم يقول: (لا يدخلُ الجنةَ قاطعُ رحِم)','رواه البخاري ومسلم'],
-    ['عن أبي سعيد الخدري رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: (من رأى منكم منكرا فليغيره بيده، فإن لم يستطع فبلسانه، فإن لم يستطع فبقلبه، وذلك أضعف الإيمان)','رواه مسلم']
+    ['عن جُبير بن مطعم رضي الله عنه أنه سمع النبي صلى الله عليه وسلم يقول: (لا يدخلُ الجنةَ قاطعُ رحِم)','رواه البخاري ومسلم']
   ],
   adhkar: [
     ['سيد الاستغفار: "اللهم أنت ربي، لا إله إلا أنت، خلَقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شرِّ ما صنعت، أبُوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت"','أذكار الصباح والمساء - رواه البخاري'],
     ['"أصبحنا وأصبح (أمسينا وأمسى) المُلك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير"','أذكار الصباح والمساء - رواه مسلم'],
     ['"رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد -صلى الله عليه وسلم- نبيًّا"','أذكار الصباح والمساء - حسن؛ رواه الترمذي'],
     ['"يا حي يا قيُّوم، برحمتك أستغيث، أصلِح لي شأني كله، ولا تَكلني إلى نفسي طرْفة عينٍ"','أذكار الصباح والمساء - حسن؛ رواه الحاكم'],
-    ['"بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم" (3 مرات)','أذكار الصباح والمساء - صحيح؛ رواه الترمذي'],
-    ['"اللهم إني أسألك علمًا نافعًا ورزقًا طيبًا وعملاً متقبَّلاً"','أذكار الصباح والمساء - صحيح؛ رواه ابن ماجه']
+    ['"بسم الله الذي لا يضرُّ مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم" (3 مرات)','أذكار الصباح والمساء - صحيح؛ رواه الترمذي']
   ],
   duas: [
     ['{رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ}','أدعية قرآنية'],
     ['{رَبَّنَا لا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ}','آل عمران'],
     ['{رَبِّ اشْرَحْ لِي صَدْرِي* وَيَسِّرْ لِي أَمْرِي}','طه'],
-    ['{رَبِّ زِدْنِي عِلْماً}','أدعية قرآنية'],
     ['اللهم أعني على ذكرك وشكرك وحسن عبادتك.','أدعية مأثورة'],
-    ['اللهم إني أعوذ بك من الهم والحزن والعجز والكسل والبخل والجبن والهرم وعذاب القبر وضلع الدين وغلبة الرجال','أدعية مأثورة'],
-    ['يا مقلب القلوب ثبت قلبي على دينك.','أدعية مأثورة'],
-    ['اللهم إني أسألك الفردوس الأعلى وما قرب إليه من قول أو عمل، وأعوذ بك من النار وما قرب إليها من قول أو عمل','أدعية مأثورة']
+    ['يا مقلب القلوب ثبت قلبي على دينك.','أدعية مأثورة']
   ]
 };
 
 const MONTHS_INFO = {
-  1: { name:'المحرم', virtue:'أحد الأشهر الحرم، وصيام عاشوراء يكفّر السنة التي قبله كما جاء في السنة النبوية.', ideas:['صيام تاسوعاء وعاشوراء','ورد قرآن ثابت','صلة الرحم'] },
-  2: { name:'صفر', virtue:'شهر من شهور العام الهجري يُستثمر في الثبات على الطاعة ومواصلة الأعمال الصالحة.', ideas:['أذكار الصباح والمساء','صيام الاثنين والخميس','تلاوة وتدبر'] },
-  3: { name:'ربيع الأول', virtue:'شهر مولد النبي ﷺ، وهو فرصة للإكثار من الصلاة عليه ودراسة سيرته العطرة.', ideas:['الصلاة والسلام على النبي ﷺ','قراءة السيرة النبوية','التخلق بأخلاق النبوة'] },
+  1: { name:'المحرم', virtue:'أحد الأشهر الحرم، وصيام عاشوراء يكفّر السنة التي قبله.', ideas:['صيام تاسوعاء وعاشوراء','ورد قرآن ثابت','صلة الرحم'] },
+  2: { name:'صفر', virtue:'شهر من شهور العام الهجري يُستثمر في الثبات على الطاعة.', ideas:['أذكار الصباح والمساء','صيام الاثنين والخميس','تلاوة وتدبر'] },
+  3: { name:'ربيع الأول', virtue:'شهر مولد النبي ﷺ، وهو فرصة للإكثار من الصلاة عليه ودراسة سيرته.', ideas:['الصلاة والسلام على النبي ﷺ','قراءة السيرة النبوية','التخلق بأخلاق النبوة'] },
   4: { name:'ربيع الآخر', virtue:'فرصة لتعزيز الاستقامة وتثبيت العادات الإيمانية.', ideas:['مراجعة الورد القرآني','صدقة سر','محاسبة النفس'] },
   5: { name:'جمادى الأولى', virtue:'شهر مناسب لبناء ورد ذكر واستغفار منتظم وتزكية النفس.', ideas:['ورد استغفار يومي','صلاة الضحى','الدعاء للوالدين'] },
   6: { name:'جمادى الآخرة', virtue:'محطة طيبة لتجديد النية ومراجعة الأعمال.', ideas:['صيام الأيام البيض','العفو والصفاء','قراءة أحاديث الآداب'] },
@@ -246,9 +392,11 @@ const all=k=>(vault[k]||[]).concat(cfg[k]||[]);
 const TABS=[
   ['home','🏠 الرئيسية'],
   ['amer','👳‍♂️ الشيخ عامر'],
+  ['qibla','🧭 القبلة'],
+  ['asma','✨ الأسماء الحسنى'],
   ['prophets','📚 قصص الأنبياء'],
   ['amgad','🎬 أمجد سمير'],
-  ['quran','📖 المصحف'],
+  ['quran','📖 المصحف والتفسير'],
   ['hadith','📜 الأحاديث'],
   ['adhkar','📿 الأذكار'],
   ['tasbih','🔢 السبحة'],
@@ -257,13 +405,18 @@ const TABS=[
   ['amal','⭐ أعمال اليوم'],
   ['support','💬 الدعم']
 ];
-let tab='home',gov=S('gov','القاهرة');
-let amerChat=S('amerChat',[{from:'amer',text:'أهلاً بك يا عمر! أنا «الشيخ عامر» بعمّتي وجلابيتي في خدمة الشافع لك. اسألني عن أي سؤال ديني أو عام أو حديث أو ذكر أو دعاء أو مواقيت الصلاة.'}]);
+let tab='home',gov=S('gov','القاهرة'),mood=S('mood','anxious'),selectedSurah=S('selectedSurah',0);
+let amerChat=S('amerChat',[{from:'amer',text:'أهلاً بك! أنا «الشيخ عامر» بعمّتي وجلابيتي في خدمة الشافع لك. اسألني عن أي سؤال ديني أو عام أو حديث أو ذكر أو دعاء أو مواقيت الصلاة.'}]);
 
-function login(){const n=$('ln').value.trim(),p=$('lp').value.trim();if(n.length<2||!/^\+?\d{8,15}$/.test(p)){$('le').textContent='اكتب الاسم ورقم هاتف صحيح';return}W('user',{n,p});init()}
+function login(){
+  const n=$('ln').value.trim(),p=$('lp').value.trim(),g=$('lg').value;
+  if(n.length<2||!/^\+?\d{8,15}$/.test(p)||!g){$('le').textContent='اكتب الاسم ورقم الهاتف واختر النوع';return}
+  W('user',{n,p,g});init();
+}
 function logout(){W('user',null);location.reload()}
 function init(){
   const u=S('user',null);$('login').classList.toggle('hide',!!u);
+  if(u && $('userBadge'))$('userBadge').textContent=`${u.n} (${u.g})`;
   $('title').textContent=cfg.name;document.title=cfg.name;
   $('nav').innerHTML=TABS.map(t=>`<button id="t_${t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
   applyTheme();go(tab);tick();
@@ -271,8 +424,120 @@ function init(){
 function ramadan(){try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(new Date())==='9'}catch(e){return false}}
 function applyTheme(){const t=S('theme','auto');document.documentElement.dataset.theme=ramadan()&&t==='auto'?'ramadan':(t==='auto'?'light':t)}
 function theme(){const c=document.documentElement.dataset.theme;const n=c==='dark'?'light':'dark';W('theme',n);document.documentElement.dataset.theme=n}
-function go(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t_'+t));$('main').innerHTML=VIEW[t]();tick()}
+function go(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='t_'+t));$('main').innerHTML=VIEW[t]();tick();if(t==='qibla')initCompassSensor()}
 function pad(n){return String(n).padStart(2,'0')}
+
+function getQiblaBearing(){
+  const [lat1,lng1]=GOV[gov]||GOV['القاهرة'];
+  const lat2=21.4225, lng2=39.8262, toRad=d=>d*Math.PI/180, toDeg=r=>r*180/Math.PI;
+  const dLng=toRad(lng2-lng1);
+  const y=Math.sin(dLng)*Math.cos(toRad(lat2));
+  const x=Math.cos(toRad(lat1))*Math.sin(toRad(lat2))-Math.sin(toRad(lat1))*Math.cos(toRad(lat2))*Math.cos(dLng);
+  return (toDeg(Math.atan2(y,x))+360)%360;
+}
+let manualHeading=0;
+function setCompassAngle(deg){
+  const arrow=$('qiblaArrow');
+  if(arrow)arrow.style.transform=`rotate(${deg}deg)`;
+}
+function initCompassSensor(){
+  const bearing=getQiblaBearing();
+  setCompassAngle(bearing);
+  const handleOrient=e=>{
+    if(tab!=='qibla')return;
+    let heading=null;
+    if(typeof e.webkitCompassHeading==='number')heading=e.webkitCompassHeading;
+    else if(typeof e.alpha==='number')heading=(360-e.alpha)%360;
+    if(heading!==null){
+      const pointerDeg=(bearing-heading+360)%360;
+      setCompassAngle(pointerDeg);
+      if($('qiblaStatus'))$('qiblaStatus').textContent=`اتجاه البوصلة الحقيقي مفعّل (${Math.round(heading)}°) — زاوية القبلة: ${Math.round(bearing)}°`;
+    }
+  };
+  if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(st=>{
+      if(st==='granted')window.addEventListener('deviceorientation',handleOrient);
+    }).catch(()=>{});
+  }else if(window.DeviceOrientationEvent){
+    window.addEventListener('deviceorientation',handleOrient);
+  }
+}
+
+function setMood(m){
+  mood=m;W('mood',m);
+  if($('moodBox'))$('moodBox').innerHTML=renderMoodBox();
+}
+function renderMoodBox(){
+  const item=MOOD_GUIDANCE[mood]||MOOD_GUIDANCE.anxious;
+  return `
+    <div class="subcard"><b>الآية المناسبة:</b><div style="margin-top:4px;font-weight:700">${item.verse}</div></div>
+    <div class="subcard"><b>الذكر المناسب:</b><div style="margin-top:4px">${item.dhikr}</div></div>
+    <div class="subcard"><b>توجيه عملي:</b><div style="margin-top:4px">${item.tip}</div></div>
+  `;
+}
+
+let mediaRecorder=null,audioChunks=[],recordedUrl='',recognizer=null,isRecognizing=false;
+function toggleRecord(){
+  if(mediaRecorder && mediaRecorder.state==='recording'){
+    mediaRecorder.stop();
+    if($('recBtn'))$('recBtn').textContent='🎙️ ابدأ تسجيل تلاوتك';
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    if($('recStatus'))$('recStatus').textContent='المتصفح لا يدعم تسجيل الصوت من الميكروفون';
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>{if(e.data.size>0)audioChunks.push(e.data)};
+    mediaRecorder.onstop=()=>{
+      const blob=new Blob(audioChunks,{type:'audio/webm'});
+      recordedUrl=URL.createObjectURL(blob);
+      const userAud=$('userRecAudio');
+      if(userAud){userAud.src=recordedUrl;userAud.classList.remove('hide')}
+      if($('recStatus'))$('recStatus').textContent='تم حفظ التسجيل — استمع إليه وقارنه بصوت القارئ';
+      stream.getTracks().forEach(tr=>tr.stop());
+    };
+    mediaRecorder.start();
+    if($('recBtn'))$('recBtn').textContent='⏹ إيقاف التسجيل';
+    if($('recStatus'))$('recStatus').textContent='جاري تسجيل تلاوتك الآن... اقرأ بصوت واضح';
+  }).catch(()=>{
+    if($('recStatus'))$('recStatus').textContent='يرجى السماح بالوصول للميكروفون لتسجيل التلاوة';
+  });
+}
+
+function toggleLiveCheck(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    if($('liveTranscript'))$('liveTranscript').textContent='التعرف الفوري على الكلام غير مدعوم في هذا المتصفح، يمكنك استخدام التسجيل الصوتي والمقارنة بالقارئ.';
+    return;
+  }
+  if(isRecognizing && recognizer){
+    recognizer.stop();
+    isRecognizing=false;
+    if($('liveBtn'))$('liveBtn').textContent='📝 متابعة نطق الكلمات';
+    return;
+  }
+  recognizer=new SR();
+  recognizer.lang='ar-SA';
+  recognizer.interimResults=true;
+  recognizer.continuous=true;
+  isRecognizing=true;
+  if($('liveBtn'))$('liveBtn').textContent='⏹ إيقاف المتابعة الصوتية';
+  recognizer.onresult=event=>{
+    let txt='';
+    for(let i=0;i<event.results.length;i++)txt+=event.results[i][0].transcript+' ';
+    const surahName=SUR[selectedSurah]||'';
+    const matched=txt.includes(surahName);
+    if($('liveTranscript'))$('liveTranscript').innerHTML=`<b>ما تم سماعه:</b> ${txt.trim()}<br><small style="color:var(--ac)">${matched?'✓ تم نطق اسم السورة بوضوح':'استمر في التلاوة وقارن نطق الحروف والمدود مع القارئ'}</small>`;
+  };
+  recognizer.onerror=()=>{
+    isRecognizing=false;
+    if($('liveBtn'))$('liveBtn').textContent='📝 متابعة نطق الكلمات';
+  };
+  recognizer.start();
+}
 
 function times(){
   const [lat,lng]=GOV[gov],d=new Date(),R=Math.PI/180,tz=-d.getTimezoneOffset()/60;
@@ -356,9 +621,9 @@ function openSupport(){go('support')}
 function submitTicket(){
   const subj=$('supSubj').value.trim(),msg=$('supMsg').value.trim();
   if(!msg){alert('اكتب رسالتك أولاً');return}
-  const u=S('user',{n:'مستخدم',p:''});
+  const u=S('user',{n:'مستخدم',p:'',g:''});
   const tickets=S('tickets',[]);
-  tickets.unshift({id:Date.now(),userName:u.n,userPhone:u.p,subject:subj||'استفسار عام',message:msg,reply:'',status:'قيد المراجعة',createdAt:new Date().toLocaleString('ar-EG')});
+  tickets.unshift({id:Date.now(),userName:u.n,userPhone:u.p,userGender:u.g,subject:subj||'استفسار عام',message:msg,reply:'',status:'قيد المراجعة',createdAt:new Date().toLocaleString('ar-EG')});
   W('tickets',tickets);$('supSubj').value='';$('supMsg').value='';go('support');
 }
 function replyTicket(id){
@@ -404,7 +669,9 @@ function renderVideoList(list,emptyMsg){
 
 function answerAnyQuestion(q){
   const clean=(q||'').trim();
-  if(!clean)return 'اكتب أي سؤال يخطر في بالك وسأجيبك بإذن الله.';
+  const u=S('user',{n:'',g:''});
+  const who=u.n?` يا ${u.n}`:'';
+  if(!clean)return `اكتب أي سؤال يخطر في بالك${who} وسأجيبك بإذن الله.`;
   const norm=clean.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 
   if(norm.includes('صلاه')||norm.includes('اذان')||norm.includes('مواقيت')||norm.includes('القادمه')||norm.includes('السابقه')){
@@ -442,7 +709,7 @@ function answerAnyQuestion(q){
   });
   if(hits.length)return `إليك ما وجدته بخصوص «${clean}»:\n\n`+hits.slice(0,2).join('\n\n');
 
-  return `بخصوص «${clean}»: يسعدني مساعدتك في أي موضوع ديني أو عام.\n• إن كان سؤالك عن حكم شرعي أو مسألة دينية دقيقة، فالأصل فيها الكتاب والسنة وما يوضحها من أقوال أهل العلم الموثوقين، ويمكنك كتابة الكلمة الأساسية للموضوع (مثل: الوضوء، التوبة، الصبر، الصيام، الزكاة، بر الوالدين) لأفصّلها لك.\n• وإن كان سؤالاً عاماً أو حياتياً، اكتب تفاصيله أو ما تريد الوصول إليه وسأعطيك جواباً مباشراً وواضحاً.`;
+  return `بخصوص «${clean}»: يسعدني مساعدتك${who} في أي موضوع ديني أو عام.\n• إن كان سؤالك عن حكم شرعي أو مسألة دينية دقيقة، فالأصل فيها الكتاب والسنة وما يوضحها من أقوال أهل العلم الموثوقين، ويمكنك كتابة الكلمة الأساسية للموضوع لأفصّلها لك.\n• وإن كان سؤالاً عاماً أو حياتياً، اكتب تفاصيله أو ما تريد الوصول إليه وسأعطيك جواباً مباشراً وواضحاً.`;
 }
 
 function replyAmer(questionText){
@@ -466,7 +733,8 @@ function srch(v){
   if(!v){go(tab);return}
   const r=[];
   ['hadith','adhkar','duas'].forEach(k=>all(k).forEach(x=>{if(x[0].includes(v)||(x[1]||'').includes(v))r.push(x)}));
-  SUR.forEach((s,i)=>{if(s.includes(v))r.push(['سورة '+s,'رقم '+(i+1)])});
+  ASMA_AL_HUSNA.forEach(a=>{if(a[0].includes(v)||a[1].includes(v))r.push([a[0]+' — اسم من أسماء الله الحسنى',a[1]])});
+  SUR.forEach((s,i)=>{if(s.includes(v))r.push(['سورة '+s,'رقم '+(i+1)+' — '+getSurahTafsir(i)])});
   $('main').innerHTML='<div class="card"><h3>نتائج البحث ('+r.length+')</h3>'+(r.map(x=>`<div class="item">${x[0]}<br><small>${x[1]||''}</small></div>`).join('')||'<div class="item">لا توجد نتائج مطابقة</div>')+'</div>';
 }
 
@@ -483,7 +751,13 @@ function updateGoal(){if($('gInfo'))$('gInfo').textContent=`الذكر: ${dhikrL
 function setDhikr(v){dhikrLabel=v;W('dhikrLabel',v);updateGoal()}
 function setGoal(v){goal=Number(v)||33;W('goal',goal);updateGoal()}
 
+function selectSurah(i){
+  selectedSurah=Number(i)||0;
+  W('selectedSurah',selectedSurah);
+  if($('tafBox'))$('tafBox').innerHTML=`<b>تفسير ميسر — سورة ${SUR[selectedSurah]}:</b><div style="margin-top:6px">${getSurahTafsir(selectedSurah)}</div>`;
+}
 function playS(i){
+  selectSurah(i);
   const b=REC[$('rc').value][1];const a=$('au');
   a.src=b+pad(i+1).padStart(3,'0')+'.mp3';a.classList.remove('hide');
   $('now').textContent='سورة '+SUR[i]+' — '+REC[$('rc').value][0];
@@ -567,6 +841,18 @@ const VIEW={
       <div class="grid" id="pts"></div>
     </div>
 
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h3>💛 كيف تشعر الآن؟ (آية وذكر لحالتك)</h3>
+        <div class="row">
+          <button class="${mood==='sad'?'p':''}" onclick="setMood('sad')">😔 زعلان</button>
+          <button class="${mood==='anxious'?'p':''}" onclick="setMood('anxious')">😰 قلقان</button>
+          <button class="${mood==='happy'?'p':''}" onclick="setMood('happy')">😊 فرحان</button>
+        </div>
+      </div>
+      <div id="moodBox" style="margin-top:8px">${renderMoodBox()}</div>
+    </div>
+
     <div class="cards-grid">
       <div class="card">
         <span class="badge">حديث اليوم</span>
@@ -616,6 +902,42 @@ const VIEW={
         <button class="p" onclick="replyAmer()">إرسال</button>
       </div>
     </div>`,
+  qibla:()=>{
+    const bearing=Math.round(getQiblaBearing());
+    return `
+    <div class="card" style="text-align:center">
+      <h3>🧭 مؤشر اتجاه القبلة</h3>
+      <div class="row" style="justify-content:center;margin:8px 0">
+        المحافظة: <select onchange="gov=this.value;W('gov',gov);go('qibla')">${Object.keys(GOV).map(g=>`<option ${g===gov?'selected':''}>${g}</option>`).join('')}</select>
+        <span class="badge" style="margin:0">الزاوية نحو الكعبة: ${bearing}°</span>
+      </div>
+      <div class="compass-wrap">
+        <div class="compass-dial">
+          <div class="compass-arrow" id="qiblaArrow" style="transform:rotate(${bearing}deg)"></div>
+          <div class="compass-center"></div>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button onclick="manualHeading=(manualHeading-15+360)%360;setCompassAngle((getQiblaBearing()-manualHeading+360)%360)">⟲ تدوير يسار</button>
+          <button onclick="manualHeading=0;setCompassAngle(getQiblaBearing())">إعادة ضبط</button>
+          <button onclick="manualHeading=(manualHeading+15)%360;setCompassAngle((getQiblaBearing()-manualHeading+360)%360)">تدوير يمين ⟳</button>
+        </div>
+        <div id="qiblaStatus" style="font-size:13px;color:var(--muted)">يشير المؤشر نحو القبلة من ${gov} (${bearing}° من الشمال)</div>
+      </div>
+    </div>`;
+  },
+  asma:()=>`
+    <div class="card">
+      <h3>✨ أسماء الله الحسنى (${ASMA_AL_HUSNA.length})</h3>
+      <div class="cards-grid" style="margin-top:8px">
+        ${ASMA_AL_HUSNA.map((a,i)=>`
+          <div class="subcard">
+            <span class="badge">${i+1}</span>
+            <div style="font-size:18px;font-weight:800;color:var(--ac)">${a[0]}</div>
+            <div style="margin-top:4px;font-size:14px">${a[1]}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`,
   prophets:()=>`
     <div class="card">
       <h3>📚 قصص الأنبياء</h3>
@@ -628,7 +950,32 @@ const VIEW={
       <div id="videoPlayerBox"></div>
       ${renderVideoList(cfg.amgadVideos||[],'لا توجد فيديوهات في صفحة أمجد سمير بعد، أضفها من لوحة التحكم.')}
     </div>`,
-  quran:()=>`<div class="card"><div class="row">القارئ: <select id="rc">${REC.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select><b id="now"></b></div><div class="grid" style="margin-top:10px">${SUR.map((s,i)=>`<button onclick="playS(${i})">${i+1}. ${s}</button>`).join('')}</div></div>`,
+  quran:()=>`
+    <div class="card">
+      <h3>📖 المصحف والتفسير الميسر وتصحيح التلاوة</h3>
+      <div class="row" style="margin:8px 0">
+        القارئ: <select id="rc">${REC.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select>
+        السورة: <select id="surSelect" onchange="selectSurah(this.value)">${SUR.map((s,i)=>`<option value="${i}" ${i===selectedSurah?'selected':''}>${i+1}. ${s}</option>`).join('')}</select>
+        <button class="p" onclick="playS(Number($('surSelect').value))">▶ تشغيل السورة</button>
+        <b id="now"></b>
+      </div>
+      <div class="subcard" id="tafBox">
+        <b>تفسير ميسر — سورة ${SUR[selectedSurah]}:</b>
+        <div style="margin-top:6px">${getSurahTafsir(selectedSurah)}</div>
+      </div>
+      <div class="subcard" style="margin-top:10px">
+        <b>🎙️ تصحيح التلاوة بالصوت:</b>
+        <div class="row" style="margin-top:8px">
+          <button class="p" id="recBtn" onclick="toggleRecord()">🎙️ ابدأ تسجيل تلاوتك</button>
+          <button id="liveBtn" onclick="toggleLiveCheck()">📝 متابعة نطق الكلمات</button>
+          <button onclick="playS(selectedSurah)">🎧 استمع للقارئ للمقارنة</button>
+        </div>
+        <div id="recStatus" style="font-size:12px;color:var(--muted);margin-top:6px">سجّل قراءتك واستمع إليها وقارنها بصوت القارئ</div>
+        <audio id="userRecAudio" class="hide" controls></audio>
+        <div id="liveTranscript" class="item" style="margin-top:8px;font-size:13px">اضغط «متابعة نطق الكلمات» لمتابعة صوتك أثناء التلاوة</div>
+      </div>
+      <div class="grid" style="margin-top:10px">${SUR.map((s,i)=>`<button onclick="playS(${i})">${i+1}. ${s}</button>`).join('')}</div>
+    </div>`,
   hadith:()=>lst('hadith'),
   adhkar:()=>lst('adhkar'),
   duas:()=>lst('duas'),
@@ -724,7 +1071,7 @@ const VIEW={
       ${tickets.length?tickets.map(t=>`
         <div class="subcard">
           <div class="row" style="justify-content:space-between">
-            <b>${t.subject} — ${t.userName} (${t.userPhone})</b>
+            <b>${t.subject} — ${t.userName} (${t.userPhone}) ${t.userGender?'['+t.userGender+']':''}</b>
             <span class="badge">${t.status}</span>
           </div>
           <div style="margin:6px 0">${t.message}</div>
