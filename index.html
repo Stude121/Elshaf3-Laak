@@ -3,75 +3,135 @@
 <head>
 <meta charset="utf-8">
 <title>الشافع لك</title>
-<meta name="claude:search" content="موقع إسلامي عربي اسمه الشافع لك: مواقيت الصلاة بالتاريخ الهجري لمحافظات مصر، المصحف بأصوات القراء، أحاديث وأذكار وأدعية، سبحة إلكترونية، إذاعة القرآن، وضع داكن ورمضاني، ولوحة تحكم مخفية.">
+<meta name="claude:search" content="موقع إسلامي عربي اسمه الشافع لك: مواقيت الصلاة بالتاريخ الهجري لمحافظات مصر، المصحف بأصوات القراء، أحاديث وأذكار وأدعية، سبحة إلكترونية، إذاعة القرآن، وضع داكن ورمضاني وفاتح دافئ، ولوحة تحكم ودعم فني داخلي.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#eef3ee;--card:#fbfdf9ee;--tx:#1f3a2f;--ac:#2e7d5b;--ac2:#c9a227;--bd:#cfe0d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1714;--card:#14241fee;--tx:#e6efe9;--ac:#4cc38a;--ac2:#e0b84a;--bd:#24403a}}
-:root[data-theme=dark]{--bg:#0d1714;--card:#14241fee;--tx:#e6efe9;--ac:#4cc38a;--ac2:#e0b84a;--bd:#24403a}
-:root[data-theme=ramadan]{--bg:#1b1233;--card:#2a1b4bdd;--tx:#fff3d6;--ac:#f2b632;--ac2:#ff9f5a;--bd:#5a3d8f}
-*{box-sizing:border-box}html,body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
-body{min-height:100vh;background-image:linear-gradient(var(--bg),transparent 40%)}
-#bg{position:fixed;inset:0;z-index:-1;opacity:.35;pointer-events:none}
-#bg svg{position:absolute;bottom:0;width:100%;height:48%}
+:root{
+  --bg:#f7f3ee;
+  --card:#fdfbf8ee;
+  --item-bg:#ede3d7;
+  --item-bd:#d8c6b2;
+  --tx:#2f2219;
+  --muted:#6e5645;
+  --ac:#9c6644;
+  --ac2:#c68b59;
+  --bd:#dfd3c3;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#14100e;
+    --card:#211915ee;
+    --item-bg:#2d221c;
+    --item-bd:#46352b;
+    --tx:#f5ede4;
+    --muted:#cbb8a6;
+    --ac:#d49a6a;
+    --ac2:#e6b88a;
+    --bd:#3a2c24;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#14100e;
+  --card:#211915ee;
+  --item-bg:#2d221c;
+  --item-bd:#46352b;
+  --tx:#f5ede4;
+  --muted:#cbb8a6;
+  --ac:#d49a6a;
+  --ac2:#e6b88a;
+  --bd:#3a2c24;
+}
+:root[data-theme=ramadan]{
+  --bg:#191229;
+  --card:#271c3fee;
+  --item-bg:#352654;
+  --item-bd:#543d82;
+  --tx:#fff3d6;
+  --muted:#e5d2a4;
+  --ac:#e5a93c;
+  --ac2:#ffbe6b;
+  --bd:#493570;
+}
+*{box-sizing:border-box}
+html,body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--tx)}
+body{min-height:100vh;background-image:radial-gradient(circle at 50% 0%, var(--ac)16, transparent 55%)}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.22;pointer-events:none}
+#bg svg{position:absolute;bottom:0;width:100%;height:46%}
 .wrap{max-width:900px;margin:auto;padding:12px}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:26px;margin:6px 0;color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0;backdrop-filter:blur(4px)}
-.subcard{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;line-height:1.85}
-button,select,input,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px}
-button{cursor:pointer}button.p{background:var(--ac);color:#fff;border:0}
-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0}nav button{white-space:nowrap}nav button.on{background:var(--ac);color:#fff}
+h1{font-size:26px;margin:6px 0;background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:10px 0;backdrop-filter:blur(6px);box-shadow:0 8px 24px #00000012;animation:up .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .22s,box-shadow .22s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 28px #0000001e}
+.prayer-hero{padding:18px;border-radius:20px;border:1px solid var(--bd)}
+.prayer-focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0}
+.focus-box{background:var(--item-bg);border:1px solid var(--item-bd);border-radius:16px;padding:14px;text-align:center}
+.focus-box.next-box{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;box-shadow:0 8px 22px var(--ac)44}
+.focus-label{font-size:13px;opacity:.9}
+.focus-name{font-size:22px;font-weight:700;margin:4px 0}
+.focus-time{font-size:24px;font-weight:800;margin:4px 0}
+.countdown-pill{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:999px;background:#00000028;font-size:13px;font-weight:700;letter-spacing:.5px}
+.subcard{background:var(--item-bg);border:1px solid var(--item-bd);border-radius:14px;padding:11px;margin:6px 0;line-height:1.85;color:var(--tx);transition:transform .18s}
+.subcard:hover{transform:translateY(-1px)}
+button,select,input,textarea{font:inherit;color:var(--tx);background:var(--item-bg);border:1px solid var(--item-bd);border-radius:11px;padding:8px 12px}
+button{cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #00000020}
+button:active{transform:scale(.96)}
+button.p{background:var(--ac);color:#fff;border:0}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 0}
+nav button{white-space:nowrap}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
-.pt{text-align:center;padding:10px;border:1px solid var(--bd);border-radius:12px}.pt.now{background:var(--ac);color:#fff}.pt b{display:block;font-size:20px}
+.pt{background:var(--item-bg);border:1px solid var(--item-bd);border-radius:14px;padding:10px 8px;text-align:center;transition:transform .2s}
+.pt:hover{transform:scale(1.03)}
+.pt.now{background:var(--ac);color:#fff;border-color:var(--ac)}
+.pt.prev{border-style:dashed}
+.pt b{display:block;font-size:17px;margin-top:4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item{padding:10px 0;border-bottom:1px dashed var(--bd);line-height:1.9}
-.item:last-child{border-bottom:0}
+.item{padding:10px;margin:6px 0;border-radius:12px;background:var(--item-bg);border:1px solid var(--item-bd);line-height:1.9}
 #login{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9;padding:16px}
-#login .card{width:100%;max-width:360px;text-align:center}#login input{width:100%;margin:6px 0}
-.tas{width:200px;height:200px;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:52px;cursor:pointer;user-select:none;border:6px solid var(--ac);border-radius:50%}
-.tas.b2{border-radius:30px;border-style:double}.tas.b3{border-radius:12px;font-family:monospace;background:#000;color:#4cff7a;border-color:#333}
-.bottom-clock{text-align:center;font-size:12px;opacity:.78;margin:12px 0 4px;padding:6px;border-top:1px dashed var(--bd)}
-footer{text-align:center;margin:20px 0 70px;font-size:28px;letter-spacing:3px;color:var(--ac2);font-family:Georgia,serif;font-style:italic;text-shadow:0 0 8px var(--ac2)}
-footer span{display:block;font-size:12px;letter-spacing:6px;opacity:.7}
-#sup{position:fixed;bottom:14px;left:14px;border-radius:30px;background:var(--ac);color:#fff;border:0;padding:12px 16px;z-index:5}
-.hide{display:none!important}audio{width:100%}
-.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--ac)22;color:var(--ac);border:1px solid var(--ac)55;margin-bottom:6px}
-h1{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-.card{animation:up .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 24px #0000001a}.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px #00000030}
-.pt{animation:up .6s both;transition:transform .2s}.pt:hover{transform:scale(1.05)}.pt:nth-child(2){animation-delay:.08s}.pt:nth-child(3){animation-delay:.16s}.pt:nth-child(4){animation-delay:.24s}.pt:nth-child(5){animation-delay:.32s}.pt:nth-child(6){animation-delay:.4s}
-button{transition:transform .15s,background .2s,box-shadow .2s}button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #0003}button:active{transform:scale(.96)}
-.tas{transition:transform .1s;box-shadow:0 0 30px var(--ac)55}.tas:active{transform:scale(.93)}
-#sup{animation:pulse 2.4s infinite}footer{animation:glow 3s ease-in-out infinite alternate}
-#bg svg{animation:drift 14s ease-in-out infinite alternate}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#login .card{width:100%;max-width:360px;text-align:center}
+#login input{width:100%;margin:6px 0}
+.tas{width:200px;height:200px;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:50px;cursor:pointer;user-select:none;border:6px solid var(--ac);background:var(--item-bg);border-radius:50%;box-shadow:0 0 28px var(--ac)38;transition:transform .1s}
+.tas:active{transform:scale(.93)}
+.tas.b2{border-radius:30px;border-style:double}
+.tas.b3{border-radius:12px;font-family:monospace;background:#1b130e;color:#f3c68f;border-color:var(--ac2)}
+.bottom-clock{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 4px;padding:6px;border-top:1px dashed var(--bd)}
+footer{text-align:center;margin:18px 0 72px;font-size:28px;letter-spacing:3px;color:var(--ac2);font-family:Georgia,serif;font-style:italic;text-shadow:0 0 8px var(--ac2)66;animation:glow 3s ease-in-out infinite alternate}
+footer span{display:block;font-size:12px;letter-spacing:6px;opacity:.75;color:var(--muted)}
+#sup{position:fixed;bottom:14px;left:14px;border-radius:30px;background:var(--ac);color:#fff;border:0;padding:12px 16px;z-index:5;box-shadow:0 6px 18px var(--ac)55;animation:pulse 2.4s infinite}
+.hide{display:none!important}
+audio{width:100%;margin-top:8px}
+.badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--item-bg);color:var(--ac);border:1px solid var(--item-bd);margin-bottom:6px;font-weight:600}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% center}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 var(--ac)}70%{box-shadow:0 0 0 14px #0000}100%{box-shadow:0 0 0 0 #0000}}
-@keyframes glow{from{text-shadow:0 0 4px var(--ac2)}to{text-shadow:0 0 18px var(--ac2)}}
-@keyframes drift{to{transform:translateY(8px) scale(1.03)}}
-#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 38%,#145040,#07120f 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f3e3a6;overflow:hidden;transition:opacity .9s,visibility .9s,transform .9s}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--ac)88}70%{box-shadow:0 0 0 12px #0000}100%{box-shadow:0 0 0 0 #0000}}
+@keyframes glow{from{text-shadow:0 0 4px var(--ac2)44}to{text-shadow:0 0 16px var(--ac2)99}}
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 38%,#3d281c,#140d09 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5dec0;overflow:hidden;transition:opacity .9s,visibility .9s,transform .9s}
 #splash.out{opacity:0;visibility:hidden;transform:scale(1.08)}
-#splash .moon{width:120px;height:120px;z-index:2;filter:drop-shadow(0 0 18px #c9a227);animation:moon 1.8s cubic-bezier(.2,.8,.2,1) both}
-#splash h2{z-index:2;font-size:clamp(38px,11vw,64px);margin:16px 0 4px;background:linear-gradient(90deg,#c9a227,#fff3b0,#c9a227);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .9s both,shine 3s linear infinite}
-#splash p{z-index:2;margin:0;letter-spacing:2px;opacity:.85;animation:rise 1s 1.5s both}
-#splash .ln{z-index:2;width:160px;height:2px;margin-top:18px;background:linear-gradient(90deg,#0000,#c9a227,#0000);animation:wide 1.4s 1.8s both}
-#splash .ms{position:absolute;bottom:0;width:100%;height:38%;color:#0b2a21;animation:mosque 2s .3s cubic-bezier(.2,.8,.2,1) both}
-#splash i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3b0;animation:tw 2.4s ease-in-out infinite}
+#splash .moon{width:116px;height:116px;z-index:2;filter:drop-shadow(0 0 18px #d49a6a);animation:moon 1.8s cubic-bezier(.2,.8,.2,1) both}
+#splash h2{z-index:2;font-size:clamp(38px,11vw,64px);margin:16px 0 4px;background:linear-gradient(90deg,#c68b59,#fff0d6,#c68b59);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s .9s both,shine 3s linear infinite}
+#splash p{z-index:2;margin:0;letter-spacing:2px;opacity:.88;animation:rise 1s 1.5s both}
+#splash .ln{z-index:2;width:160px;height:2px;margin-top:18px;background:linear-gradient(90deg,#0000,#d49a6a,#0000);animation:wide 1.4s 1.8s both}
+#splash .ms{position:absolute;bottom:0;width:100%;height:38%;color:#241710;animation:mosque 2s .3s cubic-bezier(.2,.8,.2,1) both}
+#splash i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe7c2;animation:tw 2.4s ease-in-out infinite}
 @keyframes moon{from{transform:translateY(80px) scale(.2) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(30px);letter-spacing:12px}to{opacity:1;transform:none}}
 @keyframes wide{from{width:0;opacity:0}to{width:160px;opacity:1}}
 @keyframes mosque{from{transform:translateY(100%)}to{transform:none}}
-@keyframes tw{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.6)}}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div id="splash"><svg class="ms" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" fill="currentColor"><path d="M0 300V250h80v-60l12-30 12 30v60h60v-40q40-60 80 0v40h80v-90l8-20 8 20v90h60v-50q60-110 120 0v50h60v-90l8-20 8 20v90h80v-40q40-60 80 0v40h60v-60l12-30 12 30v60h80v50z"/></svg><svg class="moon" viewBox="0 0 100 100"><path d="M62 8a42 42 0 1 0 0 84a34 34 0 1 1 0-84z" fill="#c9a227"/><path d="M78 28l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff3b0"/></svg><h2>الشافع لك</h2><p>اللهم صلّ وسلّم على نبينا محمد</p><div class="ln"></div></div>
-<div id="bg"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="color:var(--ac)"><path d="M400 8a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#c9a227"/><path d="M432 22l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#c9a227"/><path d="M0 300V250h80v-60l12-30 12 30v60h60v-40q40-60 80 0v40h80v-90l8-20 8 20v90h60v-50q60-110 120 0v50h60v-90l8-20 8 20v90h80v-40q40-60 80 0v40h60v-60l12-30 12 30v60h80v50z" opacity=".5"/></svg></div>
+<div id="splash"><svg class="ms" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" fill="currentColor"><path d="M0 300V250h80v-60l12-30 12 30v60h60v-40q40-60 80 0v40h80v-90l8-20 8 20v90h60v-50q60-110 120 0v50h60v-90l8-20 8 20v90h80v-40q40-60 80 0v40h60v-60l12-30 12 30v60h80v50z"/></svg><svg class="moon" viewBox="0 0 100 100"><path d="M62 8a42 42 0 1 0 0 84a34 34 0 1 1 0-84z" fill="#d49a6a"/><path d="M78 28l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff0d6"/></svg><h2>الشافع لك</h2><p>اللهم صلّ وسلّم على نبينا محمد</p><div class="ln"></div></div>
+<div id="bg"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" fill="currentColor" style="color:var(--ac)"><path d="M400 8a22 22 0 1 0 14 38a18 18 0 1 1-14-38z" fill="#c68b59"/><path d="M432 22l3 8 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#c68b59"/><path d="M0 300V250h80v-60l12-30 12 30v60h60v-40q40-60 80 0v40h80v-90l8-20 8 20v90h60v-50q60-110 120 0v50h60v-90l8-20 8 20v90h80v-40q40-60 80 0v40h60v-60l12-30 12 30v60h80v50z" opacity=".45"/></svg></div>
 
 <div id="login"><div class="card"><h1>الشافع لك ☪</h1><p>سجّل دخولك للمتابعة</p>
-<input id="ln" placeholder="الاسم"><input id="lp" type="tel" placeholder="رقم الهاتف"><button class="p" onclick="login()" style="width:100%">دخول</button><div id="le" style="color:#d33"></div></div></div>
+<input id="ln" placeholder="الاسم"><input id="lp" type="tel" placeholder="رقم الهاتف"><button class="p" onclick="login()" style="width:100%">دخول</button><div id="le" style="color:#c44536;margin-top:6px"></div></div></div>
 
 <div class="wrap" id="app">
 <header><h1 id="title">الشافع لك ☪</h1><div class="row"><button onclick="theme()">🌓</button><button onclick="enableNotif()">🔔 الإشعارات</button><button onclick="logout()">خروج</button></div></header>
@@ -81,7 +141,7 @@ button{transition:transform .15s,background .2s,box-shadow .2s}button:hover{tran
 <div class="bottom-clock" id="clk"></div>
 <footer>Develop/AMO<span>✦ ✦ ✦</span></footer>
 </div>
-<button id="sup" onclick="sup()">💬 كلم الدعم</button>
+<button id="sup" onclick="openSupport()">💬 كلم الدعم</button>
 <audio id="au" class="hide" controls></audio>
 
 <script>
@@ -303,7 +363,7 @@ const GOV={'القاهرة':[30.04,31.24],'الجيزة':[30.01,31.21],'الإس
 
 const vault=S('offlineVault',OFFLINE_DATA);
 const all=k=>(vault[k]||[]).concat(cfg[k]||[]);
-const TABS=[['home','🏠 الرئيسية'],['quran','📖 المصحف'],['hadith','📜 الأحاديث'],['adhkar','📿 الأذكار'],['tasbih','🔢 السبحة'],['radio','📻 الإذاعة'],['duas','🤲 الأدعية'],['amal','⭐ أعمال اليوم']];
+const TABS=[['home','🏠 الرئيسية'],['quran','📖 المصحف'],['hadith','📜 الأحاديث'],['adhkar','📿 الأذكار'],['tasbih','🔢 السبحة'],['radio','📻 الإذاعة'],['duas','🤲 الأدعية'],['amal','⭐ أعمال اليوم'],['support','💬 الدعم']];
 let tab='home',gov=S('gov','القاهرة');
 
 function login(){const n=$('ln').value.trim(),p=$('lp').value.trim();if(n.length<2||!/^\+?\d{8,15}$/.test(p)){$('le').textContent='اكتب الاسم ورقم هاتف صحيح';return}W('user',{n,p});init()}
@@ -332,6 +392,32 @@ function fm(h){h=(h+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M==60){
 function hijri(){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return''}}
 function currentHijriMonth(){try{const m=parseInt(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(new Date()),10);return MONTHS_INFO[m]?m:1}catch(e){return 1}}
 
+function getPrayerCycle(nowDate=new Date()){
+  const T=times();
+  const nowSec=nowDate.getHours()*3600+nowDate.getMinutes()*60+nowDate.getSeconds();
+  const items=T.map((t,i)=>{
+    let sec=Math.round(t[2]*3600);
+    return {idx:i,name:t[0],icon:t[1],hourVal:t[2],timeStr:fm(t[2]),sec};
+  });
+  let nextIdx=items.findIndex(p=>p.sec>nowSec);
+  let nextPrayer, diffSec;
+  if(nextIdx!==-1){
+    nextPrayer=items[nextIdx];
+    diffSec=nextPrayer.sec-nowSec;
+  } else {
+    nextIdx=0;
+    nextPrayer=items[0];
+    diffSec=(24*3600-nowSec)+items[0].sec;
+  }
+  const prevIdx=(nextIdx-1+items.length)%items.length;
+  const prevPrayer=items[prevIdx];
+  const hrs=Math.floor(diffSec/3600);
+  const mins=Math.floor((diffSec%3600)/60);
+  const secs=diffSec%60;
+  const countdown=`${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+  return {items,prevPrayer,nextPrayer,countdown};
+}
+
 function sendNotif(title,body){
   if(!S('notifOn',true))return;
   if('Notification' in window && Notification.permission==='granted'){
@@ -347,11 +433,18 @@ function enableNotif(){
 }
 
 function tick(){
-  const d=new Date(),nh=d.getHours()+d.getMinutes()/60,T=times();
-  let nx=T.findIndex(t=>t[2]>nh);
+  const d=new Date();
   if($('clk'))$('clk').textContent='التوقيت الحالي: '+d.toLocaleTimeString('ar-EG');
-  if(tab==='home' && $('pts')){
-    $('pts').innerHTML=T.map((t,i)=>`<div class="pt ${i===nx?'now':''}">${t[1]} ${t[0]}<b>${fm(t[2])}</b></div>`).join('');
+  if(tab==='home'){
+    const {items,prevPrayer,nextPrayer,countdown}=getPrayerCycle(d);
+    if($('prevPName'))$('prevPName').textContent=`${prevPrayer.icon} ${prevPrayer.name}`;
+    if($('prevPTime'))$('prevPTime').textContent=prevPrayer.timeStr;
+    if($('nextPName'))$('nextPName').textContent=`${nextPrayer.icon} ${nextPrayer.name}`;
+    if($('nextPTime'))$('nextPTime').textContent=nextPrayer.timeStr;
+    if($('pCount'))$('pCount').textContent='متبقي على الأذان: '+countdown;
+    if($('pts')){
+      $('pts').innerHTML=items.map((t,i)=>`<div class="pt ${i===nextPrayer.idx?'now':(i===prevPrayer.idx?'prev':'')}">${t.icon} ${t.name}<b>${t.timeStr}</b></div>`).join('');
+    }
   }
 }
 
@@ -367,14 +460,55 @@ setInterval(()=>{
       if(S('adhanOn',true))playAdhan();
     }
   });
-},5000);
+},1000);
 
 function playAdhan(){
   const a=$('au');a.src=S('adhanUrl',cfg.adhan);a.classList.remove('hide');
   a.play().catch(()=>{if($('mediaStatus'))$('mediaStatus').textContent='تعذر تشغيل الصوت (تأكد من الاتصال بالإنترنت أو توفر الملف صوتياً)'});
 }
 function setAdhan(v){W('adhanUrl',v)}
-function sup(){window.open(cfg.support,'_blank')}
+function openSupport(){go('support')}
+
+function submitTicket(){
+  const subj=$('supSubj').value.trim(),msg=$('supMsg').value.trim();
+  if(!msg){alert('اكتب رسالتك أولاً');return}
+  const u=S('user',{n:'مستخدم',p:''});
+  const tickets=S('tickets',[]);
+  tickets.unshift({
+    id:Date.now(),
+    userName:u.n,
+    userPhone:u.p,
+    subject:subj||'استفسار عام',
+    message:msg,
+    reply:'',
+    status:'قيد المراجعة',
+    createdAt:new Date().toLocaleString('ar-EG')
+  });
+  W('tickets',tickets);
+  $('supSubj').value='';$('supMsg').value='';
+  go('support');
+}
+
+function replyTicket(id){
+  const inp=$('rep_'+id);
+  if(!inp)return;
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const tickets=S('tickets',[]);
+  const target=tickets.find(t=>t.id===id);
+  if(target){
+    target.reply=txt;
+    target.status='تم الرد';
+    W('tickets',tickets);
+    srch('21490');
+  }
+}
+
+function deleteTicket(id){
+  const tickets=S('tickets',[]).filter(t=>t.id!==id);
+  W('tickets',tickets);
+  srch('21490');
+}
 
 function srch(v){
   v=v.trim();
@@ -446,43 +580,65 @@ function monthCard(selectedMonth=currentHijriMonth()){
 }
 
 const VIEW={
-  home:()=>`
-    <div class="card">
-      <span class="badge">وضع بدون نت مفعل</span>
-      <div class="row" style="justify-content:space-between">
-        <div><b>${hijri()}</b><br>${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+  home:()=>{
+    const {prevPrayer,nextPrayer,countdown}=getPrayerCycle(new Date());
+    return `
+    <div class="card prayer-hero">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div>
+          <span class="badge">🕌 مواقيت الصلاة والتاريخ الهجري</span>
+          <div style="font-size:18px;font-weight:700;margin-top:4px">${hijri()}</div>
+          <div style="font-size:13px;color:var(--muted)">${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+        </div>
+        <div class="row">
+          المحافظة: <select onchange="gov=this.value;W('gov',gov);tick()">${Object.keys(GOV).map(g=>`<option ${g===gov?'selected':''}>${g}</option>`).join('')}</select>
+        </div>
       </div>
+
+      <div class="prayer-focus">
+        <div class="focus-box">
+          <div class="focus-label">الصلاة السابقة</div>
+          <div class="focus-name" id="prevPName">${prevPrayer.icon} ${prevPrayer.name}</div>
+          <div class="focus-time" id="prevPTime">${prevPrayer.timeStr}</div>
+        </div>
+        <div class="focus-box next-box">
+          <div class="focus-label">الصلاة القادمة</div>
+          <div class="focus-name" id="nextPName">${nextPrayer.icon} ${nextPrayer.name}</div>
+          <div class="focus-time" id="nextPTime">${nextPrayer.timeStr}</div>
+          <div class="countdown-pill" id="pCount">متبقي على الأذان: ${countdown}</div>
+        </div>
+      </div>
+
       <div class="row" style="margin:10px 0">
-        المحافظة: <select onchange="gov=this.value;W('gov',gov);tick()">${Object.keys(GOV).map(g=>`<option ${g===gov?'selected':''}>${g}</option>`).join('')}</select>
         <label><input type="checkbox" ${S('adhanOn',true)?'checked':''} onchange="W('adhanOn',this.checked)" style="width:auto"> الأذان</label>
         <label><input type="checkbox" ${S('notifOn',true)?'checked':''} onchange="W('notifOn',this.checked)" style="width:auto"> الإشعارات</label>
         <select onchange="setAdhan(this.value)"><option value="${cfg.adhan}">أذان المسجد الحرام</option>${(cfg.adhans||[]).map(a=>`<option value="${a[1]}">${a[0]}</option>`).join('')}</select>
-        <button onclick="playAdhan()">تجربة</button>
+        <button onclick="playAdhan()">تجربة الأذان</button>
       </div>
-      <div id="mediaStatus" style="font-size:12px;opacity:.8;margin-bottom:6px"></div>
+      <div id="mediaStatus" style="font-size:12px;color:var(--muted);margin-bottom:6px"></div>
       <div class="grid" id="pts"></div>
     </div>
 
     <div class="cards-grid">
       <div class="card">
         <span class="badge">حديث اليوم</span>
-        <div>${all('hadith')[new Date().getDate()%all('hadith').length][0]}</div>
-        <small style="opacity:.75;display:block;margin-top:6px">${all('hadith')[new Date().getDate()%all('hadith').length][1]||''}</small>
+        <div class="subcard">${all('hadith')[new Date().getDate()%all('hadith').length][0]}</div>
+        <small style="color:var(--muted);display:block;margin-top:6px">${all('hadith')[new Date().getDate()%all('hadith').length][1]||''}</small>
       </div>
       <div class="card">
         <span class="badge">ذكر اليوم</span>
-        <div>${all('adhkar')[new Date().getDate()%all('adhkar').length][0]}</div>
-        <small style="opacity:.75;display:block;margin-top:6px">${all('adhkar')[new Date().getDate()%all('adhkar').length][1]||''}</small>
+        <div class="subcard">${all('adhkar')[new Date().getDate()%all('adhkar').length][0]}</div>
+        <small style="color:var(--muted);display:block;margin-top:6px">${all('adhkar')[new Date().getDate()%all('adhkar').length][1]||''}</small>
       </div>
       <div class="card">
         <span class="badge">دعاء اليوم</span>
-        <div>${all('duas')[new Date().getDate()%all('duas').length][0]}</div>
-        <small style="opacity:.75;display:block;margin-top:6px">${all('duas')[new Date().getDate()%all('duas').length][1]||''}</small>
+        <div class="subcard">${all('duas')[new Date().getDate()%all('duas').length][0]}</div>
+        <small style="color:var(--muted);display:block;margin-top:6px">${all('duas')[new Date().getDate()%all('duas').length][1]||''}</small>
       </div>
     </div>
 
     ${monthCard()}
-  `,
+  `},
   quran:()=>`<div class="card"><div class="row">القارئ: <select id="rc">${REC.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select><b id="now"></b></div><div class="grid" style="margin-top:10px">${SUR.map((s,i)=>`<button onclick="playS(${i})">${i+1}. ${s}</button>`).join('')}</div></div>`,
   hadith:()=>lst('hadith'),
   adhkar:()=>lst('adhkar'),
@@ -506,7 +662,7 @@ const VIEW={
         <button onclick="cnt=0;W('cnt',0);$('tc').textContent=0;updateGoal()">تصفير</button>
       </div>
       <div class="tas" id="ts" onclick="tap()"><span id="tc">${cnt}</span></div>
-      <div id="gInfo" style="font-size:13px;opacity:.85">الذكر: ${dhikrLabel} · الهدف: ${goal} · الدورات المكتملة: ${Math.floor(cnt/goal)}</div>
+      <div id="gInfo" style="font-size:13px;color:var(--muted)">الذكر: ${dhikrLabel} · الهدف: ${goal} · الدورات المكتملة: ${Math.floor(cnt/goal)}</div>
       <small>اضغط للتسبيح</small>
     </div>`,
   radio:()=>`
@@ -516,10 +672,41 @@ const VIEW={
         <button class="p" onclick="playRadio('https://stream.radiojar.com/8s5u5tpdtwzuv','إذاعة القرآن الكريم - القاهرة')">إذاعة القرآن الكريم - القاهرة</button>
         <button onclick="playRadio('https://qurango.net/radio/tarateel','إذاعة تراتيل')">تراتيل</button>
       </div>
-      <div id="rStatus" style="margin-top:10px;font-size:13px;opacity:.85">اختر إذاعة للبدء</div>
+      <div id="rStatus" style="margin-top:10px;font-size:13px;color:var(--muted)">اختر إذاعة للبدء</div>
     </div>`,
   amal:()=>`<div class="card"><h3>⭐ أعمال اليوم</h3><div class="row"><a href="https://www.youtube.com/results?search_query=امجد+سمير+قصص+الأنبياء" target="_blank"><button class="p">🎬 فيديوهات أمجد سمير</button></a><a href="https://www.youtube.com/results?search_query=قصص+الأنبياء" target="_blank"><button class="p">📚 قصص الأنبياء</button></a></div>${(cfg.videos||[]).map(v=>`<div class="item"><a href="${v[1]}" target="_blank">▶ ${v[0]}</a></div>`).join('')}</div>`,
-  admin:()=>`
+  support:()=>{
+    const tickets=S('tickets',[]);
+    return `
+    <div class="card">
+      <h3>💬 كلم الدعم الفني</h3>
+      <div class="row" style="margin:8px 0">
+        <input id="supSubj" placeholder="موضوع الرسالة (مثال: اقتراح، الأذان، ملاحظة)" style="flex:1">
+      </div>
+      <textarea id="supMsg" rows="3" placeholder="اكتب رسالتك هنا وسنقوم بالرد عليها من لوحة التحكم..." style="width:100%"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="p" onclick="submitTicket()">إرسال للدعم</button>
+        ${cfg.support && cfg.support!=='https://wa.me/'?`<a href="${cfg.support}" target="_blank"><button>رابط خارجي</button></a>`:''}
+      </div>
+    </div>
+    <div class="card">
+      <h3>📩 رسائلي وردود الإدارة (${tickets.length})</h3>
+      ${tickets.length?tickets.map(t=>`
+        <div class="subcard">
+          <div class="row" style="justify-content:space-between">
+            <b>${t.subject}</b>
+            <span class="badge">${t.status}</span>
+          </div>
+          <div style="margin-top:6px">${t.message}</div>
+          <small style="color:var(--muted);display:block;margin-top:4px">${t.createdAt}</small>
+          ${t.reply?`<div class="item" style="margin-top:8px"><b>رد الإدارة:</b> ${t.reply}</div>`:''}
+        </div>
+      `).join(''):'<div class="subcard">لا توجد رسائل دعم مرسلة بعد</div>'}
+    </div>`;
+  },
+  admin:()=>{
+    const tickets=S('tickets',[]);
+    return `
     <div class="card">
       <h3>🛠 لوحة التحكم</h3>
       <div class="row">اسم الموقع: <input id="a_n" value="${cfg.name}"><button class="p" onclick="sv('name',$('a_n').value)">حفظ</button></div>
@@ -529,7 +716,27 @@ const VIEW={
       <div class="row">مؤذن جديد: <input id="a_an" placeholder="الاسم"><input id="a_au" placeholder="رابط mp3" style="flex:1"><button class="p" onclick="aa()">إضافة</button></div>
       <p><small>الأحاديث: ${all('hadith').length} · الأذكار: ${all('adhkar').length} · الأدعية: ${all('duas').length}</small></p>
       <button onclick="W('cfg',{});location.reload()">إعادة الضبط</button>
-    </div>`
+    </div>
+
+    <div class="card">
+      <h3>💬 إدارة رسائل الدعم الفني (${tickets.length})</h3>
+      ${tickets.length?tickets.map(t=>`
+        <div class="subcard">
+          <div class="row" style="justify-content:space-between">
+            <b>${t.subject} — ${t.userName} (${t.userPhone})</b>
+            <span class="badge">${t.status}</span>
+          </div>
+          <div style="margin:6px 0">${t.message}</div>
+          <small style="color:var(--muted)">${t.createdAt}</small>
+          <div class="row" style="margin-top:8px">
+            <input id="rep_${t.id}" value="${t.reply||''}" placeholder="اكتب رد الإدارة هنا..." style="flex:1">
+            <button class="p" onclick="replyTicket(${t.id})">حفظ الرد</button>
+            <button onclick="deleteTicket(${t.id})">حذف</button>
+          </div>
+        </div>
+      `).join(''):'<div class="subcard">لا توجد رسائل دعم واردة حالياً</div>'}
+    </div>`;
+  }
 };
 
 function sv(k,v){cfg[k]=v;W('cfg',cfg);init()}
