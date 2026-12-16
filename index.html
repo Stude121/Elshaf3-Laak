@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>الشافع لك</title>
-<meta name="claude:search" content="موقع إسلامي عربي اسمه الشافع لك: مواقيت الصلاة بالتاريخ الهجري لمحافظات مصر، المصحف بأصوات القراء، أحاديث وأذكار وأدعية، سبحة إلكترونية، إذاعة القرآن، وضع داكن ورمضاني وفاتح دافئ، ولوحة تحكم ودعم فني داخلي.">
+<meta name="claude:search" content="موقع إسلامي عربي اسمه الشافع لك: مواقيت الصلاة بالتاريخ الهجري لمحافظات مصر، المصحف بأصوات القراء، أحاديث وأذكار وأدعية، سبحة إلكترونية، إذاعة القرآن، وضع داكن ورمضاني وفاتح دافئ، لوحة تحكم، دعم فني داخلي، وروبوت عامر.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{
@@ -106,6 +106,8 @@ footer span{display:block;font-size:12px;letter-spacing:6px;opacity:.75;color:va
 .hide{display:none!important}
 audio{width:100%;margin-top:8px}
 .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--item-bg);color:var(--ac);border:1px solid var(--item-bd);margin-bottom:6px;font-weight:600}
+.amer-header{display:flex;align-items:center;gap:12px;background:var(--item-bg);border:1px solid var(--item-bd);border-radius:16px;padding:10px 12px}
+.amer-avatar{width:68px;height:78px;flex-shrink:0}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% center}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--ac)88}70%{box-shadow:0 0 0 12px #0000}100%{box-shadow:0 0 0 0 #0000}}
@@ -148,6 +150,22 @@ audio{width:100%;margin-top:8px}
 const $=id=>document.getElementById(id);
 const S=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const AMER_AVATAR_SVG = `
+<svg class="amer-avatar" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="60" cy="134" rx="34" ry="5" fill="#00000022"/>
+  <path d="M24 132C24 98 38 82 60 82C82 82 96 98 96 132H24Z" fill="#f7f2ea" stroke="#9c6644" stroke-width="2.5"/>
+  <path d="M52 82L60 98L68 82" stroke="#9c6644" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="98" x2="60" y2="128" stroke="#c68b59" stroke-width="2" stroke-dasharray="3 3"/>
+  <circle cx="60" cy="60" r="19" fill="#f0c8a0" stroke="#7f5539" stroke-width="2"/>
+  <circle cx="53" cy="58" r="2.2" fill="#2f2219"/>
+  <circle cx="67" cy="58" r="2.2" fill="#2f2219"/>
+  <path d="M55 67C57.5 70 62.5 70 65 67" stroke="#7f5539" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M43 62C43 75 50 81 60 81C70 81 77 75 77 62C74 71 68 76 60 76C52 76 46 71 43 62Z" fill="#5c4033"/>
+  <path d="M36 44C36 28 47 18 60 18C73 18 84 28 84 44C76 47 44 47 36 44Z" fill="#ffffff" stroke="#b08968" stroke-width="2"/>
+  <path d="M34 40C42 33 52 31 60 31C68 31 78 33 86 40C84 48 36 48 34 40Z" fill="#ede0d4" stroke="#9c6644" stroke-width="2"/>
+  <path d="M40 36C48 41 72 41 80 36" stroke="#c68b59" stroke-width="2.2" stroke-linecap="round"/>
+</svg>`;
 
 const OFFLINE_DATA = {
   hadith: [
@@ -363,8 +381,9 @@ const GOV={'القاهرة':[30.04,31.24],'الجيزة':[30.01,31.21],'الإس
 
 const vault=S('offlineVault',OFFLINE_DATA);
 const all=k=>(vault[k]||[]).concat(cfg[k]||[]);
-const TABS=[['home','🏠 الرئيسية'],['quran','📖 المصحف'],['hadith','📜 الأحاديث'],['adhkar','📿 الأذكار'],['tasbih','🔢 السبحة'],['radio','📻 الإذاعة'],['duas','🤲 الأدعية'],['amal','⭐ أعمال اليوم'],['support','💬 الدعم']];
+const TABS=[['home','🏠 الرئيسية'],['amer','🤖 عامر'],['quran','📖 المصحف'],['hadith','📜 الأحاديث'],['adhkar','📿 الأذكار'],['tasbih','🔢 السبحة'],['radio','📻 الإذاعة'],['duas','🤲 الأدعية'],['amal','⭐ أعمال اليوم'],['support','💬 الدعم']];
 let tab='home',gov=S('gov','القاهرة');
+let amerChat=S('amerChat',[{from:'amer',text:'أهلاً بك يا عمر! أنا «عامر» بعمّتي وجلابيتي في خدمة الشافع لك. اسألني عن أي حديث أو ذكر أو دعاء أو مواقيت الصلاة أو شهر هجري أو أي سؤال يخطر في بالك.'}]);
 
 function login(){const n=$('ln').value.trim(),p=$('lp').value.trim();if(n.length<2||!/^\+?\d{8,15}$/.test(p)){$('le').textContent='اكتب الاسم ورقم هاتف صحيح';return}W('user',{n,p});init()}
 function logout(){W('user',null);location.reload()}
@@ -395,27 +414,17 @@ function currentHijriMonth(){try{const m=parseInt(new Intl.DateTimeFormat('en-u-
 function getPrayerCycle(nowDate=new Date()){
   const T=times();
   const nowSec=nowDate.getHours()*3600+nowDate.getMinutes()*60+nowDate.getSeconds();
-  const items=T.map((t,i)=>{
-    let sec=Math.round(t[2]*3600);
-    return {idx:i,name:t[0],icon:t[1],hourVal:t[2],timeStr:fm(t[2]),sec};
-  });
+  const items=T.map((t,i)=>({idx:i,name:t[0],icon:t[1],hourVal:t[2],timeStr:fm(t[2]),sec:Math.round(t[2]*3600)}));
   let nextIdx=items.findIndex(p=>p.sec>nowSec);
   let nextPrayer, diffSec;
-  if(nextIdx!==-1){
-    nextPrayer=items[nextIdx];
-    diffSec=nextPrayer.sec-nowSec;
-  } else {
-    nextIdx=0;
-    nextPrayer=items[0];
-    diffSec=(24*3600-nowSec)+items[0].sec;
-  }
+  if(nextIdx!==-1){nextPrayer=items[nextIdx];diffSec=nextPrayer.sec-nowSec}
+  else{nextIdx=0;nextPrayer=items[0];diffSec=(24*3600-nowSec)+items[0].sec}
   const prevIdx=(nextIdx-1+items.length)%items.length;
   const prevPrayer=items[prevIdx];
   const hrs=Math.floor(diffSec/3600);
   const mins=Math.floor((diffSec%3600)/60);
   const secs=diffSec%60;
-  const countdown=`${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
-  return {items,prevPrayer,nextPrayer,countdown};
+  return {items,prevPrayer,nextPrayer,countdown:`${pad(hrs)}:${pad(mins)}:${pad(secs)}`};
 }
 
 function sendNotif(title,body){
@@ -474,40 +483,69 @@ function submitTicket(){
   if(!msg){alert('اكتب رسالتك أولاً');return}
   const u=S('user',{n:'مستخدم',p:''});
   const tickets=S('tickets',[]);
-  tickets.unshift({
-    id:Date.now(),
-    userName:u.n,
-    userPhone:u.p,
-    subject:subj||'استفسار عام',
-    message:msg,
-    reply:'',
-    status:'قيد المراجعة',
-    createdAt:new Date().toLocaleString('ar-EG')
-  });
-  W('tickets',tickets);
-  $('supSubj').value='';$('supMsg').value='';
-  go('support');
+  tickets.unshift({id:Date.now(),userName:u.n,userPhone:u.p,subject:subj||'استفسار عام',message:msg,reply:'',status:'قيد المراجعة',createdAt:new Date().toLocaleString('ar-EG')});
+  W('tickets',tickets);$('supSubj').value='';$('supMsg').value='';go('support');
 }
-
 function replyTicket(id){
-  const inp=$('rep_'+id);
-  if(!inp)return;
-  const txt=inp.value.trim();
-  if(!txt)return;
-  const tickets=S('tickets',[]);
-  const target=tickets.find(t=>t.id===id);
-  if(target){
-    target.reply=txt;
-    target.status='تم الرد';
-    W('tickets',tickets);
-    srch('21490');
+  const inp=$('rep_'+id);if(!inp)return;const txt=inp.value.trim();if(!txt)return;
+  const tickets=S('tickets',[]);const target=tickets.find(t=>t.id===id);
+  if(target){target.reply=txt;target.status='تم الرد';W('tickets',tickets);srch('21490')}
+}
+function deleteTicket(id){W('tickets',S('tickets',[]).filter(t=>t.id!==id));srch('21490')}
+
+function answerAnyQuestion(q){
+  const clean=q.trim();
+  if(clean.includes('صلاة')||clean.includes('أذان')||clean.includes('مواقيت')||clean.includes('القادمة')||clean.includes('السابقة')){
+    const {prevPrayer,nextPrayer,countdown}=getPrayerCycle(new Date());
+    return `🕌 في ${gov} بتاريخ ${hijri()}:\n• الصلاة السابقة: ${prevPrayer.name} (${prevPrayer.timeStr})\n• الصلاة القادمة: ${nextPrayer.name} (${nextPrayer.timeStr})\n• المتبقي على الأذان: ${countdown}`;
   }
+  if(clean.includes('تاريخ')||clean.includes('هجري')||clean.includes('ميلادي')||clean.includes('اليوم')){
+    return `📅 اليوم هجرياً: ${hijri()}\nوميلادياً: ${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
+  }
+  const matchedMonth=Object.values(MONTHS_INFO).find(m=>clean.includes(m.name));
+  if(clean.includes('شهر')||matchedMonth){
+    const mInfo=matchedMonth||MONTHS_INFO[currentHijriMonth()];
+    return `🗓️ شهر ${mInfo.name}:\n${mInfo.virtue}\n\nأفكار عملية: ${mInfo.ideas.join(' • ')}`;
+  }
+  const hits=[];
+  ['hadith','adhkar','duas'].forEach(cat=>{
+    all(cat).forEach(item=>{
+      if(item[0].includes(clean)||(item[1]||'').includes(clean)){
+        hits.push(`• ${item[0]} (${item[1]||''})`);
+      }
+    });
+  });
+  if(hits.length){
+    return `إليك ما وجدته بخصوص «${clean}»:\n\n`+hits.slice(0,3).join('\n\n');
+  }
+  const words=clean.split(/\s+/).filter(w=>w.length>=2);
+  const partial=[];
+  ['hadith','adhkar','duas'].forEach(cat=>{
+    all(cat).forEach(item=>{
+      if(words.some(w=>item[0].includes(w))){
+        partial.push(`• ${item[0]} (${item[1]||''})`);
+      }
+    });
+  });
+  if(partial.length){
+    return `بناءً على سؤالك «${clean}» وجدت لك أقرب الفوائد والمأثورات:\n\n`+partial.slice(0,2).join('\n\n');
+  }
+  return `يا أهلاً بك في سؤال «${clean}»!\nبصفتي «عامر» أجاوبك من قاعدة البيانات المحلية داخل الشافع لك حتى بدون نت:\n• لو سؤالك عن ذكر أو حديث أو دعاء أو شهر هجري أو مواقيت الصلاة، هجيبك بالتفصيل.\n• ولو سؤالك عام أو حياتي أو تقني، أنصحك بصياغة الفكرة بوضوح أو توجيهها لقسم «الدعم» لو محتاج متابعة خاصة أو إضافة ميزة جديدة في التطبيق.`;
 }
 
-function deleteTicket(id){
-  const tickets=S('tickets',[]).filter(t=>t.id!==id);
-  W('tickets',tickets);
-  srch('21490');
+function replyAmer(questionText){
+  const q=(questionText||($('amerInput')?$('amerInput').value:'')||'').trim();
+  if(!q)return;
+  amerChat.push({from:'user',text:q});
+  const ans=answerAnyQuestion(q);
+  amerChat.push({from:'amer',text:ans});
+  W('amerChat',amerChat);
+  if($('amerInput'))$('amerInput').value='';
+  go('amer');
+}
+function clearAmerChat(){
+  amerChat=[{from:'amer',text:'تم مسح المحادثة. أنا عامر جاهز لأي سؤال تسأله!'}];
+  W('amerChat',amerChat);go('amer');
 }
 
 function srch(v){
@@ -523,15 +561,13 @@ function srch(v){
 function lst(k){
   const titles={hadith:'📜 الأحاديث الشريفة',adhkar:'📿 الأذكار',duas:'🤲 الأدعية'};
   return`<div class="card"><h3>${titles[k]} (${all(k).length})</h3><div class="cards-grid">`+
-    all(k).map(x=>`<div class="subcard"><div>${x[0]}</div><small style="opacity:.75;display:block;margin-top:6px">${x[1]||''}</small></div>`).join('')+
+    all(k).map(x=>`<div class="subcard"><div>${x[0]}</div><small style="color:var(--muted);display:block;margin-top:6px">${x[1]||''}</small></div>`).join('')+
     `</div></div>`;
 }
 
 let cnt=S('cnt',0),goal=S('goal',33),dhikrLabel=S('dhikrLabel','سبحان الله');
 function tap(){cnt++;W('cnt',cnt);$('tc').textContent=cnt;updateGoal();if(navigator.vibrate)navigator.vibrate(15)}
-function updateGoal(){
-  if($('gInfo'))$('gInfo').textContent=`الذكر: ${dhikrLabel} · الهدف: ${goal} · الدورات المكتملة: ${Math.floor(cnt/goal)}`;
-}
+function updateGoal(){if($('gInfo'))$('gInfo').textContent=`الذكر: ${dhikrLabel} · الهدف: ${goal} · الدورات المكتملة: ${Math.floor(cnt/goal)}`}
 function setDhikr(v){dhikrLabel=v;W('dhikrLabel',v);updateGoal()}
 function setGoal(v){goal=Number(v)||33;W('goal',goal);updateGoal()}
 
@@ -639,6 +675,35 @@ const VIEW={
 
     ${monthCard()}
   `},
+  amer:()=>`
+    <div class="card">
+      <div class="amer-header">
+        ${AMER_AVATAR_SVG}
+        <div style="flex:1">
+          <h3 style="margin:0">الشيخ / الروبوت عامر</h3>
+          <small style="color:var(--muted)">بالعمّة والجلابية — يجيب عن أي سؤال تسأله حتى بدون نت</small>
+        </div>
+        <button onclick="clearAmerChat()">مسح</button>
+      </div>
+      <div class="row" style="margin:10px 0">
+        <button onclick="replyAmer('الصلاة القادمة')">🕌 الصلاة القادمة</button>
+        <button onclick="replyAmer('فضل رمضان')">🌙 فضل رمضان</button>
+        <button onclick="replyAmer('الاستغفار')">📿 الاستغفار</button>
+        <button onclick="replyAmer('الكرب')">🤲 دعاء الكرب</button>
+      </div>
+      <div style="max-height:380px;overflow-y:auto;padding:4px 0">
+        ${amerChat.map(m=>`
+          <div class="subcard" style="white-space:pre-line;${m.from==='amer'?'border-right:4px solid var(--ac)':'border-right:4px solid var(--ac2)'}">
+            <b>${m.from==='amer'?'عمّة وجلابية • عامر':'👤 أنت'}:</b>
+            <div style="margin-top:4px">${m.text}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input id="amerInput" placeholder="اسأل عامر أي سؤال..." style="flex:1" onkeydown="if(event.key==='Enter')replyAmer()">
+        <button class="p" onclick="replyAmer()">إرسال</button>
+      </div>
+    </div>`,
   quran:()=>`<div class="card"><div class="row">القارئ: <select id="rc">${REC.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select><b id="now"></b></div><div class="grid" style="margin-top:10px">${SUR.map((s,i)=>`<button onclick="playS(${i})">${i+1}. ${s}</button>`).join('')}</div></div>`,
   hadith:()=>lst('hadith'),
   adhkar:()=>lst('adhkar'),
