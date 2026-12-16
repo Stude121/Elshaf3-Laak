@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>الشافع لك</title>
-<meta name="claude:search" content="موقع إسلامي عربي اسمه الشافع لك: مواقيت الصلاة بالتاريخ الهجري لمحافظات مصر، المصحف بأصوات القراء، أحاديث وأذكار وأدعية، سبحة إلكترونية، إذاعة القرآن، وضع داكن ورمضاني وفاتح دافئ، لوحة تحكم، دعم فني داخلي، وروبوت عامر.">
+<meta name="claude:search" content="موقع إسلامي عربي اسمه الشافع لك: مواقيت الصلاة بالتاريخ الهجري لمحافظات مصر، المصحف بأصوات القراء، أحاديث وأذكار وأدعية، سبحة إلكترونية، إذاعة القرآن، وضع داكن ورمضاني وفاتح دافئ، لوحة تحكم، دعم فني داخلي، والشيخ عامر.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{
@@ -100,14 +100,55 @@ nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .tas.b2{border-radius:30px;border-style:double}
 .tas.b3{border-radius:12px;font-family:monospace;background:#1b130e;color:#f3c68f;border-color:var(--ac2)}
 .bottom-clock{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 4px;padding:6px;border-top:1px dashed var(--bd)}
-footer{text-align:center;margin:18px 0 72px;font-size:28px;letter-spacing:3px;color:var(--ac2);font-family:Georgia,serif;font-style:italic;text-shadow:0 0 8px var(--ac2)66;animation:glow 3s ease-in-out infinite alternate}
+footer{text-align:center;margin:18px 0 88px;font-size:28px;letter-spacing:3px;color:var(--ac2);font-family:Georgia,serif;font-style:italic;text-shadow:0 0 8px var(--ac2)66;animation:glow 3s ease-in-out infinite alternate}
 footer span{display:block;font-size:12px;letter-spacing:6px;opacity:.75;color:var(--muted)}
 #sup{position:fixed;bottom:14px;left:14px;border-radius:30px;background:var(--ac);color:#fff;border:0;padding:12px 16px;z-index:5;box-shadow:0 6px 18px var(--ac)55;animation:pulse 2.4s infinite}
+
+#amerFab{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  background:transparent;
+  border:0;
+  padding:0;
+  box-shadow:none;
+  animation:amerFloat 2.6s ease-in-out infinite;
+}
+#amerFab:hover{transform:translateY(-4px) scale(1.03);box-shadow:none}
+.amer-badge-top{
+  background:linear-gradient(135deg,var(--ac),var(--ac2));
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  padding:3px 9px;
+  border-radius:999px;
+  box-shadow:0 4px 12px #00000028;
+  white-space:nowrap;
+}
+.amer-fab-circle{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:var(--card);
+  border:2px solid var(--ac);
+  box-shadow:0 8px 20px var(--ac)44;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
 .hide{display:none!important}
 audio{width:100%;margin-top:8px}
 .badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--item-bg);color:var(--ac);border:1px solid var(--item-bd);margin-bottom:6px;font-weight:600}
 .amer-header{display:flex;align-items:center;gap:12px;background:var(--item-bg);border:1px solid var(--item-bd);border-radius:16px;padding:10px 12px}
 .amer-avatar{width:68px;height:78px;flex-shrink:0}
+@keyframes amerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% center}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--ac)88}70%{box-shadow:0 0 0 12px #0000}100%{box-shadow:0 0 0 0 #0000}}
@@ -143,6 +184,24 @@ audio{width:100%;margin-top:8px}
 <div class="bottom-clock" id="clk"></div>
 <footer>Develop/AMO<span>✦ ✦ ✦</span></footer>
 </div>
+
+<button id="amerFab" onclick="go('amer')" title="الشيخ عامر">
+  <span class="amer-badge-top">الشيخ عامر</span>
+  <span class="amer-fab-circle">
+    <svg viewBox="0 0 120 120" width="54" height="54" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M26 116C26 88 39 74 60 74C81 74 94 88 94 116H26Z" fill="#f7f2ea" stroke="#9c6644" stroke-width="3"/>
+      <path d="M52 74L60 89L68 74" stroke="#9c6644" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="54" r="18" fill="#f0c8a0" stroke="#7f5539" stroke-width="2.2"/>
+      <circle cx="53" cy="52" r="2.2" fill="#2f2219"/>
+      <circle cx="67" cy="52" r="2.2" fill="#2f2219"/>
+      <path d="M55 61C57.5 64 62.5 64 65 61" stroke="#7f5539" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M43 56C43 69 50 75 60 75C70 75 77 69 77 56C74 65 68 70 60 70C52 70 46 65 43 56Z" fill="#5c4033"/>
+      <path d="M36 38C36 22 47 12 60 12C73 12 84 22 84 38C76 41 44 41 36 38Z" fill="#ffffff" stroke="#b08968" stroke-width="2.2"/>
+      <path d="M34 34C42 27 52 25 60 25C68 25 78 27 86 34C84 42 36 42 34 34Z" fill="#ede0d4" stroke="#9c6644" stroke-width="2.2"/>
+    </svg>
+  </span>
+</button>
+
 <button id="sup" onclick="openSupport()">💬 كلم الدعم</button>
 <audio id="au" class="hide" controls></audio>
 
@@ -381,9 +440,9 @@ const GOV={'القاهرة':[30.04,31.24],'الجيزة':[30.01,31.21],'الإس
 
 const vault=S('offlineVault',OFFLINE_DATA);
 const all=k=>(vault[k]||[]).concat(cfg[k]||[]);
-const TABS=[['home','🏠 الرئيسية'],['amer','🤖 عامر'],['quran','📖 المصحف'],['hadith','📜 الأحاديث'],['adhkar','📿 الأذكار'],['tasbih','🔢 السبحة'],['radio','📻 الإذاعة'],['duas','🤲 الأدعية'],['amal','⭐ أعمال اليوم'],['support','💬 الدعم']];
+const TABS=[['home','🏠 الرئيسية'],['amer','👳‍♂️ الشيخ عامر'],['quran','📖 المصحف'],['hadith','📜 الأحاديث'],['adhkar','📿 الأذكار'],['tasbih','🔢 السبحة'],['radio','📻 الإذاعة'],['duas','🤲 الأدعية'],['amal','⭐ أعمال اليوم'],['support','💬 الدعم']];
 let tab='home',gov=S('gov','القاهرة');
-let amerChat=S('amerChat',[{from:'amer',text:'أهلاً بك يا عمر! أنا «عامر» بعمّتي وجلابيتي في خدمة الشافع لك. اسألني عن أي حديث أو ذكر أو دعاء أو مواقيت الصلاة أو شهر هجري أو أي سؤال يخطر في بالك.'}]);
+let amerChat=S('amerChat',[{from:'amer',text:'أهلاً بك يا عمر! أنا «الشيخ عامر» بعمّتي وجلابيتي في خدمة الشافع لك. اسألني عن أي سؤال ديني أو حديث أو ذكر أو دعاء أو مواقيت الصلاة أو شهر هجري.'}]);
 
 function login(){const n=$('ln').value.trim(),p=$('lp').value.trim();if(n.length<2||!/^\+?\d{8,15}$/.test(p)){$('le').textContent='اكتب الاسم ورقم هاتف صحيح';return}W('user',{n,p});init()}
 function logout(){W('user',null);location.reload()}
@@ -495,22 +554,75 @@ function deleteTicket(id){W('tickets',S('tickets',[]).filter(t=>t.id!==id));srch
 
 function answerAnyQuestion(q){
   const clean=q.trim();
-  if(clean.includes('صلاة')||clean.includes('أذان')||clean.includes('مواقيت')||clean.includes('القادمة')||clean.includes('السابقة')){
+  const norm=clean.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+
+  if(norm.includes('صلاه')||norm.includes('اذان')||norm.includes('مواقيت')||norm.includes('القادمه')||norm.includes('السابقه')){
     const {prevPrayer,nextPrayer,countdown}=getPrayerCycle(new Date());
-    return `🕌 في ${gov} بتاريخ ${hijri()}:\n• الصلاة السابقة: ${prevPrayer.name} (${prevPrayer.timeStr})\n• الصلاة القادمة: ${nextPrayer.name} (${nextPrayer.timeStr})\n• المتبقي على الأذان: ${countdown}`;
+    return `🕌 في ${gov} بتاريخ ${hijri()}:\n• الصلاة السابقة: ${prevPrayer.name} (${prevPrayer.timeStr})\n• الصلاة القادمة: ${nextPrayer.name} (${nextPrayer.timeStr})\n• المتبقي على الأذان: ${countdown}\n\n💡 المحافظة على الصلوات الخمس في أوقاتها من أحب الأعمال إلى الله، وتكفّر ما بينها إذا اجتنبت الكبائر.`;
   }
-  if(clean.includes('تاريخ')||clean.includes('هجري')||clean.includes('ميلادي')||clean.includes('اليوم')){
-    return `📅 اليوم هجرياً: ${hijri()}\nوميلادياً: ${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
+
+  if(norm.includes('تاريخ')||norm.includes('هجري')||norm.includes('ميلادي')){
+    return `📅 التاريخ الهجري اليوم: ${hijri()}\nوالميلادي: ${new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}`;
   }
-  const matchedMonth=Object.values(MONTHS_INFO).find(m=>clean.includes(m.name));
-  if(clean.includes('شهر')||matchedMonth){
+
+  const matchedMonth=Object.values(MONTHS_INFO).find(m=>norm.includes(m.name.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')));
+  if(norm.includes('شهر')||matchedMonth){
     const mInfo=matchedMonth||MONTHS_INFO[currentHijriMonth()];
     return `🗓️ شهر ${mInfo.name}:\n${mInfo.virtue}\n\nأفكار عملية: ${mInfo.ideas.join(' • ')}`;
   }
+
+  const religiousTopics=[
+    {
+      keys:['اركان الاسلام','الاسلام','شهاده','زكاه','حج'],
+      reply:`☪️ أركان الإسلام خمسة:\n1- شهادة أن لا إله إلا الله وأن محمداً رسول الله.\n2- إقام الصلاة.\n3- إيتاء الزكاة.\n4- صوم رمضان.\n5- حج البيت لمن استطاع إليه سبيلاً.`
+    },
+    {
+      keys:['اركان الايمان','الايمان','قدر','ملائكه','رسل','اليوم الاخر'],
+      reply:`✨ أركان الإيمان الستة:\n1- أن تؤمن بالله.\n2- وملائكته.\n3- وكتبه.\n4- ورسله.\n5- واليوم الآخر.\n6- والقدر خيره وشره.`
+    },
+    {
+      keys:['وضوء','طهاره','غسل'],
+      reply:`💧 من هدي النبي ﷺ في الوضوء:\n• تبدأ بالنية والبسملة.\n• تغسل الكفين، ثم المضمضة والاستنشاق، ثم غسل الوجه، ثم اليدين إلى المرفقين، ثم مسح الرأس والأذنين، ثم غسل الرجلين إلى الكعبين.\n• وبعد الفراغ تقول: "أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله، اللهم اجعلني من التوابين واجعلني من المتطهرين".`
+    },
+    {
+      keys:['توبه','استغفار','ذنب','معصيه','غفران'],
+      reply:`🤲 شروط التوبة النصوح:\n1- الإقلاع عن الذنب فوراً.\n2- الندم على ما فات.\n3- العزم على عدم العودة إليه.\n4- رد الحقوق إلى أهلها إن تعلّق الذنب بحق آدمي.\n• ومن سيد الاستغفار: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك..."`
+    },
+    {
+      keys:['صبر','هم','حزن','كرب','بلاء','ضيق'],
+      reply:`🌿 عند الهم والكرب والابتلاء:\n• يُستحب الدعاء المأثور: "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السموات ورب الأرض ورب العرش الكريم".\n• وتذكر قوله ﷺ: "عجباً لأمر المؤمن إن أمره كله له خير... إن أصابته سراء شكر فكان خيراً له، وإن أصابته ضراء صبر فكان خيراً له".`
+    },
+    {
+      keys:['قران','تلاوه','حفظ','سوره'],
+      reply:`📖 فضل القرآن:\n• قال ﷺ: "خيركم من تعلم القرآن وعلمه".\n• ويُستحب تعاهد القرآن يومياً ولو بورد ثابت مع التدبر والعمل بما فيه.`
+    },
+    {
+      keys:['والدين','الوالدين','امي','ابي','بر','رحم'],
+      reply:`❤️ بر الوالدين وصلة الرحم من أعظم القربات إلى الله، ومن قال ﷺ: "لا يدخل الجنة قاطع رحم"، وبر الوالدين سبب للبركة وسعة الرزق ورضا الرب.`
+    },
+    {
+      keys:['جنه','نار','اخره','حساب'],
+      reply:`🕌 العمل الصالح والإخلاص لله هما طريق الجنة برحمة الله أولاً، ومن مأثور الدعاء: "اللهم إني أسألك الفردوس الأعلى وما قرب إليها من قول أو عمل، وأعوذ بك من النار وما قرب إليها من قول أو عمل".`
+    }
+  ];
+
+  const foundTopic=religiousTopics.find(t=>t.keys.some(k=>norm.includes(k)));
+  if(foundTopic){
+    const extraHits=[];
+    ['hadith','duas','adhkar'].forEach(cat=>{
+      all(cat).forEach(item=>{
+        if(foundTopic.keys.some(k=>item[0].includes(k.slice(0,4)))){
+          extraHits.push(`• ${item[0]} (${item[1]||''})`);
+        }
+      });
+    });
+    return foundTopic.reply+(extraHits.length?`\n\n📌 من المأثورات المرتبطة:\n${extraHits[0]}`:'');
+  }
+
   const hits=[];
   ['hadith','adhkar','duas'].forEach(cat=>{
     all(cat).forEach(item=>{
-      if(item[0].includes(clean)||(item[1]||'').includes(clean)){
+      if(item[0].includes(clean)||(item[1]||'').includes(clean)||item[0].includes(norm)||(item[1]||'').includes(norm)){
         hits.push(`• ${item[0]} (${item[1]||''})`);
       }
     });
@@ -518,7 +630,8 @@ function answerAnyQuestion(q){
   if(hits.length){
     return `إليك ما وجدته بخصوص «${clean}»:\n\n`+hits.slice(0,3).join('\n\n');
   }
-  const words=clean.split(/\s+/).filter(w=>w.length>=2);
+
+  const words=norm.split(/\s+/).filter(w=>w.length>=2);
   const partial=[];
   ['hadith','adhkar','duas'].forEach(cat=>{
     all(cat).forEach(item=>{
@@ -528,9 +641,10 @@ function answerAnyQuestion(q){
     });
   });
   if(partial.length){
-    return `بناءً على سؤالك «${clean}» وجدت لك أقرب الفوائد والمأثورات:\n\n`+partial.slice(0,2).join('\n\n');
+    return `بخصوص سؤالك «${clean}»، هذه أقرب النصوص الشرعية والمأثورات:\n\n`+partial.slice(0,2).join('\n\n');
   }
-  return `يا أهلاً بك في سؤال «${clean}»!\nبصفتي «عامر» أجاوبك من قاعدة البيانات المحلية داخل الشافع لك حتى بدون نت:\n• لو سؤالك عن ذكر أو حديث أو دعاء أو شهر هجري أو مواقيت الصلاة، هجيبك بالتفصيل.\n• ولو سؤالك عام أو حياتي أو تقني، أنصحك بصياغة الفكرة بوضوح أو توجيهها لقسم «الدعم» لو محتاج متابعة خاصة أو إضافة ميزة جديدة في التطبيق.`;
+
+  return `يا أهلاً بك يا عمر بخصوص سؤالك «${clean}».\nأنا أعتمد على قاعدة معرفة محلية تعمل بدون نت، ولو حابب تكتب الموضوع بكلمة أو عبارة أوضح (مثل: الوضوء، التوبة، الصبر، أركان الإسلام، بر الوالدين، أو اسم سورة/ذكر) هجيبك بدقة، ولو محتاج فتوى تفصيلية لمسألة خاصة الأفضل مراجعة أهل العلم الموثوقين.`;
 }
 
 function replyAmer(questionText){
@@ -544,7 +658,7 @@ function replyAmer(questionText){
   go('amer');
 }
 function clearAmerChat(){
-  amerChat=[{from:'amer',text:'تم مسح المحادثة. أنا عامر جاهز لأي سؤال تسأله!'}];
+  amerChat=[{from:'amer',text:'تم مسح المحادثة. أنا الشيخ عامر جاهز لأي سؤال تسأله!'}];
   W('amerChat',amerChat);go('amer');
 }
 
@@ -680,27 +794,27 @@ const VIEW={
       <div class="amer-header">
         ${AMER_AVATAR_SVG}
         <div style="flex:1">
-          <h3 style="margin:0">الشيخ / الروبوت عامر</h3>
-          <small style="color:var(--muted)">بالعمّة والجلابية — يجيب عن أي سؤال تسأله حتى بدون نت</small>
+          <h3 style="margin:0">الشيخ عامر</h3>
+          <small style="color:var(--muted)">بالعمّة والجلابية — يجيب عن الأسئلة الدينية والشرعية حتى بدون نت</small>
         </div>
         <button onclick="clearAmerChat()">مسح</button>
       </div>
       <div class="row" style="margin:10px 0">
         <button onclick="replyAmer('الصلاة القادمة')">🕌 الصلاة القادمة</button>
-        <button onclick="replyAmer('فضل رمضان')">🌙 فضل رمضان</button>
-        <button onclick="replyAmer('الاستغفار')">📿 الاستغفار</button>
-        <button onclick="replyAmer('الكرب')">🤲 دعاء الكرب</button>
+        <button onclick="replyAmer('الوضوء')">💧 الوضوء</button>
+        <button onclick="replyAmer('التوبة')">🤲 التوبة والاستغفار</button>
+        <button onclick="replyAmer('الصبر والكرب')">🌿 الصبر والكرب</button>
       </div>
       <div style="max-height:380px;overflow-y:auto;padding:4px 0">
         ${amerChat.map(m=>`
           <div class="subcard" style="white-space:pre-line;${m.from==='amer'?'border-right:4px solid var(--ac)':'border-right:4px solid var(--ac2)'}">
-            <b>${m.from==='amer'?'عمّة وجلابية • عامر':'👤 أنت'}:</b>
+            <b>${m.from==='amer'?'الشيخ عامر':'👤 أنت'}:</b>
             <div style="margin-top:4px">${m.text}</div>
           </div>
         `).join('')}
       </div>
       <div class="row" style="margin-top:10px">
-        <input id="amerInput" placeholder="اسأل عامر أي سؤال..." style="flex:1" onkeydown="if(event.key==='Enter')replyAmer()">
+        <input id="amerInput" placeholder="اسأل الشيخ عامر سؤالك..." style="flex:1" onkeydown="if(event.key==='Enter')replyAmer()">
         <button class="p" onclick="replyAmer()">إرسال</button>
       </div>
     </div>`,
