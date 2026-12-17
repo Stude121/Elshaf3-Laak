@@ -176,7 +176,7 @@ const $=id=>document.getElementById(id);
 const S=(k,d)=>{try{const r=localStorage.getItem(k);return r===null?d:JSON.parse(r)}catch(e){return d}};
 const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(3,'0');   // ← تم التصحيح هنا (كان 2)
+const pad=n=>String(n).padStart(2,'0');
 
 const AMER_AVATAR_SVG=`<svg class="amer-avatar" viewBox="0 0 120 140" fill="none"><path d="M24 132C24 98 38 82 60 82C82 82 96 98 96 132H24Z" fill="#f7f2ea" stroke="#9c6644" stroke-width="2.5"/><circle cx="60" cy="60" r="19" fill="#f0c8a0" stroke="#7f5539" stroke-width="2"/><circle cx="53" cy="58" r="2.2" fill="#2f2219"/><circle cx="67" cy="58" r="2.2" fill="#2f2219"/><path d="M55 67C57.5 70 62.5 70 65 67" stroke="#7f5539" stroke-width="2.2" stroke-linecap="round"/><path d="M43 62C43 75 50 81 60 81C70 81 77 75 77 62C74 71 68 76 60 76C52 76 46 71 43 62Z" fill="#5c4033"/><path d="M36 44C36 28 47 18 60 18C73 18 84 28 84 44C76 47 44 47 36 44Z" fill="#fff" stroke="#b08968" stroke-width="2"/></svg>`;
 
@@ -277,8 +277,8 @@ function showToast(msg){
   window._tt=setTimeout(()=>b.classList.add('hide'),3500);
 }
 function login(){
-  const n=\( ('ln').value.trim(),p= \)('lp').value.trim(),g=$('lg').value;
-  if(n.length<2||!/^\+?\d{8,15}\( /.test(p)||!g){ \)('le').textContent='اكتب الاسم ورقم الهاتف واختر النوع';return}
+  const n=$('ln').value.trim(),p=$('lp').value.trim(),g=$('lg').value;
+  if(n.length<2||!/^\+?\d{8,15}$/.test(p)||!g){$('le').textContent='اكتب الاسم ورقم الهاتف واختر النوع';return}
   W('user',{n,p,g});init();
 }
 function logout(){W('user',null);location.reload()}
@@ -302,9 +302,9 @@ function go(t){
 }
 function init(){
   const u=S('user',null);$('login').classList.toggle('hide',!!u);
-  if(u && \( ('userBadge')) \)('userBadge').textContent=`\( {u.n} ( \){u.g})`;
+  if(u && $('userBadge'))$('userBadge').textContent=`${u.n} (${u.g})`;
   $('title').textContent=cfg.name;document.title=cfg.name;
-  \( ('nav').innerHTML=TABS.map(t=>`<button id="t_ \){t[0]}" onclick="go('\( {t[0]}')"> \){t[1]}</button>`).join('');
+  $('nav').innerHTML=TABS.map(t=>`<button id="t_${t[0]}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
   applyTheme();go(tab);tick();
 }
 
@@ -329,27 +329,13 @@ function sendNotif(title,body){
 
 function times(){
   const [lat,lng]=GOV[gov]||GOV['القاهرة'],d=new Date(),R=Math.PI/180,tz=-d.getTimezoneOffset()/60;
-  const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-  const B=360/365*(n-81)*R;
-  const eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
-  const dec=Math.asin(Math.sin(23.45*R)*Math.sin(360/365*(n-81)*R));
-  const noon=12-lng/15+tz-eq/60;
-  const ha=a=>{
-    const arg=(Math.sin(a*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec));
-    const clamped=Math.max(-1,Math.min(1,arg));
-    return Math.acos(clamped)/R/15;
-  };
+  const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),B=360/365*(n-81)*R,eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+  const dec=Math.asin(Math.sin(23.45*R)*Math.sin(360/365*(n-81)*R)),noon=12-lng/15+tz-eq/60;
+  const ha=a=>Math.acos((Math.sin(a*R)-Math.sin(lat*R)*Math.sin(dec))/(Math.cos(lat*R)*Math.cos(dec)))/R/15;
   const asa=Math.atan(1/(1+Math.tan(Math.abs(lat*R-dec))))/R;
-  return[
-    ['الفجر','🌙',noon-ha(-19.5)],
-    ['الشروق','🌅',noon-ha(-0.833)],
-    ['الظهر','☀️',noon+0.02],
-    ['العصر','🌤',noon+ha(asa)],
-    ['المغرب','🌇',noon+ha(-0.833)+0.02],
-    ['العشاء','⭐',noon+ha(-17.5)]
-  ];
+  return[['الفجر','🌙',noon-ha(-19.5)],['الشروق','🌅',noon-ha(-.833)],['الظهر','☀️',noon+.04],['العصر','🌤',noon+ha(asa)],['المغرب','🌇',noon+ha(-.833)+.03],['العشاء','⭐',noon+ha(-17.5)]];
 }
-function fm(h){h=((h%24)+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0}const s=H>=12?'م':'ص';return pad(H%12||12).slice(-2)+':'+pad(M).slice(-2)+' '+s}
+function fm(h){h=((h%24)+24)%24;let H=Math.floor(h),M=Math.round((h-H)*60);if(M==60){H++;M=0}const s=H>=12?'م':'ص';return pad(H%12||12)+':'+pad(M)+' '+s}
 function hijri(){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return''}}
 function currentHijriMonth(){try{const m=parseInt(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(new Date()),10);return MONTHS_INFO[m]?m:1}catch(e){return 1}}
 
@@ -363,20 +349,20 @@ function getPrayerCycle(nowDate=new Date()){
   if(nextIdx!==-1){nextPrayer=items[nextIdx];diffSec=nextPrayer.sec-nowSec}
   else{nextIdx=0;nextPrayer=items[0];diffSec=(86400-nowSec)+items[0].sec}
   const prevPrayer=items[(nextIdx-1+items.length)%items.length];
-  return {items,prevPrayer,nextPrayer,countdown:`\( {String(Math.floor(diffSec/3600)).padStart(2,'0')}: \){String(Math.floor((diffSec%3600)/60)).padStart(2,'0')}:${String(diffSec%60).padStart(2,'0')}`};
+  return {items,prevPrayer,nextPrayer,countdown:`${pad(Math.floor(diffSec/3600))}:${pad(Math.floor((diffSec%3600)/60))}:${pad(diffSec%60)}`};
 }
 
 function tick(){
   const d=new Date();
-  if(\( ('clk')) \)('clk').textContent='التوقيت الحالي: '+d.toLocaleTimeString('ar-EG');
+  if($('clk'))$('clk').textContent='التوقيت الحالي: '+d.toLocaleTimeString('ar-EG');
   if(tab==='home'){
     const {items,prevPrayer,nextPrayer,countdown}=getPrayerCycle(d);
-    if(\( ('prevPName')) \)('prevPName').textContent=`${prevPrayer.icon} ${prevPrayer.name}`;
-    if(\( ('prevPTime')) \)('prevPTime').textContent=prevPrayer.timeStr;
-    if(\( ('nextPName')) \)('nextPName').textContent=`${nextPrayer.icon} ${nextPrayer.name}`;
-    if(\( ('nextPTime')) \)('nextPTime').textContent=nextPrayer.timeStr;
-    if(\( ('pCount')) \)('pCount').textContent='متبقي: '+countdown;
-    if(\( ('pts')) \)('pts').innerHTML=items.map((t,i)=>`<div class="pt \( {i===nextPrayer.idx?'now':(i===prevPrayer.idx?'prev':'')}"> \){t.icon} \( {t.name}<b> \){t.timeStr}</b></div>`).join('');
+    if($('prevPName'))$('prevPName').textContent=`${prevPrayer.icon} ${prevPrayer.name}`;
+    if($('prevPTime'))$('prevPTime').textContent=prevPrayer.timeStr;
+    if($('nextPName'))$('nextPName').textContent=`${nextPrayer.icon} ${nextPrayer.name}`;
+    if($('nextPTime'))$('nextPTime').textContent=nextPrayer.timeStr;
+    if($('pCount'))$('pCount').textContent='متبقي: '+countdown;
+    if($('pts'))$('pts').innerHTML=items.map((t,i)=>`<div class="pt ${i===nextPrayer.idx?'now':(i===prevPrayer.idx?'prev':'')}">${t.icon} ${t.name}<b>${t.timeStr}</b></div>`).join('');
   }
 }
 setInterval(tick,1000);
@@ -389,12 +375,10 @@ function getQiblaBearing(){
   const x=Math.cos(toRad(lat1))*Math.sin(toRad(lat2))-Math.sin(toRad(lat1))*Math.cos(toRad(lat2))*Math.cos(dLng);
   return (toDeg(Math.atan2(y,x))+360)%360;
 }
-function setCompassAngle(deg){const el=\( ('qiblaArrow');if(el)el.style.transform=`rotate( \){deg}deg)`}
+function setCompassAngle(deg){const el=$('qiblaArrow');if(el)el.style.transform=`rotate(${deg}deg)`}
 function initCompassSensor(){
   const b=getQiblaBearing();
   setCompassAngle(b);
-  const statusEl=$('qiblaStatus');
-  if(statusEl)statusEl.textContent=`القبلة: ${Math.round(b)}° — حرّك الجهاز أو استخدم الأزرار`;
   const onOrient=e=>{
     if(tab!=='qibla')return;
     let h=null;
@@ -402,13 +386,13 @@ function initCompassSensor(){
     else if(typeof e.alpha==='number')h=(360-e.alpha)%360;
     if(h!==null){
       setCompassAngle((b-h+360)%360);
-      if(statusEl)statusEl.textContent=`اتجاه الجهاز: ${Math.round(h)}° — القبلة: ${Math.round(b)}°`;
+      if($('qiblaStatus'))$('qiblaStatus').textContent=`اتجاه البوصلة: ${Math.round(h)}° — القبلة: ${Math.round(b)}°`;
     }
   };
   if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission==='function'){
-    DeviceOrientationEvent.requestPermission().then(st=>{if(st==='granted')window.addEventListener('deviceorientation',onOrient,true)}).catch(()=>{});
+    DeviceOrientationEvent.requestPermission().then(st=>{if(st==='granted')window.addEventListener('deviceorientation',onOrient)}).catch(()=>{});
   }else if(window.DeviceOrientationEvent){
-    window.addEventListener('deviceorientation',onOrient,true);
+    window.addEventListener('deviceorientation',onOrient);
   }
 }
 
@@ -426,8 +410,8 @@ function playEncodedVideo(encUrl,encTitle){
   const box=$('videoPlayerBox');if(!box)return;
   const vid=extractVideoId(url);
   box.innerHTML=vid
-    ?`<div class="card"><b>▶ \( {esc(title)}</b><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin-top:8px"><iframe src="https://www.youtube.com/embed/ \){vid}?autoplay=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div></div>`
-    :`<div class="card"><b>▶ \( {esc(title)}</b><video src=" \){esc(url)}" controls autoplay playsinline style="width:100%;border-radius:14px;margin-top:8px;max-height:360px;background:#000"></video></div>`;
+    ?`<div class="card"><b>▶ ${esc(title)}</b><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin-top:8px"><iframe src="https://www.youtube.com/embed/${vid}?autoplay=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay; encrypted-media" allowfullscreen></iframe></div></div>`
+    :`<div class="card"><b>▶ ${esc(title)}</b><video src="${esc(url)}" controls autoplay playsinline style="width:100%;border-radius:14px;margin-top:8px;max-height:360px;background:#000"></video></div>`;
   box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function renderVideoList(list,emptyMsg,secKey){
@@ -435,11 +419,11 @@ function renderVideoList(list,emptyMsg,secKey){
   return `<div class="cards-grid">`+list.map((v,i)=>{
     const t=v[0]||'فيديو',u=v[1]||'';
     return `<div class="subcard" style="padding:10px">
-      <img src="\( {getVideoThumb(u)}" alt=" \){esc(t)}" style="width:100%;height:165px;object-fit:cover;border-radius:12px;display:block">
+      <img src="${getVideoThumb(u)}" alt="${esc(t)}" style="width:100%;height:165px;object-fit:cover;border-radius:12px;display:block">
       <div style="font-weight:700;margin:8px 0">${esc(t)}</div>
       <div class="row">
-        <button class="p" style="flex:1" onclick="playEncodedVideo('\( {encodeURIComponent(u)}',' \){encodeURIComponent(t)}')">▶ تشغيل هنا</button>
-        <button onclick="removeVideo('\( {secKey}', \){i})">حذف</button>
+        <button class="p" style="flex:1" onclick="playEncodedVideo('${encodeURIComponent(u)}','${encodeURIComponent(t)}')">▶ تشغيل هنا</button>
+        <button onclick="removeVideo('${secKey}',${i})">حذف</button>
       </div>
     </div>`;
   }).join('')+`</div>`;
@@ -456,12 +440,12 @@ function answerAmer(q){
   if(!c)return 'اكتب سؤالك وسأجيبك بإذن الله.';
   if(c.includes('صلاه')||c.includes('صلاة')||c.includes('اذان')||c.includes('مواقيت')){
     const {prevPrayer,nextPrayer,countdown}=getPrayerCycle(new Date());
-    return `🕌 في \( {gov} ( \){hijri()}):\n• السابقة: \( {prevPrayer.name} ( \){prevPrayer.timeStr})\n• القادمة: \( {nextPrayer.name} ( \){nextPrayer.timeStr})\n• المتبقي: ${countdown}`;
+    return `🕌 في ${gov} (${hijri()}):\n• السابقة: ${prevPrayer.name} (${prevPrayer.timeStr})\n• القادمة: ${nextPrayer.name} (${nextPrayer.timeStr})\n• المتبقي: ${countdown}`;
   }
   const mKey=Object.keys(MONTHS_INFO).find(k=>c.includes(MONTHS_INFO[k].name));
   if(mKey||c.includes('شهر')){
     const info=MONTHS_INFO[mKey||currentHijriMonth()];
-    return `🗓️ شهر \( {info.name}:\n \){info.virtue}\n• ${info.ideas.join(' • ')}`;
+    return `🗓️ شهر ${info.name}:\n${info.virtue}\n• ${info.ideas.join(' • ')}`;
   }
   return `بخصوص «${c}»: أهلاً بك، اكتب سؤالك بوضوح لأجيبك مباشرة، وفي المسائل الشرعية يُرجع لأهل العلم.`;
 }
@@ -478,39 +462,28 @@ function clearAmerChat(){
 
 function srch(v){
   v=v.trim();
-  if(v==='21490'){\( ('q').value='';tab='admin';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on')); \)('main').innerHTML=VIEW.admin();return}
+  if(v==='21490'){$('q').value='';tab='admin';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));$('main').innerHTML=VIEW.admin();return}
   if(!v){go(tab);return}
   const r=[];
   ['hadith','adhkar','duas'].forEach(k=>all(k).forEach(x=>{if(x[0].includes(v)||(x[1]||'').includes(v))r.push(x)}));
   ASMA_AL_HUSNA.forEach(a=>{if(a[0].includes(v)||a[1].includes(v))r.push(a)});
   SUR.forEach((s,i)=>{if(s.includes(v))r.push(['سورة '+s,'القرآن الكريم'])});
-  \( ('main').innerHTML='<div class="card"><h3>النتائج ('+r.length+')</h3>'+(r.map(x=>`<div class="item"> \){esc(x[0])}<br><small>${esc(x[1]||'')}</small></div>`).join('')||'<div class="item">لا توجد نتائج</div>')+'</div>';
+  $('main').innerHTML='<div class="card"><h3>النتائج ('+r.length+')</h3>'+(r.map(x=>`<div class="item">${esc(x[0])}<br><small>${esc(x[1]||'')}</small></div>`).join('')||'<div class="item">لا توجد نتائج</div>')+'</div>';
 }
 
 function lst(k){
   const titles={hadith:'📜 الأحاديث',adhkar:'📿 الأذكار',duas:'🤲 الأدعية'};
-  return `<div class="card"><h3>\( {titles[k]} ( \){all(k).length})</h3><div class="cards-grid">`+all(k).map(x=>`<div class="subcard"><div>\( {esc(x[0])}</div><small style="color:var(--muted);display:block;margin-top:6px"> \){esc(x[1]||'')}</small></div>`).join('')+`</div></div>`;
+  return `<div class="card"><h3>${titles[k]} (${all(k).length})</h3><div class="cards-grid">`+all(k).map(x=>`<div class="subcard"><div>${esc(x[0])}</div><small style="color:var(--muted);display:block;margin-top:6px">${esc(x[1]||'')}</small></div>`).join('')+`</div></div>`;
 }
 
 let cnt=S('cnt',0);
-function tap(){cnt++;W('cnt',cnt);if(\( ('tc')) \)('tc').textContent=cnt;if(navigator.vibrate)navigator.vibrate(15)}
-function playS(i){
-  const recIdx=Number($('rc')?.value||0);
-  const b=REC[recIdx][1],a=$('au');
-  a.src=b+pad(i+1)+'.mp3';
-  a.classList.remove('hide');
-  if(\( ('now')) \)('now').textContent=`${REC[recIdx][0]} — سورة ${SUR[i]}`;
-  a.play().catch(()=>showToast('تعذر تشغيل الصوت'));
-}
-function playRadio(url,label){
-  const a=$('au');a.src=url;a.classList.remove('hide');
-  if(\( ('rStatus')) \)('rStatus').textContent='جاري تشغيل: '+label;
-  a.play().catch(()=>showToast('تعذر تشغيل الإذاعة'));
-}
-function setMood(m){mood=m;W('mood',m);if(\( ('moodBox')) \)('moodBox').innerHTML=renderMoodBox()}
+function tap(){cnt++;W('cnt',cnt);if($('tc'))$('tc').textContent=cnt;if(navigator.vibrate)navigator.vibrate(15)}
+function playS(i){const b=REC[$('rc').value][1],a=$('au');a.src=b+pad(i+1)+'.mp3';a.classList.remove('hide');$('now').textContent=`${REC[$('rc').value][0]} — سورة ${SUR[i]}`;a.play().catch(()=>{})}
+function playRadio(url,label){const a=$('au');a.src=url;a.classList.remove('hide');$('rStatus').textContent='جاري تشغيل: '+label;a.play().catch(()=>{})}
+function setMood(m){mood=m;W('mood',m);if($('moodBox'))$('moodBox').innerHTML=renderMoodBox()}
 function renderMoodBox(){
   const it=MOOD_GUIDANCE[mood]||MOOD_GUIDANCE.anxious;
-  return `<div class="subcard"><b>الآية:</b><div style="margin-top:4px;font-weight:700">\( {it.verse}</div></div><div class="subcard"><b>الذكر:</b><div style="margin-top:4px"> \){it.dhikr}</div></div><div class="subcard"><b>توجيه:</b><div style="margin-top:4px">${it.tip}</div></div>`;
+  return `<div class="subcard"><b>الآية:</b><div style="margin-top:4px;font-weight:700">${it.verse}</div></div><div class="subcard"><b>الذكر:</b><div style="margin-top:4px">${it.dhikr}</div></div><div class="subcard"><b>توجيه:</b><div style="margin-top:4px">${it.tip}</div></div>`;
 }
 
 const VIEW={
@@ -520,11 +493,11 @@ const VIEW={
     <div class="card prayer-hero">
       <div class="row" style="justify-content:space-between">
         <div><span class="badge">🕌 المواقيت</span><div style="font-size:17px;font-weight:700">${hijri()}</div></div>
-        <select onchange="gov=this.value;W('gov',gov);tick()">${Object.keys(GOV).map(g=>`<option \( {g===gov?'selected':''}> \){g}</option>`).join('')}</select>
+        <select onchange="gov=this.value;W('gov',gov);tick()">${Object.keys(GOV).map(g=>`<option ${g===gov?'selected':''}>${g}</option>`).join('')}</select>
       </div>
       <div class="prayer-focus">
-        <div class="focus-box"><div class="focus-label">السابقة</div><div class="focus-name" id="prevPName">${prevPrayer.icon} \( {prevPrayer.name}</div><div class="focus-time" id="prevPTime"> \){prevPrayer.timeStr}</div></div>
-        <div class="focus-box next-box"><div class="focus-label">القادمة</div><div class="focus-name" id="nextPName">${nextPrayer.icon} \( {nextPrayer.name}</div><div class="focus-time" id="nextPTime"> \){nextPrayer.timeStr}</div><div class="countdown-pill" id="pCount">متبقي: ${countdown}</div></div>
+        <div class="focus-box"><div class="focus-label">السابقة</div><div class="focus-name" id="prevPName">${prevPrayer.icon} ${prevPrayer.name}</div><div class="focus-time" id="prevPTime">${prevPrayer.timeStr}</div></div>
+        <div class="focus-box next-box"><div class="focus-label">القادمة</div><div class="focus-name" id="nextPName">${nextPrayer.icon} ${nextPrayer.name}</div><div class="focus-time" id="nextPTime">${nextPrayer.timeStr}</div><div class="countdown-pill" id="pCount">متبقي: ${countdown}</div></div>
       </div>
       <div class="row"><button onclick="enableNotif(true)">🔔 اسمح بالإشعارات</button></div>
       <div class="grid" id="pts" style="margin-top:8px"></div>
@@ -538,39 +511,39 @@ const VIEW={
       <div id="moodBox" style="margin-top:8px">${renderMoodBox()}</div>
     </div>`;
   },
-  amer:()=>`<div class="card"><div class="amer-header">\( {AMER_AVATAR_SVG}<div style="flex:1"><h3 style="margin:0">الشيخ عامر</h3></div><button onclick="clearAmerChat()">مسح</button></div><div style="max-height:360px;overflow-y:auto;margin-top:8px"> \){amerChat.map(m=>`<div class="subcard" style="white-space:pre-line"><b>\( {m.from==='amer'?'الشيخ عامر':'أنت'}:</b><div> \){esc(m.text)}</div></div>`).join('')}</div><div class="row" style="margin-top:8px"><input id="amerInput" placeholder="اسأل الشيخ عامر..." style="flex:1" onkeydown="if(event.key==='Enter')replyAmer()"><button class="p" onclick="replyAmer()">إرسال</button></div></div>`,
+  amer:()=>`<div class="card"><div class="amer-header">${AMER_AVATAR_SVG}<div style="flex:1"><h3 style="margin:0">الشيخ عامر</h3></div><button onclick="clearAmerChat()">مسح</button></div><div style="max-height:360px;overflow-y:auto;margin-top:8px">${amerChat.map(m=>`<div class="subcard" style="white-space:pre-line"><b>${m.from==='amer'?'الشيخ عامر':'أنت'}:</b><div>${esc(m.text)}</div></div>`).join('')}</div><div class="row" style="margin-top:8px"><input id="amerInput" placeholder="اسأل الشيخ عامر..." style="flex:1" onkeydown="if(event.key==='Enter')replyAmer()"><button class="p" onclick="replyAmer()">إرسال</button></div></div>`,
   qibla:()=>{
     const b=Math.round(getQiblaBearing());
-    return `<div class="card" style="text-align:center"><h3>🧭 القبلة (${gov} — \( {b}°)</h3><div class="compass-wrap"><div class="compass-dial"><div class="compass-arrow" id="qiblaArrow" style="transform:rotate( \){b}deg)"></div><div class="compass-center"></div></div><div class="row" style="justify-content:center"><button onclick="manualHeading=(manualHeading-15+360)%360;setCompassAngle((getQiblaBearing()-manualHeading+360)%360)">⟲ يسار</button><button onclick="manualHeading=0;setCompassAngle(getQiblaBearing())">ضبط</button><button onclick="manualHeading=(manualHeading+15)%360;setCompassAngle((getQiblaBearing()-manualHeading+360)%360)">يمين ⟳</button></div><div id="qiblaStatus" style="font-size:12px;color:var(--muted)">القبلة: ${b}° — حرّك الجهاز أو استخدم الأزرار</div></div></div>`;
+    return `<div class="card" style="text-align:center"><h3>🧭 القبلة (${gov} — ${b}°)</h3><div class="compass-wrap"><div class="compass-dial"><div class="compass-arrow" id="qiblaArrow" style="transform:rotate(${b}deg)"></div><div class="compass-center"></div></div><div class="row" style="justify-content:center"><button onclick="manualHeading=(manualHeading-15+360)%360;setCompassAngle((getQiblaBearing()-manualHeading+360)%360)">⟲ يسار</button><button onclick="manualHeading=0;setCompassAngle(getQiblaBearing())">ضبط</button><button onclick="manualHeading=(manualHeading+15)%360;setCompassAngle((getQiblaBearing()-manualHeading+360)%360)">يمين ⟳</button></div><div id="qiblaStatus" style="font-size:12px;color:var(--muted)"></div></div></div>`;
   },
-  asma:()=>`<div class="card"><h3>✨ الأسماء الحسنى</h3><div class="cards-grid">\( {ASMA_AL_HUSNA.map((a,i)=>`<div class="subcard"><span class="badge"> \){i+1}</span><div style="font-size:18px;font-weight:800;color:var(--ac)">\( {a[0]}</div><div> \){a[1]}</div></div>`).join('')}</div></div>`,
+  asma:()=>`<div class="card"><h3>✨ الأسماء الحسنى</h3><div class="cards-grid">${ASMA_AL_HUSNA.map((a,i)=>`<div class="subcard"><span class="badge">${i+1}</span><div style="font-size:18px;font-weight:800;color:var(--ac)">${a[0]}</div><div>${a[1]}</div></div>`).join('')}</div></div>`,
   prophets:()=>`<div class="card"><h3>📚 قصص الأنبياء</h3><div id="videoPlayerBox"></div>${renderVideoList(cfg.prophetsVideos,'لا توجد فيديوهات في هذا القسم حالياً.','prophets')}</div>`,
   amgad:()=>`<div class="card"><h3>🎬 أمجد سمير</h3><div id="videoPlayerBox"></div>${renderVideoList(cfg.amgadVideos,'لا توجد فيديوهات في هذا القسم حالياً.','amgad')}</div>`,
-  quran:()=>`<div class="card"><h3>📖 المصحف</h3><div class="row"><select id="rc">\( {REC.map((r,i)=>`<option value=" \){i}">\( {r[0]}</option>`).join('')}</select><select id="surSelect"> \){SUR.map((s,i)=>`<option value="${i}" \( {i===selectedSurah?'selected':''}> \){i+1}. \( {s}</option>`).join('')}</select><button class="p" onclick="playS(Number( \)('surSelect').value))">▶ تشغيل</button><b id="now"></b></div><div class="grid" style="margin-top:8px">\( {SUR.map((s,i)=>`<button onclick="playS( \){i})">${i+1}. ${s}</button>`).join('')}</div></div>`,
+  quran:()=>`<div class="card"><h3>📖 المصحف</h3><div class="row"><select id="rc">${REC.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select><select id="surSelect">${SUR.map((s,i)=>`<option value="${i}" ${i===selectedSurah?'selected':''}>${i+1}. ${s}</option>`).join('')}</select><button class="p" onclick="playS(Number($('surSelect').value))">▶ تشغيل</button><b id="now"></b></div><div class="grid" style="margin-top:8px">${SUR.map((s,i)=>`<button onclick="playS(${i})">${i+1}. ${s}</button>`).join('')}</div></div>`,
   hadith:()=>lst('hadith'),
   adhkar:()=>lst('adhkar'),
   duas:()=>lst('duas'),
-  tasbih:()=>`<div class="card" style="text-align:center"><div class="tas" id="ts" onclick="tap()"><span id="tc">\( {cnt}</span></div><button onclick="cnt=0;W('cnt',0);if( \)('tc'))$('tc').textContent=0">تصفير</button></div>`,
+  tasbih:()=>`<div class="card" style="text-align:center"><div class="tas" id="ts" onclick="tap()"><span id="tc">${cnt}</span></div><button onclick="cnt=0;W('cnt',0);$('tc').textContent=0">تصفير</button></div>`,
   radio:()=>`<div class="card"><h3>📻 الإذاعة</h3><div class="row"><button class="p" onclick="playRadio('https://stream.radiojar.com/8s5u5tpdtwzuv','إذاعة القرآن الكريم')">إذاعة القرآن الكريم</button><button onclick="playRadio('https://qurango.net/radio/tarateel','تراتيل')">تراتيل</button></div><div id="rStatus" style="margin-top:8px;font-size:12px;color:var(--muted)"></div></div>`,
   support:()=>{
     const tickets=S('tickets',[]);
-    return `<div class="card"><h3>💬 الدعم</h3><input id="supSubj" placeholder="الموضوع" style="width:100%;margin-bottom:8px"><textarea id="supMsg" rows="3" placeholder="اكتب رسالتك..." style="width:100%"></textarea><button class="p" onclick="submitTicket()" style="margin-top:8px">إرسال</button></div><div class="card">\( {tickets.map(t=>`<div class="subcard"><b> \){esc(t.subject)}</b><div>${esc(t.message)}</div></div>`).join('')||'<div class="subcard">لا توجد رسائل</div>'}</div>`;
+    return `<div class="card"><h3>💬 الدعم</h3><input id="supSubj" placeholder="الموضوع" style="width:100%;margin-bottom:8px"><textarea id="supMsg" rows="3" placeholder="اكتب رسالتك..." style="width:100%"></textarea><button class="p" onclick="submitTicket()" style="margin-top:8px">إرسال</button></div><div class="card">${tickets.map(t=>`<div class="subcard"><b>${esc(t.subject)}</b><div>${esc(t.message)}</div></div>`).join('')||'<div class="subcard">لا توجد رسائل</div>'}</div>`;
   },
-  admin:()=>`<div class="card"><h3>🛠 لوحة التحكم</h3><div class="row" style="margin-bottom:8px">اسم الموقع: <input id="a_n" value="\( {esc(cfg.name)}" style="flex:1"><button class="p" onclick="sv('name', \)('a_n').value)">حفظ</button></div><div class="row">إضافة: <select id="a_k"><option value="hadith">حديث</option><option value="adhkar">ذكر</option><option value="duas">دعاء</option></select><input id="a_t" placeholder="النص" style="flex:1"><input id="a_m" placeholder="المصدر"><button class="p" onclick="ad()">إضافة</button></div><div class="row" style="margin-top:8px">فيديو: <select id="a_vc"><option value="prophets">قصص الأنبياء</option><option value="amgad">أمجد سمير</option></select><input id="a_vt" placeholder="العنوان"><input id="a_vu" placeholder="رابط الفيديو" style="flex:1"><button class="p" onclick="av()">إضافة</button></div><div id="vidMsg" style="margin-top:8px;font-size:13px;color:var(--ac)"></div></div>`
+  admin:()=>`<div class="card"><h3>🛠 لوحة التحكم</h3><div class="row" style="margin-bottom:8px">اسم الموقع: <input id="a_n" value="${esc(cfg.name)}" style="flex:1"><button class="p" onclick="sv('name',$('a_n').value)">حفظ</button></div><div class="row">إضافة: <select id="a_k"><option value="hadith">حديث</option><option value="adhkar">ذكر</option><option value="duas">دعاء</option></select><input id="a_t" placeholder="النص" style="flex:1"><input id="a_m" placeholder="المصدر"><button class="p" onclick="ad()">إضافة</button></div><div class="row" style="margin-top:8px">فيديو: <select id="a_vc"><option value="prophets">قصص الأنبياء</option><option value="amgad">أمجد سمير</option></select><input id="a_vt" placeholder="العنوان"><input id="a_vu" placeholder="رابط الفيديو" style="flex:1"><button class="p" onclick="av()">إضافة</button></div><div id="vidMsg" style="margin-top:8px;font-size:13px;color:var(--ac)"></div></div>`
 };
 
 function submitTicket(){
-  const subj=\( ('supSubj').value.trim(),msg= \)('supMsg').value.trim();
+  const subj=$('supSubj').value.trim(),msg=$('supMsg').value.trim();
   if(!msg){showToast('اكتب رسالتك أولاً');return}
   const u=S('user',{n:'مستخدم',p:'',g:''}),tickets=S('tickets',[]);
   tickets.unshift({id:Date.now(),userName:u.n,subject:subj||'استفسار',message:msg});
   W('tickets',tickets);go('support');showToast('تم إرسال رسالتك ✅');
 }
 function sv(k,v){cfg[k]=v;W('cfg',cfg);init();showToast('تم الحفظ ✅')}
-function ad(){const k=\( ('a_k').value;if(! \)('a_t').value.trim())return;cfg[k]=(cfg[k]||[]).concat([[\( ('a_t').value.trim(), \)('a_m').value.trim()]]);W('cfg',cfg);showToast('تمت الإضافة ✅')}
+function ad(){const k=$('a_k').value;if(!$('a_t').value.trim())return;cfg[k]=(cfg[k]||[]).concat([[$('a_t').value.trim(),$('a_m').value.trim()]]);W('cfg',cfg);showToast('تمت الإضافة ✅')}
 function av(){
-  const title=\( ('a_vt').value.trim(),url= \)('a_vu').value.trim(),sec=\( ('a_vc')? \)('a_vc').value:'prophets';
-  if(!title||!url){if(\( ('vidMsg')) \)('vidMsg').textContent='اكتب عنوان الفيديو والرابط أولاً';return}
+  const title=$('a_vt').value.trim(),url=$('a_vu').value.trim(),sec=$('a_vc')?$('a_vc').value:'prophets';
+  if(!title||!url){if($('vidMsg'))$('vidMsg').textContent='اكتب عنوان الفيديو والرابط أولاً';return}
   if(sec==='amgad')cfg.amgadVideos=[...(cfg.amgadVideos||[]),[title,url]];
   else cfg.prophetsVideos=[...(cfg.prophetsVideos||[]),[title,url]];
   W('cfg',cfg);
