@@ -277,7 +277,7 @@ function showToast(msg){
   window._tt=setTimeout(()=>b.classList.add('hide'),3500);
 }
 function login(){
-  const n=$('ln').value.trim(),p=$('lp').value.trim(),g=$('lg').value;
+  const n = $('ln').value.trim(), p = $('lp').value.trim(), g = $('lg').value;
   if(n.length<2||!/^\+?\d{8,15}$/.test(p)||!g){$('le').textContent='اكتب الاسم ورقم الهاتف واختر النوع';return}
   W('user',{n,p,g});init();
 }
