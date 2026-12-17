@@ -150,8 +150,15 @@ footer{text-align:center;margin:10px 0;font-size:22px;color:var(--ac2);font-fami
 const FB_APP_ID='';          // ضع هنا App ID من developers.facebook.com لتفعيل دخول فيسبوك
 const DB_URL='';  // رابط Firebase Realtime Database (بدون / في الآخر) عشان الفيديوهات اللي تضيفها تظهر لكل الناس فوراً
 const REMOTE_CONFIG_URL='';  // رابط ملف JSON (مثلاً على GitHub) فيه الفيديوهات والمحتوى ليراها كل المستخدمين
-const DEFAULT_VIDEOS={prophets:[/* ['عنوان','رابط يوتيوب'] */],amgad:[]}; // فيديوهات ثابتة تظهر للجميع
-
+const DEFAULT_VIDEOS={
+  prophets:[
+    ['قصة آدم عليه السلام','https://www.youtube.com/watch?v=XXXXXXXXXXX'],
+    ['قصة نوح عليه السلام','https://youtu.be/YYYYYYYYYYY']
+  ],
+  amgad:[
+    ['عنوان الفيديو','https://www.youtube.com/watch?v=ZZZZZZZZZZZ']
+  ]
+};
 const $=id=>document.getElementById(id);
 const S=(k,d)=>{try{const r=localStorage.getItem(k);return r===null?d:JSON.parse(r)}catch(e){return d}};
 const W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
