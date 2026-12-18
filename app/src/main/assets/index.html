@@ -175,7 +175,18 @@ const GOV={'القاهرة':[30.04,31.24],'الجيزة':[30.01,31.21],'الإس
 const cfg=Object.assign({name:'الشافع لك ☪',adhan:'https://www.gstatic.com/translate/sound_player/adhan.mp3',hadith:[],adhkar:[],duas:[],prophetsVideos:[],amgadVideos:[]},S('cfg',{}));
 let remote={};
 const all=k=>BASE[k].concat(cfg[k]||[],remote[k]||[]);
-const vids=s=>(DEFAULT_VIDEOS[s]||[]).concat(remote[s+'Videos']||[],cfg[s+'Videos']||[]);
+let txtV={prophets:[],amgad:[]};
+const vids=s=>(DEFAULT_VIDEOS[s]||[]).concat(txtV[s]||[],remote[s+'Videos']||[],cfg[s+'Videos']||[]);
+fetch('videos.txt?'+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
+  let sec='prophets';const o={prophets:[],amgad:[]};
+  t.split(/\r?\n/).map(l=>l.trim()).forEach(l=>{
+    if(!l||l.startsWith('//'))return;
+    if(l[0]==='#'){sec=/أمجد|amgad/i.test(l)?'amgad':'prophets';return}
+    const i=l.indexOf('|');if(i<1)return;
+    o[sec].push([l.slice(0,i).trim(),l.slice(i+1).trim()]);
+  });
+  txtV=o;if(['prophets','amgad'].includes(tab))go(tab);
+}).catch(()=>{});
 fetch(DB_URL?DB_URL+'/cfg.json':(REMOTE_CONFIG_URL||'about:blank')).then(r=>r.json()).then(j=>{remote=j||{};if(j&&j.name)cfg.name=j.name;go(tab)}).catch(()=>{});
 
 let tab='home',gov=S('gov','القاهرة'),mood=S('mood','anxious'),isAdmin=false,manualHeading=0;
@@ -301,14 +312,14 @@ const vid=u=>{const m=String(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch
 const thumb=u=>vid(u)?`https://img.youtube.com/vi/${vid(u)}/hqdefault.jpg`:'data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270"><rect width="480" height="270" fill="#2d221c"/><polygon points="205,90 205,180 295,135" fill="#d49a6a"/></svg>');
 function playVid(sec,i){
   const [t,u]=vids(sec)[i],id=vid(u),box=$('vp');if(!box)return;
-  box.innerHTML=`<div class="card"><b>▶ ${esc(t)}</b><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin-top:8px">`+(id?`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media" allowfullscreen></iframe>`:`<video src="${esc(u)}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`)+`</div></div>`;
-  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  box.innerHTML=`<div class="card"><b>▶ ${esc(t)}</b><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;margin-top:8px;background:#000">`+(id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video src="${esc(u)}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%"></video>`)+`</div>`+(id?`<a href="https://youtu.be/${id}" target="_blank" rel="noopener" style="display:block;margin-top:8px;font-size:13px;color:var(--ac)">لو الفيديو مش بيشتغل افتحه في يوتيوب ↗</a>`:'')+`</div>`;
+  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
-const vcard=sec=>(v,i)=>`<div class="sub" style="padding:8px"><img loading="lazy" src="${thumb(v[1])}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:10px"><div style="font-weight:700;margin:6px 0;font-size:14px">${esc(v[0])}</div><div class="row"><button class="p" style="flex:1;min-height:38px" onclick="playVid('${sec}',${i})">▶ تشغيل</button>${isAdmin?`<button style="min-height:38px" onclick="rmVid('${sec}',${i})">🗑</button>`:''}</div></div>`;
+const vcard=sec=>(v,i)=>`<div class="sub" style="padding:8px"><div style="position:relative;cursor:pointer" onclick="playVid('${sec}',${i})"><img loading="lazy" src="${thumb(v[1])}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:10px"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><b style="width:46px;height:46px;border-radius:50%;background:#000a;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff8">▶</b></span></div><div style="font-weight:700;margin:6px 0;font-size:14px">${esc(v[0])}</div><div class="row"><button class="p" style="flex:1;min-height:38px" onclick="playVid('${sec}',${i})">▶ تشغيل</button>${isAdmin?`<button style="min-height:38px" onclick="rmVid('${sec}',${i})">🗑</button>`:''}</div></div>`;
 function saveShared(){return fetch(DB_URL+'/cfg.json',{method:'PUT',body:JSON.stringify(remote)})}
 function rmVid(sec,i){
-  const k=sec+'Videos',d=(DEFAULT_VIDEOS[sec]||[]).length;
-  if(i<d){toast('هذا الفيديو ثابت في الكود');return}
+  const k=sec+'Videos',d=(DEFAULT_VIDEOS[sec]||[]).length+(txtV[sec]||[]).length;
+  if(i<d){toast('احذفه من ملف videos.txt على GitHub');return}
   const r=remote[k]||[];
   if(i-d<r.length){r.splice(i-d,1);remote[k]=r;if(DB_URL)saveShared().then(()=>go(sec));else go(sec);return}
   cfg[k].splice(i-d-r.length,1);W('cfg',cfg);go(sec);
@@ -359,6 +370,13 @@ const nextBox=()=>`<div class="nx"><div>القادمة</div><div id="nN" style="
 const gsel=()=>`<select onchange="gov=this.value;W('gov',gov);fired={};tick()">${Object.keys(GOV).map(g=>`<option ${g===gov?'selected':''}>${g}</option>`).join('')}</select>`;
 const textCard=k=>(x)=>`<div class="sub"><div>${esc(x[0])}</div><small style="color:var(--mu);display:block;margin-top:6px">${esc(x[1]||'')}</small></div>`;
 
+const vv=(sec,ttl)=>`<div class="row" style="justify-content:space-between;margin:10px 4px"><h3 style="margin:0">${ttl}</h3><button class="p" onclick="$('af').classList.toggle('hide')">➕ إضافة فيديو</button></div><div id="af" class="card hide"><input id="vt2" placeholder="عنوان الفيديو" style="width:100%;margin-bottom:8px"><input id="vu2" dir="ltr" placeholder="رابط يوتيوب أو mp4" style="width:100%;margin-bottom:8px">${isAdmin?'':'<input id="vc2" type="password" inputmode="numeric" placeholder="كود الأدمن" style="width:100%;margin-bottom:8px">'}<button class="p" onclick="addIn('${sec}')">حفظ الفيديو</button></div><div id="vp"></div>`+lazyBox(vids(sec),vcard(sec),4);
+function addIn(sec){
+  const t=$('vt2').value.trim(),u=$('vu2').value.trim();
+  if(!isAdmin){if(!$('vc2')||$('vc2').value.trim()!=='21490'){toast('كود الأدمن غلط');return}isAdmin=true}
+  if(!t||!/^https?:\/\//.test(u)){toast('اكتب العنوان ولينك صحيح يبدأ بـ https');return}
+  addVid(sec,t,u);
+}
 const VIEW={
  home:()=>`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="badge">🕌 المواقيت</span><div style="font-weight:700">${hijri()}</div></div>${gsel()}</div><div style="margin-top:8px">${nextBox()}</div></div>
   <div class="card"><div class="row"><button class="${mood==='sad'?'p':''}" onclick="setMood('sad')">😔 زعلان</button><button class="${mood==='anxious'?'p':''}" onclick="setMood('anxious')">😰 قلقان</button><button class="${mood==='happy'?'p':''}" onclick="setMood('happy')">😊 فرحان</button></div><div style="margin-top:8px">${moodBox()}</div></div>
@@ -370,9 +388,9 @@ const VIEW={
  hadith:()=>`<h3 style="margin:10px 4px">📜 الأحاديث</h3>`+lazyBox(all('hadith'),textCard()),
  adhkar:()=>`<h3 style="margin:10px 4px">📿 الأذكار</h3>`+lazyBox(all('adhkar'),textCard()),
  duas:()=>`<h3 style="margin:10px 4px">🤲 الأدعية</h3>`+lazyBox(all('duas'),textCard()),
- asma:()=>`<h3 style="margin:10px 4px">✨ الأسماء الحسنى</h3>`+lazyBox(ASMA,(a,i)=>`<div class="sub" style="text-align:center"><span class="badge">${i+1}</span><div style="font-size:19px;font-weight:800;color:var(--ac)">${a}</div></div>`,9),
- prophets:()=>`<h3 style="margin:10px 4px">📚 قصص الأنبياء</h3><div id="vp"></div>`+lazyBox(vids('prophets'),vcard('prophets'),4),
- amgad:()=>`<h3 style="margin:10px 4px">🎬 أمجد سمير</h3><div id="vp"></div>`+lazyBox(vids('amgad'),vcard('amgad'),4),
+ asma:()=>`<h3 style="margin:10px 4px">✨ الأسماء الحسنى</h3>`+lazyBox(ASMA,(a,i)=>`<div class="sub" style="text-align:center"><span class="badge">${i+1}</span><div style="font-size:19px;font-weight:800;color:var(--ac)">${a}</div></div>`,9), 
+ prophets:()=>vv('prophets','📚 قصص الأنبياء'), 
+ amgad:()=>vv('amgad','🎬 أمجد سمير'),
  amer:()=>`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">👳‍♂️ الشيخ عامر</h3><button onclick="clearAmer()">مسح</button></div><div style="max-height:55dvh;overflow-y:auto;margin-top:8px" id="ch">${amerChat.map(m=>`<div class="sub" style="margin:6px 0;white-space:pre-line"><b>${m.from==='amer'?'الشيخ عامر':'أنت'}:</b><div>${esc(m.text)}</div></div>`).join('')}</div><div class="row" style="margin-top:8px"><input id="ai" placeholder="اسأل أي سؤال..." style="flex:1" onkeydown="if(event.key==='Enter')sendAmer()"><button class="p" onclick="sendAmer()">إرسال</button></div></div>`,
  qibla:()=>`<div class="card" style="text-align:center"><h3>🧭 القبلة (${gov} — ${Math.round(qb())}°)</h3><div class="cdial"><div class="carr" id="qa"></div></div><div class="row" style="justify-content:center;margin-top:12px"><button onclick="manualHeading=(manualHeading-15+360)%360;setAng((qb()-manualHeading+360)%360)">⟲</button><button onclick="manualHeading=0;setAng(qb())">ضبط</button><button onclick="manualHeading=(manualHeading+15)%360;setAng((qb()-manualHeading+360)%360)">⟳</button></div><div id="qs" style="font-size:12px;color:var(--mu);margin-top:8px"></div></div>`,
  tasbih:()=>`<div class="card" style="text-align:center"><div class="tas" onclick="tap()"><span id="tc">${cnt}</span></div><button onclick="cnt=0;W('cnt',0);$('tc').textContent=0">تصفير</button></div>`,
@@ -381,7 +399,7 @@ const VIEW={
  admin:()=>`<div class="card"><h3>🛠 لوحة التحكم</h3><div class="row" style="margin-bottom:8px"><input id="an" value="${esc(cfg.name)}"><button class="p" onclick="cfg.name=$('an').value;W('cfg',cfg);init();toast('تم الحفظ ✅')">حفظ الاسم</button></div>
   <div class="row"><select id="ak"><option value="hadith">حديث</option><option value="adhkar">ذكر</option><option value="duas">دعاء</option></select><input id="at" placeholder="النص" style="flex:2"><input id="am" placeholder="المصدر"><button class="p" onclick="addTxt()">إضافة</button></div>
   <div class="row" style="margin-top:8px"><select id="vc"><option value="prophets">قصص الأنبياء</option><option value="amgad">أمجد سمير</option></select><input id="vt" placeholder="العنوان"><input id="vu" placeholder="رابط الفيديو" style="flex:2"><button class="p" onclick="addVid()">إضافة</button></div>
-  <div class="row" style="margin-top:10px"><button onclick="exportCfg()">📤 تصدير المحتوى ليراه كل المستخدمين</button></div><div id="em" style="font-size:12px;color:var(--ac);margin-top:6px"></div></div>
+  <div class="row" style="margin-top:10px"><input id="gr" placeholder="ريبو GitHub مثال: omar/alshafi3"><input id="gt" type="password" placeholder="GitHub Token" style="flex:2"><button class="p" onclick="saveGh()">ربط</button></div><div style="font-size:12px;color:var(--mu)">${S('gh',null)?'✅ مربوط بـ '+esc(S('gh').repo):'اربط مرة واحدة وكل فيديو تضيفه يظهر للكل'}</div><div class="row" style="margin-top:10px"><button onclick="exportCfg()">📤 تصدير المحتوى ليراه كل المستخدمين</button></div><div id="em" style="font-size:12px;color:var(--ac);margin-top:6px"></div></div>
   <div class="card"><h3>رسائل الدعم</h3>${S('tickets',[]).map(t=>`<div class="sub" style="margin:6px 0"><b>${esc(t.userName)} — ${esc(t.subject)}</b><div>${esc(t.message)}</div></div>`).join('')||'<div class="sub">لا توجد رسائل</div>'}</div>`
 };
 function sendTicket(){
@@ -389,10 +407,23 @@ function sendTicket(){
   const u=S('user',{n:'مستخدم'}),t=S('tickets',[]);t.unshift({id:Date.now(),userName:u.n,subject:$('ss').value.trim()||'استفسار',message:m});W('tickets',t);go('support');toast('تم إرسال رسالتك ✅');
 }
 function addTxt(){const k=$('ak').value,t=$('at').value.trim();if(!t)return;cfg[k]=(cfg[k]||[]).concat([[t,$('am').value.trim()]]);W('cfg',cfg);toast('تمت الإضافة ✅')}
-function addVid(){
-  const t=$('vt').value.trim(),u=$('vu').value.trim(),s=$('vc').value,k=s+'Videos';
+async function ghAdd(sec,t,u){
+  const g=S('gh'),api=`https://api.github.com/repos/${g.repo}/contents/videos.txt`,h={Authorization:'Bearer '+g.tok,Accept:'application/vnd.github+json'};
+  t=t.replace(/\|/g,'-');let sha,txt='';
+  const r=await fetch(api,{headers:h});
+  if(r.ok){const j=await r.json();sha=j.sha;txt=decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))))}
+  const L=txt.split(/\r?\n/),re=sec==='amgad'?/أمجد|amgad/i:/قصص|prophets/i,hi=L.findIndex(l=>l.trim()[0]==='#'&&re.test(l));
+  if(hi<0)L.push('','# '+(sec==='amgad'?'أمجد سمير':'قصص الأنبياء'),t+' | '+u);
+  else{let e=hi+1;while(e<L.length&&L[e].trim()[0]!=='#')e++;while(e>hi+1&&!L[e-1].trim())e--;L.splice(e,0,t+' | '+u)}
+  const b={message:'add video',content:btoa(unescape(encodeURIComponent(L.join('\n'))))};if(g.br)b.branch=g.br;if(sha)b.sha=sha;
+  const p=await fetch(api,{method:'PUT',headers:h,body:JSON.stringify(b)});if(!p.ok)throw 0;
+}
+function saveGh(){const repo=$('gr').value.trim(),tok=$('gt').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||tok.length<20){toast('اكتب الريبو (user/repo) والتوكن صح');return}W('gh',{repo,tok});$('gt').value='';toast('تم الربط مع GitHub ✅')}
+function addVid(S2,T2,U2){
+  const t=T2||$('vt').value.trim(),u=U2||$('vu').value.trim(),s=S2||$('vc').value,k=s+'Videos';
   if(!t||!u){toast('اكتب العنوان والرابط');return}
   isAdmin=true;
+  if(S('gh',null)){ghAdd(s,t,u).then(()=>{txtV[s].push([t,u]);toast('اتحفظ على GitHub وهيظهر للكل بعد دقيقة تقريباً ✅');go(s)}).catch(()=>toast('فشل الحفظ على GitHub: راجع اسم الريبو والتوكن'));return}
   if(DB_URL){remote[k]=(remote[k]||[]).concat([[t,u]]);saveShared().then(r=>{if(!r.ok)throw 0;toast('تمت الإضافة وظهرت للجميع ✅');go(s)}).catch(()=>toast('فشل الحفظ: راجع DB_URL وقواعد Firebase'));return}
   cfg[k]=(cfg[k]||[]).concat([[t,u]]);W('cfg',cfg);toast('أُضيف على جهازك فقط ⚠️ فعّل DB_URL ليظهر للكل');go(s);
 }
