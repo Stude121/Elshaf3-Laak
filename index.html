@@ -87,6 +87,20 @@ footer{text-align:center;margin:10px 0;font-size:22px;color:var(--ac2);font-fami
 #login .box{width:100%;max-width:380px;background:#1c130eee;border:1px solid #d49a6a66;border-radius:20px;padding:16px;box-shadow:0 0 40px #d49a6a33}
 #login input,#login select{width:100%;margin:5px 0;background:#2d221c;color:#f5ede4;border-color:#5a4234}
 .fbb{background:#1877f2!important;color:#fff!important;border:0!important;width:100%;font-weight:700}
+
+.wd{position:relative;overflow:hidden;border-radius:26px;padding:16px 18px 14px;color:#3a1f14;background:linear-gradient(135deg,#fdf8f0,#f0e2cf);border:1px solid #e6d6c0;box-shadow:0 10px 28px #0002;margin:10px 0}
+.wd::before{content:'';position:absolute;left:-40px;bottom:-40px;width:190px;height:190px;opacity:.5;background:repeating-conic-gradient(from 0deg,#c9a98a55 0 4deg,transparent 4deg 22.5deg);border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 25%,#000 26%,#000 27%,transparent 28%,transparent 45%,#000 46%,#000 47%,transparent 48%);mask:radial-gradient(circle,transparent 25%,#000 26%,#000 27%,transparent 28%,transparent 45%,#000 46%,#000 47%,transparent 48%)}
+.wd::after{content:'بسم الله الرحمن الرحيم';position:absolute;top:2px;left:0;right:0;text-align:center;font-family:Amiri,'Traditional Arabic',serif;font-size:44px;line-height:1.3;color:#b99a7a;opacity:.22;white-space:nowrap;pointer-events:none}
+.wd>*{position:relative;z-index:1}
+.wd .t{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px}
+.wd .t small{font-size:15px;color:#7a4a2e;font-weight:700}
+.wd .m{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;text-align:center;margin:8px 0 6px}
+.wd .m i{height:62px;background:#3a1f1455}
+.wd .n{font-size:54px;font-weight:900;line-height:1.1;color:#4a2316}
+.wd .s{font-size:15px;color:#6b4535;font-weight:600}
+.wd .pb{height:11px;border-radius:9px;background:#d8c5ad;overflow:hidden;margin:6px 0 5px}
+.wd .pb b{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#8b4a35,#a35a3f)}
+.wd .f{font-size:14px;color:#6b4535;font-weight:600}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.cg{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -135,7 +149,7 @@ footer{text-align:center;margin:10px 0;font-size:22px;color:var(--ac2);font-fami
   </header>
   <div class="row"><input id="q" placeholder="ابحث في القرآن والأحاديث والأذكار..." style="flex:1" oninput="srch(this.value)"></div>
   <main id="main"></main>
-  <div class="bc" id="clk"></div>
+  
   <footer>Develop/AMO</footer>
 </div>
 
@@ -289,10 +303,10 @@ function cycle(d=new Date()){
   return{items,nowSec,prev:items[(ni-1+6)%6],next:items[ni],cd:`${pad(Math.floor(diff/3600))}:${pad(Math.floor(diff%3600/60))}:${pad(diff%60)}`};
 }
 function tick(){
-  const d=new Date();$('clk').textContent='التوقيت الحالي: '+d.toLocaleTimeString('ar-EG');
+  const d=new Date();if($('wdT'))$('wdT').innerHTML='<bdi dir="ltr">'+AR(pad(d.getHours()%12||12)+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()))+'</bdi> <small style="font-size:18px">'+(d.getHours()>=12?'م':'ص')+'</small>';
   const c=cycle(d);checkAdhan(c.items,c.nowSec);
   const set=(i,v)=>{if($(i))$(i).textContent=v};
-  set('nN',c.next.icon+' '+c.next.name);set('nT',c.next.timeStr);set('nC','متبقي: '+c.cd);
+  set('nN',c.next.icon+' '+c.next.name);set('wdN',c.next.name);set('wdC',AR(c.cd));set('nT',c.next.timeStr);set('nC','متبقي: '+c.cd);
   if($('pts'))$('pts').innerHTML=c.items.map((t,i)=>`<div class="pt ${i===c.next.idx?'now':''}">${t.icon} ${t.name}<b>${t.timeStr}</b></div>`).join('');
 }
 setInterval(tick,1000);
@@ -377,8 +391,26 @@ function addIn(sec){
   if(!t||!/^https?:\/\//.test(u)){toast('اكتب العنوان ولينك صحيح يبدأ بـ https');return}
   addVid(sec,t,u);
 }
+
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function ramLeft(){
+  const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}),t=Date.now();
+  if(f.format(t)==='9')return 0;
+  for(let i=1;i<400;i++)if(f.format(t+i*864e5)==='9')return i;
+  return -1;
+}
+function widget(){
+  const d=new Date(),L=(o)=>d.toLocaleDateString('ar-EG',o);
+  let hp={};try{new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d).forEach(p=>hp[p.type]=p.value)}catch(e){}
+  const left=ramLeft(),pct=left<=0?100:Math.max(4,Math.min(100,Math.round((354-left)/354*100)));
+  const c=cycle(d);
+  return `<div class="wd"><div class="t"><span>${L({weekday:'long'})} ✺</span><small><span id="wdN">${c.next.name}</span> بعد <bdi dir="ltr" id="wdC">${AR(c.cd)}</bdi></small></div>
+  <div id="wdT" style="text-align:center;font-size:34px;font-weight:900;color:#4a2316;line-height:1.2;margin-top:4px"></div>
+  <div class="m"><div><div class="n">${AR(d.getDate())}</div><div class="s">${L({month:'long',year:'numeric'})} م</div></div><i></i><div><div class="n">${hp.day||''}</div><div class="s">${hp.month||''} ${hp.year||''} هـ</div></div></div>
+  <div class="pb"><b style="width:${pct}%"></b></div><div class="f">${left===0?'رمضان مبارك 🌙':left<0?'':'باقي '+AR(left)+' يوم على رمضان'}</div></div>`;
+}
 const VIEW={
- home:()=>`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="badge">🕌 المواقيت</span><div style="font-weight:700">${hijri()}</div></div>${gsel()}</div><div style="margin-top:8px">${nextBox()}</div></div>
+ home:()=>`${widget()}
   <div class="card"><div class="row"><button class="${mood==='sad'?'p':''}" onclick="setMood('sad')">😔 زعلان</button><button class="${mood==='anxious'?'p':''}" onclick="setMood('anxious')">😰 قلقان</button><button class="${mood==='happy'?'p':''}" onclick="setMood('happy')">😊 فرحان</button></div><div style="margin-top:8px">${moodBox()}</div></div>
   <div class="card"><h3>✨ ورد اليوم</h3>${(()=>{const h=all('hadith'),x=h[new Date().getDate()%h.length];return `<div class="sub">${esc(x[0])}<br><small>${esc(x[1]||'')}</small></div>`})()}</div>`,
  prayer:()=>`<div class="card"><div class="row" style="justify-content:space-between"><div><span class="badge">🕌 مواقيت الصلاة</span><div style="font-weight:700">${hijri()}</div></div>${gsel()}</div><div style="margin:8px 0">${nextBox()}</div><div class="grid" id="pts"></div>
